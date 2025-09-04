@@ -1,0 +1,1100 @@
+{
+  "dev": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-schoolmanagementsystem-dev-20241201000001-authRole",
+      "UnauthRoleName": "amplify-schoolmanagementsystem-dev-20241201000001-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::123456789012:role/amplify-schoolmanagementsystem-dev-20241201000001-authRole",
+      "UnauthRoleArn": "arn:aws:iam::123456789012:role/amplify-schoolmanagementsystem-dev-20241201000001-unauthRole",
+      "Region": "us-east-1",
+      "DeploymentBucketName": "amplify-schoolmanagementsystem-dev-20241201000001-deployment",
+      "StackName": "amplify-schoolmanagementsystem-dev-20241201000001",
+      "StackId": "arn:aws:cloudformation:us-east-1:123456789012:stack/amplify-schoolmanagementsystem-dev-20241201000001/12345678-1234-1234-1234-123456789012",
+      "AmplifyAppId": "d1234567890123",
+      "AmplifyEnvName": "dev",
+      "BranchName": "develop"
+    },
+    "categories": {
+      "auth": {
+        "schoolauth": {
+          "service": "Cognito",
+          "providerPlugin": "@aws-amplify/amplify-category-auth",
+          "UserPoolId": "us-east-1_ABC123DEF",
+          "UserPoolArn": "arn:aws:cognito-idp:us-east-1:123456789012:userpool/us-east-1_ABC123DEF",
+          "UserPoolName": "schoolmanagementsystem_userpool_dev",
+          "AppClientIDWeb": "1234567890abcdefghijklmnop",
+          "AppClientID": "1234567890abcdefghijklmnop",
+          "AppClientSecret": "1234567890abcdefghijklmnopqrstuvwxyz1234567890abcdefg",
+          "IdentityPoolId": "us-east-1:12345678-1234-1234-1234-123456789012",
+          "IdentityPoolName": "schoolmanagementsystem_identitypool_dev",
+          "CreatedSNSRole": "arn:aws:iam::123456789012:role/sns12345678-1234-1234-1234-123456789012-Role",
+          "UserPoolGroupList": [
+            "DistrictAdmins",
+            "Principals", 
+            "Teachers",
+            "SupplyOfficers"
+          ],
+          "educationalCompliance": {
+            "ferpaEnabled": true,
+            "coppaEnabled": true,
+            "mfaConfiguration": "OPTIONAL",
+            "passwordPolicy": {
+              "minimumLength": 12,
+              "requireUppercase": true,
+              "requireLowercase": true,
+              "requireNumbers": true,
+              "requireSymbols": true,
+              "temporaryPasswordValidityDays": 7,
+              "preventReuse": 5
+            },
+            "deviceConfiguration": {
+              "challengeRequiredOnNewDevice": true,
+              "deviceOnlyRememberedOnUserPrompt": false
+            },
+            "roleBasedAccess": {
+              "DistrictAdmins": {
+                "precedence": 1,
+                "description": "District and national level administrators with full system access",
+                "permissions": ["read:all", "write:all", "delete:all", "manage:users", "manage:system"]
+              },
+              "Principals": {
+                "precedence": 2,
+                "description": "School principals with school-wide management access",
+                "permissions": ["read:school", "write:school", "manage:staff", "manage:students"]
+              },
+              "Teachers": {
+                "precedence": 3,
+                "description": "Teaching staff with class and student management access",
+                "permissions": ["read:classes", "write:attendance", "write:grades", "read:students"]
+              },
+              "SupplyOfficers": {
+                "precedence": 4,
+                "description": "Supply chain and inventory management staff",
+                "permissions": ["read:supplies", "write:supplies", "manage:inventory"]
+              }
+            }
+          }
+        }
+      },
+      "storage": {
+        "schoolstorage": {
+          "service": "S3",
+          "providerPlugin": "@aws-amplify/amplify-category-storage",
+          "BucketName": "schoolmanagementsystem-storage-dev-123456-schoolstorage",
+          "Region": "us-east-1",
+          "BucketArn": "arn:aws:s3:::schoolmanagementsystem-storage-dev-123456-schoolstorage",
+          "PolicyId": "PublicPolicy",
+          "CloudFrontDistributionID": "E1234567890ABC",
+          "CloudFrontDomainName": "d1234567890abc.cloudfront.net",
+          "CloudFrontOriginAccessIdentity": "origin-access-identity/cloudfront/E1234567890ABC",
+          "educationalStoragePaths": {
+            "studentPhotos": "protected/students/photos/",
+            "infrastructurePhotos": "protected/infrastructure/photos/",
+            "supplyPhotos": "protected/supplies/photos/",
+            "reports": "protected/reports/",
+            "backups": "private/backups/",
+            "auditLogs": "private/compliance/audit/",
+            "parentConsent": "private/compliance/consent/"
+          },
+          "encryptionConfiguration": {
+            "sseAlgorithm": "AES256",
+            "kmsKeyId": "alias/amplify-schoolmanagementsystem-dev",
+            "encryptInTransit": true,
+            "encryptAtRest": true
+          },
+          "lifecycleConfiguration": {
+            "deleteOldVersions": 30,
+            "transitionToIA": 30,
+            "transitionToGlacier": 90,
+            "transitionToDeepArchive": 2555,
+            "complianceArchiving": true
+          },
+          "corsConfiguration": {
+            "allowedOrigins": ["https://dev.schoolmgmt.edu", "https://localhost:3000"],
+            "allowedMethods": ["GET", "POST", "PUT", "DELETE", "HEAD"],
+            "allowedHeaders": ["*"],
+            "maxAgeSeconds": 3000
+          },
+          "accessControl": {
+            "publicAccess": {
+              "blockPublicAcls": true,
+              "ignorePublicAcls": true,
+              "blockPublicPolicy": true,
+              "restrictPublicBuckets": true
+            },
+            "roleBasedAccess": {
+              "DistrictAdmins": ["CREATE", "READ", "UPDATE", "DELETE"],
+              "Principals": ["CREATE", "READ", "UPDATE", "DELETE"],
+              "Teachers": ["CREATE", "READ", "UPDATE"],
+              "SupplyOfficers": ["CREATE", "READ", "UPDATE"]
+            }
+          }
+        }
+      },
+      "api": {
+        "schoolapi": {
+          "service": "AppSync",
+          "providerPlugin": "@aws-amplify/amplify-category-api",
+          "GraphQLAPIIdOutput": "abcdefghijklmnopqrstuvwxyz",
+          "GraphQLAPIEndpointOutput": "https://abcdefghijklmnopqrstuvwxyz.appsync-api.us-east-1.amazonaws.com/graphql",
+          "GraphQLAPIKeyOutput": "da2-1234567890abcdefghijklmnopqrstuvwxyz",
+          "GraphQLAPIRegion": "us-east-1",
+          "GraphQLAPIArn": "arn:aws:appsync:us-east-1:123456789012:apis/abcdefghijklmnopqrstuvwxyz",
+          "DynamoDBTables": {
+            "Student": "Student-abcdefghijklmnopqrstuvwxyz-dev",
+            "Staff": "Staff-abcdefghijklmnopqrstuvwxyz-dev", 
+            "Supply": "Supply-abcdefghijklmnopqrstuvwxyz-dev",
+            "Infrastructure": "Infrastructure-abcdefghijklmnopqrstuvwxyz-dev",
+            "Attendance": "Attendance-abcdefghijklmnopqrstuvwxyz-dev",
+            "AuditLog": "AuditLog-abcdefghijklmnopqrstuvwxyz-dev",
+            "Class": "Class-abcdefghijklmnopqrstuvwxyz-dev",
+            "Notification": "Notification-abcdefghijklmnopqrstuvwxyz-dev"
+          },
+          "DynamoDBTableArns": {
+            "Student": "arn:aws:dynamodb:us-east-1:123456789012:table/Student-abcdefghijklmnopqrstuvwxyz-dev",
+            "Staff": "arn:aws:dynamodb:us-east-1:123456789012:table/Staff-abcdefghijklmnopqrstuvwxyz-dev",
+            "Supply": "arn:aws:dynamodb:us-east-1:123456789012:table/Supply-abcdefghijklmnopqrstuvwxyz-dev",
+            "Infrastructure": "arn:aws:dynamodb:us-east-1:123456789012:table/Infrastructure-abcdefghijklmnopqrstuvwxyz-dev",
+            "Attendance": "arn:aws:dynamodb:us-east-1:123456789012:table/Attendance-abcdefghijklmnopqrstuvwxyz-dev",
+            "AuditLog": "arn:aws:dynamodb:us-east-1:123456789012:table/AuditLog-abcdefghijklmnopqrstuvwxyz-dev",
+            "Class": "arn:aws:dynamodb:us-east-1:123456789012:table/Class-abcdefghijklmnopqrstuvwxyz-dev",
+            "Notification": "arn:aws:dynamodb:us-east-1:123456789012:table/Notification-abcdefghijklmnopqrstuvwxyz-dev"
+          },
+          "educationalApiConfiguration": {
+            "authenticationTypes": ["AMAZON_COGNITO_USER_POOLS", "API_KEY"],
+            "roleBasedAccess": true,
+            "dataEncryptionEnabled": true,
+            "auditLoggingEnabled": true,
+            "offlineFirstCapability": true,
+            "conflictResolution": "LAMBDA_CONFLICT_RESOLVER_SYNC",
+            "subscriptionConfiguration": {
+              "realTimeUpdates": true,
+              "offlineQueueing": true,
+              "maxOfflineDays": 30
+            }
+          },
+          "dataSourceConfiguration": {
+            "pointInTimeRecovery": true,
+            "streamConfiguration": {
+              "viewType": "NEW_AND_OLD_IMAGES",
+              "enabled": true
+            },
+            "globalSecondaryIndexes": [
+              {
+                "indexName": "StudentsByGrade",
+                "keys": ["grade", "lastUpdated"],
+                "projection": "ALL"
+              },
+              {
+                "indexName": "AttendanceByDate",
+                "keys": ["date", "studentId"],
+                "projection": "ALL"
+              }
+            ]
+          }
+        }
+      },
+      "function": {
+        "AdminQueries": {
+          "service": "Lambda",
+          "providerPlugin": "@aws-amplify/amplify-category-function",
+          "Arn": "arn:aws:lambda:us-east-1:123456789012:function:AdminQueries-dev",
+          "Name": "AdminQueries-dev",
+          "LambdaExecutionRole": "AdminQueries-LambdaRole-dev",
+          "LambdaExecutionRoleArn": "arn:aws:iam::123456789012:role/AdminQueries-LambdaRole-dev",
+          "CloudWatchRule": "AdminQueries-cloudWatchRule-dev",
+          "Region": "us-east-1",
+          "runtime": "nodejs18.x",
+          "timeout": 30,
+          "memorySize": 256,
+          "educationalConfiguration": {
+            "ferpaCompliance": true,
+            "coppaCompliance": true,
+            "dataEncryption": "AES256",
+            "auditLogging": "COMPREHENSIVE"
+          }
+        },
+        "DataSyncProcessor": {
+          "service": "Lambda",
+          "providerPlugin": "@aws-amplify/amplify-category-function",
+          "Arn": "arn:aws:lambda:us-east-1:123456789012:function:DataSyncProcessor-dev",
+          "Name": "DataSyncProcessor-dev",
+          "LambdaExecutionRole": "DataSyncProcessor-LambdaRole-dev",
+          "LambdaExecutionRoleArn": "arn:aws:iam::123456789012:role/DataSyncProcessor-LambdaRole-dev",
+          "Region": "us-east-1",
+          "runtime": "nodejs18.x",
+          "timeout": 300,
+          "memorySize": 512,
+          "EventSourceMappings": [
+            {
+              "UUID": "12345678-1234-1234-1234-123456789012",
+              "EventSourceArn": "arn:aws:dynamodb:us-east-1:123456789012:table/Student-abcdefghijklmnopqrstuvwxyz-dev/stream/2024-12-01T00:00:00.000",
+              "StartingPosition": "LATEST",
+              "BatchSize": 10,
+              "MaximumBatchingWindowInSeconds": 5
+            }
+          ],
+          "offlineFirstConfiguration": {
+            "syncBatchSize": 100,
+            "maxRetryAttempts": 3,
+            "conflictResolution": "educationalPriority",
+            "backgroundSyncEnabled": true
+          }
+        },
+        "ConflictResolver": {
+          "service": "Lambda",
+          "providerPlugin": "@aws-amplify/amplify-category-function",
+          "Arn": "arn:aws:lambda:us-east-1:123456789012:function:ConflictResolver-dev",
+          "Name": "ConflictResolver-dev",
+          "LambdaExecutionRole": "ConflictResolver-LambdaRole-dev",
+          "LambdaExecutionRoleArn": "arn:aws:iam::123456789012:role/ConflictResolver-LambdaRole-dev",
+          "Region": "us-east-1",
+          "runtime": "nodejs18.x",
+          "timeout": 60,
+          "memorySize": 256,
+          "educationalConflictRules": {
+            "attendanceConflicts": "teacherPriority",
+            "gradeConflicts": "teacherReview",
+            "enrollmentConflicts": "adminPriority",
+            "supplyConflicts": "lastWriteWins",
+            "infrastructureConflicts": "manualReview"
+          }
+        },
+        "ComplianceValidator": {
+          "service": "Lambda",
+          "providerPlugin": "@aws-amplify/amplify-category-function",
+          "Arn": "arn:aws:lambda:us-east-1:123456789012:function:ComplianceValidator-dev",
+          "Name": "ComplianceValidator-dev",
+          "LambdaExecutionRole": "ComplianceValidator-LambdaRole-dev",
+          "LambdaExecutionRoleArn": "arn:aws:iam::123456789012:role/ComplianceValidator-LambdaRole-dev",
+          "ScheduleExpression": "rate(24 hours)",
+          "Region": "us-east-1",
+          "runtime": "nodejs18.x",
+          "timeout": 120,
+          "memorySize": 512,
+          "complianceConfiguration": {
+            "ferpaValidation": true,
+            "coppaValidation": true,
+            "dataRetentionYears": 7,
+            "parentalConsentTracking": true,
+            "auditReportGeneration": true
+          }
+        },
+        "NotificationProcessor": {
+          "service": "Lambda",
+          "providerPlugin": "@aws-amplify/amplify-category-function",
+          "Arn": "arn:aws:lambda:us-east-1:123456789012:function:NotificationProcessor-dev",
+          "Name": "NotificationProcessor-dev",
+          "LambdaExecutionRole": "NotificationProcessor-LambdaRole-dev",
+          "LambdaExecutionRoleArn": "arn:aws:iam::123456789012:role/NotificationProcessor-LambdaRole-dev",
+          "Region": "us-east-1",
+          "runtime": "nodejs18.x",
+          "timeout": 30,
+          "memorySize": 256,
+          "notificationConfiguration": {
+            "smsEnabled": true,
+            "emailEnabled": true,
+            "pushEnabled": true,
+            "emergencyNotifications": true,
+            "parentalNotifications": true,
+            "complianceAlerts": true
+          }
+        }
+      },
+      "analytics": {
+        "schoolanalytics": {
+          "service": "Pinpoint",
+          "providerPlugin": "@aws-amplify/amplify-category-analytics",
+          "Id": "12345678901234567890123456789012",
+          "Region": "us-east-1",
+          "appName": "schoolmanagementsystem_analytics_dev",
+          "KinesisStreamArn": "arn:aws:kinesis:us-east-1:123456789012:stream/school-analytics-stream-dev",
+          "KinesisStreamShards": 1,
+          "educationalAnalyticsConfig": {
+            "privacyCompliant": true,
+            "ferpaCompliant": true,
+            "coppaCompliant": true,
+            "offlineDataCollection": true,
+            "parentalConsentTracking": true,
+            "dataAnonymization": true,
+            "usagePatternsTracking": true,
+            "performanceMetrics": true
+          },
+          "channels": {
+            "email": {
+              "enabled": true,
+              "fromAddress": "noreply@dev.schoolmgmt.edu",
+              "identity": "arn:aws:ses:us-east-1:123456789012:identity/dev.schoolmgmt.edu"
+            },
+            "sms": {
+              "enabled": true,
+              "senderId": "SchoolDev",
+              "shortCode": "12345"
+            },
+            "push": {
+              "enabled": true,
+              "defaultNotificationMessage": "School Management System Notification"
+            }
+          }
+        }
+      },
+      "hosting": {
+        "amplifyhosting": {
+          "service": "AmplifyHosting",
+          "providerPlugin": "@aws-amplify/amplify-category-hosting",
+          "type": "cicd",
+          "appId": "d1234567890123",
+          "envName": "dev",
+          "branchName": "develop",
+          "domainName": "dev.schoolmgmt.edu",
+          "cloudFrontDistribution": "E1234567890ABC",
+          "customDomain": {
+            "enabled": true,
+            "domainName": "dev.schoolmgmt.edu",
+            "certificateArn": "arn:aws:acm:us-east-1:123456789012:certificate/12345678-1234-1234-1234-123456789012",
+            "certificateVerificationDNSRecord": "_acme-challenge.dev.schoolmgmt.edu"
+          },
+          "pwaConfiguration": {
+            "serviceWorkerEnabled": true,
+            "manifestEnabled": true,
+            "offlineCapabilities": true,
+            "cacheStrategies": ["CacheFirst", "NetworkFirst", "StaleWhileRevalidate"],
+            "installPromptEnabled": true,
+            "backgroundSyncEnabled": true,
+            "pushNotificationsEnabled": true
+          },
+          "securityHeaders": {
+            "strictTransportSecurity": "max-age=31536000; includeSubDomains",
+            "contentTypeOptions": "nosniff",
+            "frameOptions": "DENY",
+            "xssProtection": "1; mode=block",
+            "referrerPolicy": "strict-origin-when-cross-origin"
+          }
+        }
+      }
+    },
+    "parameters": {
+      "AMPLIFY_function_AdminQueries_deploymentBucketName": "amplify-schoolmanagementsystem-dev-20241201000001-deployment",
+      "AMPLIFY_function_AdminQueries_s3Key": "amplify-builds/AdminQueries-1234567890-build.zip",
+      "AMPLIFY_function_DataSyncProcessor_deploymentBucketName": "amplify-schoolmanagementsystem-dev-20241201000001-deployment",
+      "AMPLIFY_function_DataSyncProcessor_s3Key": "amplify-builds/DataSyncProcessor-1234567890-build.zip",
+      "AMPLIFY_function_ConflictResolver_deploymentBucketName": "amplify-schoolmanagementsystem-dev-20241201000001-deployment",
+      "AMPLIFY_function_ConflictResolver_s3Key": "amplify-builds/ConflictResolver-1234567890-build.zip",
+      "AMPLIFY_function_ComplianceValidator_deploymentBucketName": "amplify-schoolmanagementsystem-dev-20241201000001-deployment",
+      "AMPLIFY_function_ComplianceValidator_s3Key": "amplify-builds/ComplianceValidator-1234567890-build.zip",
+      "AMPLIFY_function_NotificationProcessor_deploymentBucketName": "amplify-schoolmanagementsystem-dev-20241201000001-deployment",
+      "AMPLIFY_function_NotificationProcessor_s3Key": "amplify-builds/NotificationProcessor-1234567890-build.zip"
+    },
+    "secrets": {
+      "AMPLIFY_auth_schoolauth_googleClientId": "1234567890-abcdefghijklmnopqrstuvwxyz.apps.googleusercontent.com",
+      "AMPLIFY_auth_schoolauth_googleClientSecret": "GOCSPX-abcdefghijklmnopqrstuvwxyz123456",
+      "AMPLIFY_auth_schoolauth_facebookAppId": "1234567890123456",
+      "AMPLIFY_auth_schoolauth_facebookAppSecret": "abcdefghijklmnopqrstuvwxyz123456789",
+      "AMPLIFY_notifications_fcmApiKey": "AAAAabcdefg:APA91bGhijklmnopqrstuvwxyz1234567890abcdefghijklmnopqrstuvwxyz",
+      "AMPLIFY_analytics_schoolanalytics_apiKey": "da2-1234567890abcdefghijklmnopqrstuvwxyz",
+      "AMPLIFY_encryption_dataKey": "dev-educational-encryption-key-change-in-production",
+      "AMPLIFY_compliance_auditKey": "dev-compliance-audit-key-change-in-production"
+    },
+    "educationalEnvironmentConfig": {
+      "academicYear": "2024-2025",
+      "schoolSystem": "K-12",
+      "complianceLevel": "FERPA_COPPA_FULL",
+      "offlineOperationDays": 30,
+      "dataRetentionYears": 7,
+      "encryptionLevel": "AES256",
+      "auditingLevel": "COMPREHENSIVE",
+      "roleBasedAccess": true,
+      "parentalConsentRequired": true,
+      "backgroundSyncEnabled": true,
+      "conflictResolutionEnabled": true,
+      "emergencyNotificationEnabled": true,
+      "developmentFeatures": {
+        "debugMode": true,
+        "mockDataEnabled": true,
+        "performanceMonitoring": true,
+        "errorTracking": true,
+        "featureFlags": {
+          "newStudentInterface": true,
+          "enhancedReporting": false,
+          "biometricAuth": false
+        }
+      }
+    }
+  },
+  "staging": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-schoolmanagementsystem-staging-20241201000002-authRole",
+      "UnauthRoleName": "amplify-schoolmanagementsystem-staging-20241201000002-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::123456789012:role/amplify-schoolmanagementsystem-staging-20241201000002-authRole",
+      "UnauthRoleArn": "arn:aws:iam::123456789012:role/amplify-schoolmanagementsystem-staging-20241201000002-unauthRole",
+      "Region": "us-east-1",
+      "DeploymentBucketName": "amplify-schoolmanagementsystem-staging-20241201000002-deployment",
+      "StackName": "amplify-schoolmanagementsystem-staging-20241201000002",
+      "StackId": "arn:aws:cloudformation:us-east-1:123456789012:stack/amplify-schoolmanagementsystem-staging-20241201000002/23456789-2345-2345-2345-234567890123",
+      "AmplifyAppId": "d1234567890123",
+      "AmplifyEnvName": "staging",
+      "BranchName": "main"
+    },
+    "categories": {
+      "auth": {
+        "schoolauth": {
+          "service": "Cognito",
+          "providerPlugin": "@aws-amplify/amplify-category-auth",
+          "UserPoolId": "us-east-1_DEF456GHI",
+          "UserPoolArn": "arn:aws:cognito-idp:us-east-1:123456789012:userpool/us-east-1_DEF456GHI",
+          "UserPoolName": "schoolmanagementsystem_userpool_staging",
+          "AppClientIDWeb": "2345678901bcdefghijklmnopq",
+          "AppClientID": "2345678901bcdefghijklmnopq",
+          "AppClientSecret": "2345678901bcdefghijklmnopqrstuvwxyz2345678901bcdefgh",
+          "IdentityPoolId": "us-east-1:23456789-2345-2345-2345-234567890123",
+          "IdentityPoolName": "schoolmanagementsystem_identitypool_staging",
+          "CreatedSNSRole": "arn:aws:iam::123456789012:role/sns23456789-2345-2345-2345-234567890123-Role",
+          "UserPoolGroupList": [
+            "DistrictAdmins",
+            "Principals",
+            "Teachers", 
+            "SupplyOfficers"
+          ],
+          "educationalCompliance": {
+            "ferpaEnabled": true,
+            "coppaEnabled": true,
+            "mfaConfiguration": "REQUIRED",
+            "passwordPolicy": {
+              "minimumLength": 12,
+              "requireUppercase": true,
+              "requireLowercase": true,
+              "requireNumbers": true,
+              "requireSymbols": true,
+              "temporaryPasswordValidityDays": 7,
+              "preventReuse": 5
+            },
+            "advancedSecurityMode": "AUDIT",
+            "deviceConfiguration": {
+              "challengeRequiredOnNewDevice": true,
+              "deviceOnlyRememberedOnUserPrompt": false
+            }
+          }
+        }
+      },
+      "storage": {
+        "schoolstorage": {
+          "service": "S3",
+          "providerPlugin": "@aws-amplify/amplify-category-storage",
+          "BucketName": "schoolmanagementsystem-storage-staging-234567-schoolstorage",
+          "Region": "us-east-1",
+          "BucketArn": "arn:aws:s3:::schoolmanagementsystem-storage-staging-234567-schoolstorage",
+          "PolicyId": "PublicPolicy",
+          "CloudFrontDistributionID": "E2345678901BCD",
+          "CloudFrontDomainName": "d2345678901bcd.cloudfront.net",
+          "CloudFrontOriginAccessIdentity": "origin-access-identity/cloudfront/E2345678901BCD",
+          "educationalStoragePaths": {
+            "studentPhotos": "protected/students/photos/",
+            "infrastructurePhotos": "protected/infrastructure/photos/",
+            "supplyPhotos": "protected/supplies/photos/",
+            "reports": "protected/reports/",
+            "backups": "private/backups/",
+            "auditLogs": "private/compliance/audit/",
+            "parentConsent": "private/compliance/consent/",
+            "testData": "private/testing/"
+          },
+          "encryptionConfiguration": {
+            "sseAlgorithm": "AES256",
+            "kmsKeyId": "alias/amplify-schoolmanagementsystem-staging",
+            "encryptInTransit": true,
+            "encryptAtRest": true
+          },
+          "lifecycleConfiguration": {
+            "deleteOldVersions": 30,
+            "transitionToIA": 30,
+            "transitionToGlacier": 90,
+            "transitionToDeepArchive": 2555,
+            "complianceArchiving": true
+          },
+          "replicationConfiguration": {
+            "enabled": true,
+            "destinationBucket": "schoolmanagementsystem-storage-staging-backup-234567",
+            "destinationRegion": "us-west-2"
+          }
+        }
+      },
+      "api": {
+        "schoolapi": {
+          "service": "AppSync",
+          "providerPlugin": "@aws-amplify/amplify-category-api",
+          "GraphQLAPIIdOutput": "bcdefghijklmnopqrstuvwxyza",
+          "GraphQLAPIEndpointOutput": "https://bcdefghijklmnopqrstuvwxyza.appsync-api.us-east-1.amazonaws.com/graphql",
+          "GraphQLAPIKeyOutput": "da2-2345678901bcdefghijklmnopqrstuvwxyza",
+          "GraphQLAPIRegion": "us-east-1",
+          "GraphQLAPIArn": "arn:aws:appsync:us-east-1:123456789012:apis/bcdefghijklmnopqrstuvwxyza",
+          "DynamoDBTables": {
+            "Student": "Student-bcdefghijklmnopqrstuvwxyza-staging",
+            "Staff": "Staff-bcdefghijklmnopqrstuvwxyza-staging",
+            "Supply": "Supply-bcdefghijklmnopqrstuvwxyza-staging",
+            "Infrastructure": "Infrastructure-bcdefghijklmnopqrstuvwxyza-staging",
+            "Attendance": "Attendance-bcdefghijklmnopqrstuvwxyza-staging",
+            "AuditLog": "AuditLog-bcdefghijklmnopqrstuvwxyza-staging",
+            "Class": "Class-bcdefghijklmnopqrstuvwxyza-staging",
+            "Notification": "Notification-bcdefghijklmnopqrstuvwxyza-staging"
+          },
+          "DynamoDBTableArns": {
+            "Student": "arn:aws:dynamodb:us-east-1:123456789012:table/Student-bcdefghijklmnopqrstuvwxyza-staging",
+            "Staff": "arn:aws:dynamodb:us-east-1:123456789012:table/Staff-bcdefghijklmnopqrstuvwxyza-staging",
+            "Supply": "arn:aws:dynamodb:us-east-1:123456789012:table/Supply-bcdefghijklmnopqrstuvwxyza-staging",
+            "Infrastructure": "arn:aws:dynamodb:us-east-1:123456789012:table/Infrastructure-bcdefghijklmnopqrstuvwxyza-staging",
+            "Attendance": "arn:aws:dynamodb:us-east-1:123456789012:table/Attendance-bcdefghijklmnopqrstuvwxyza-staging",
+            "AuditLog": "arn:aws:dynamodb:us-east-1:123456789012:table/AuditLog-bcdefghijklmnopqrstuvwxyza-staging",
+            "Class": "arn:aws:dynamodb:us-east-1:123456789012:table/Class-bcdefghijklmnopqrstuvwxyza-staging",
+            "Notification": "arn:aws:dynamodb:us-east-1:123456789012:table/Notification-bcdefghijklmnopqrstuvwxyza-staging"
+          },
+          "educationalApiConfiguration": {
+            "authenticationTypes": ["AMAZON_COGNITO_USER_POOLS", "API_KEY"],
+            "roleBasedAccess": true,
+            "dataEncryptionEnabled": true,
+            "auditLoggingEnabled": true,
+            "offlineFirstCapability": true,
+            "conflictResolution": "LAMBDA_CONFLICT_RESOLVER_SYNC",
+            "rateLimitingEnabled": true,
+            "cacheConfiguration": {
+              "enabled": true,
+              "ttl": 300,
+              "perRequestCachingEnabled": true
+            }
+          }
+        }
+      },
+      "function": {
+        "AdminQueries": {
+          "service": "Lambda",
+          "providerPlugin": "@aws-amplify/amplify-category-function",
+          "Arn": "arn:aws:lambda:us-east-1:123456789012:function:AdminQueries-staging",
+          "Name": "AdminQueries-staging",
+          "LambdaExecutionRole": "AdminQueries-LambdaRole-staging",
+          "LambdaExecutionRoleArn": "arn:aws:iam::123456789012:role/AdminQueries-LambdaRole-staging",
+          "CloudWatchRule": "AdminQueries-cloudWatchRule-staging",
+          "Region": "us-east-1",
+          "runtime": "nodejs18.x",
+          "timeout": 30,
+          "memorySize": 256
+        },
+        "DataSyncProcessor": {
+          "service": "Lambda",
+          "providerPlugin": "@aws-amplify/amplify-category-function",
+          "Arn": "arn:aws:lambda:us-east-1:123456789012:function:DataSyncProcessor-staging",
+          "Name": "DataSyncProcessor-staging",
+          "LambdaExecutionRole": "DataSyncProcessor-LambdaRole-staging",
+          "LambdaExecutionRoleArn": "arn:aws:iam::123456789012:role/DataSyncProcessor-LambdaRole-staging",
+          "Region": "us-east-1",
+          "runtime": "nodejs18.x",
+          "timeout": 300,
+          "memorySize": 512,
+          "EventSourceMappings": [
+            {
+              "UUID": "23456789-2345-2345-2345-234567890123",
+              "EventSourceArn": "arn:aws:dynamodb:us-east-1:123456789012:table/Student-bcdefghijklmnopqrstuvwxyza-staging/stream/2024-12-01T01:00:00.000",
+              "StartingPosition": "LATEST",
+              "BatchSize": 10,
+              "MaximumBatchingWindowInSeconds": 5
+            }
+          ]
+        },
+        "ConflictResolver": {
+          "service": "Lambda",
+          "providerPlugin": "@aws-amplify/amplify-category-function",
+          "Arn": "arn:aws:lambda:us-east-1:123456789012:function:ConflictResolver-staging",
+          "Name": "ConflictResolver-staging",
+          "LambdaExecutionRole": "ConflictResolver-LambdaRole-staging",
+          "LambdaExecutionRoleArn": "arn:aws:iam::123456789012:role/ConflictResolver-LambdaRole-staging",
+          "Region": "us-east-1",
+          "runtime": "nodejs18.x",
+          "timeout": 60,
+          "memorySize": 256
+        },
+        "ComplianceValidator": {
+          "service": "Lambda",
+          "providerPlugin": "@aws-amplify/amplify-category-function",
+          "Arn": "arn:aws:lambda:us-east-1:123456789012:function:ComplianceValidator-staging",
+          "Name": "ComplianceValidator-staging",
+          "LambdaExecutionRole": "ComplianceValidator-LambdaRole-staging",
+          "LambdaExecutionRoleArn": "arn:aws:iam::123456789012:role/ComplianceValidator-LambdaRole-staging",
+          "ScheduleExpression": "rate(12 hours)",
+          "Region": "us-east-1",
+          "runtime": "nodejs18.x",
+          "timeout": 120,
+          "memorySize": 512
+        },
+        "NotificationProcessor": {
+          "service": "Lambda",
+          "providerPlugin": "@aws-amplify/amplify-category-function",
+          "Arn": "arn:aws:lambda:us-east-1:123456789012:function:NotificationProcessor-staging",
+          "Name": "NotificationProcessor-staging",
+          "LambdaExecutionRole": "NotificationProcessor-LambdaRole-staging",
+          "LambdaExecutionRoleArn": "arn:aws:iam::123456789012:role/NotificationProcessor-LambdaRole-staging",
+          "Region": "us-east-1",
+          "runtime": "nodejs18.x",
+          "timeout": 30,
+          "memorySize": 256
+        }
+      },
+      "analytics": {
+        "schoolanalytics": {
+          "service": "Pinpoint",
+          "providerPlugin": "@aws-amplify/amplify-category-analytics",
+          "Id": "23456789012345678901234567890123",
+          "Region": "us-east-1",
+          "appName": "schoolmanagementsystem_analytics_staging",
+          "KinesisStreamArn": "arn:aws:kinesis:us-east-1:123456789012:stream/school-analytics-stream-staging",
+          "KinesisStreamShards": 2,
+          "educationalAnalyticsConfig": {
+            "privacyCompliant": true,
+            "ferpaCompliant": true,
+            "coppaCompliant": true,
+            "offlineDataCollection": true,
+            "parentalConsentTracking": true,
+            "dataAnonymization": true,
+            "usagePatternsTracking": true,
+            "performanceMetrics": true
+          }
+        }
+      },
+      "hosting": {
+        "amplifyhosting": {
+          "service": "AmplifyHosting",
+          "providerPlugin": "@aws-amplify/amplify-category-hosting",
+          "type": "cicd",
+          "appId": "d1234567890123",
+          "envName": "staging",
+          "branchName": "main",
+          "domainName": "staging.schoolmgmt.edu",
+          "cloudFrontDistribution": "E2345678901BCD",
+          "customDomain": {
+            "enabled": true,
+            "domainName": "staging.schoolmgmt.edu",
+            "certificateArn": "arn:aws:acm:us-east-1:123456789012:certificate/23456789-2345-2345-2345-234567890123"
+          },
+          "pwaConfiguration": {
+            "serviceWorkerEnabled": true,
+            "manifestEnabled": true,
+            "offlineCapabilities": true,
+            "cacheStrategies": ["CacheFirst", "NetworkFirst", "StaleWhileRevalidate"],
+            "performanceOptimization": true
+          }
+        }
+      }
+    },
+    "parameters": {
+      "AMPLIFY_function_AdminQueries_deploymentBucketName": "amplify-schoolmanagementsystem-staging-20241201000002-deployment",
+      "AMPLIFY_function_AdminQueries_s3Key": "amplify-builds/AdminQueries-2345678901-build.zip",
+      "AMPLIFY_function_DataSyncProcessor_deploymentBucketName": "amplify-schoolmanagementsystem-staging-20241201000002-deployment",
+      "AMPLIFY_function_DataSyncProcessor_s3Key": "amplify-builds/DataSyncProcessor-2345678901-build.zip",
+      "AMPLIFY_function_ConflictResolver_deploymentBucketName": "amplify-schoolmanagementsystem-staging-20241201000002-deployment",
+      "AMPLIFY_function_ConflictResolver_s3Key": "amplify-builds/ConflictResolver-2345678901-build.zip",
+      "AMPLIFY_function_ComplianceValidator_deploymentBucketName": "amplify-schoolmanagementsystem-staging-20241201000002-deployment",
+      "AMPLIFY_function_ComplianceValidator_s3Key": "amplify-builds/ComplianceValidator-2345678901-build.zip",
+      "AMPLIFY_function_NotificationProcessor_deploymentBucketName": "amplify-schoolmanagementsystem-staging-20241201000002-deployment",
+      "AMPLIFY_function_NotificationProcessor_s3Key": "amplify-builds/NotificationProcessor-2345678901-build.zip"
+    },
+    "secrets": {
+      "AMPLIFY_auth_schoolauth_googleClientId": "2345678901-bcdefghijklmnopqrstuvwxyza.apps.googleusercontent.com",
+      "AMPLIFY_auth_schoolauth_googleClientSecret": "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4567",
+      "AMPLIFY_auth_schoolauth_facebookAppId": "2345678901234567",
+      "AMPLIFY_auth_schoolauth_facebookAppSecret": "bcdefghijklmnopqrstuvwxyza234567890",
+      "AMPLIFY_notifications_fcmApiKey": "AAAAbcdefgh:APA91bHijklmnopqrstuvwxyza2345678901bcdefghijklmnopqrstuvwxyza",
+      "AMPLIFY_analytics_schoolanalytics_apiKey": "da2-2345678901bcdefghijklmnopqrstuvwxyza",
+      "AMPLIFY_encryption_dataKey": "staging-educational-encryption-key-secure",
+      "AMPLIFY_compliance_auditKey": "staging-compliance-audit-key-secure"
+    },
+    "educationalEnvironmentConfig": {
+      "academicYear": "2024-2025",
+      "schoolSystem": "K-12",
+      "complianceLevel": "FERPA_COPPA_FULL",
+      "offlineOperationDays": 30,
+      "dataRetentionYears": 7,
+      "encryptionLevel": "AES256",
+      "auditingLevel": "COMPREHENSIVE",
+      "roleBasedAccess": true,
+      "parentalConsentRequired": true,
+      "backgroundSyncEnabled": true,
+      "conflictResolutionEnabled": true,
+      "emergencyNotificationEnabled": true,
+      "performanceMonitoring": true,
+      "complianceValidation": "enhanced",
+      "preProductionFeatures": {
+        "loadTesting": true,
+        "endToEndTesting": true,
+        "complianceAudit": true,
+        "performanceProfiling": true,
+        "userAcceptanceTesting": true
+      }
+    }
+  },
+  "prod": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-schoolmanagementsystem-prod-20241201000003-authRole",
+      "UnauthRoleName": "amplify-schoolmanagementsystem-prod-20241201000003-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::123456789012:role/amplify-schoolmanagementsystem-prod-20241201000003-authRole",
+      "UnauthRoleArn": "arn:aws:iam::123456789012:role/amplify-schoolmanagementsystem-prod-20241201000003-unauthRole",
+      "Region": "us-east-1",
+      "DeploymentBucketName": "amplify-schoolmanagementsystem-prod-20241201000003-deployment",
+      "StackName": "amplify-schoolmanagementsystem-prod-20241201000003",
+      "StackId": "arn:aws:cloudformation:us-east-1:123456789012:stack/amplify-schoolmanagementsystem-prod-20241201000003/34567890-3456-3456-3456-345678901234",
+      "AmplifyAppId": "d1234567890123",
+      "AmplifyEnvName": "prod",
+      "BranchName": "production"
+    },
+    "categories": {
+      "auth": {
+        "schoolauth": {
+          "service": "Cognito",
+          "providerPlugin": "@aws-amplify/amplify-category-auth",
+          "UserPoolId": "us-east-1_GHI789JKL",
+          "UserPoolArn": "arn:aws:cognito-idp:us-east-1:123456789012:userpool/us-east-1_GHI789JKL",
+          "UserPoolName": "schoolmanagementsystem_userpool_prod",
+          "AppClientIDWeb": "3456789012cdefghijklmnopqr",
+          "AppClientID": "3456789012cdefghijklmnopqr",
+          "AppClientSecret": "3456789012cdefghijklmnopqrstuvwxyz3456789012cdefghi",
+          "IdentityPoolId": "us-east-1:34567890-3456-3456-3456-345678901234",
+          "IdentityPoolName": "schoolmanagementsystem_identitypool_prod",
+          "CreatedSNSRole": "arn:aws:iam::123456789012:role/sns34567890-3456-3456-3456-345678901234-Role",
+          "UserPoolGroupList": [
+            "DistrictAdmins",
+            "Principals",
+            "Teachers",
+            "SupplyOfficers"
+          ],
+          "educationalCompliance": {
+            "ferpaEnabled": true,
+            "coppaEnabled": true,
+            "mfaConfiguration": "REQUIRED",
+            "passwordPolicy": {
+              "minimumLength": 14,
+              "requireUppercase": true,
+              "requireLowercase": true,
+              "requireNumbers": true,
+              "requireSymbols": true,
+              "temporaryPasswordValidityDays": 7,
+              "preventReuse": 12
+            },
+            "advancedSecurityMode": "ENFORCED",
+            "deviceConfiguration": {
+              "challengeRequiredOnNewDevice": true,
+              "deviceOnlyRememberedOnUserPrompt": false,
+              "deviceRemembering": "NOT_REMEMBERED"
+            },
+            "accountRecovery": {
+              "recoveryMechanisms": ["verified_email", "verified_phone_number"]
+            },
+            "complianceAuditLogging": {
+              "loginAttempts": true,
+              "passwordChanges": true,
+              "roleChanges": true,
+              "dataAccess": true
+            }
+          }
+        }
+      },
+      "storage": {
+        "schoolstorage": {
+          "service": "S3",
+          "providerPlugin": "@aws-amplify/amplify-category-storage",
+          "BucketName": "schoolmanagementsystem-storage-prod-345678-schoolstorage",
+          "Region": "us-east-1",
+          "BucketArn": "arn:aws:s3:::schoolmanagementsystem-storage-prod-345678-schoolstorage",
+          "PolicyId": "PublicPolicy",
+          "CloudFrontDistributionID": "E3456789012CDE",
+          "CloudFrontDomainName": "d3456789012cde.cloudfront.net",
+          "CloudFrontOriginAccessIdentity": "origin-access-identity/cloudfront/E3456789012CDE",
+          "ReplicationConfiguration": {
+            "ReplicationBucket": "schoolmanagementsystem-storage-prod-backup-345678",
+            "ReplicationRegion": "us-west-2",
+            "CrossRegionReplication": true
+          },
+          "educationalStoragePaths": {
+            "studentPhotos": "protected/students/photos/",
+            "infrastructurePhotos": "protected/infrastructure/photos/",
+            "supplyPhotos": "protected/supplies/photos/",
+            "reports": "protected/reports/",
+            "backups": "private/backups/",
+            "compliance": "private/compliance/",
+            "archives": "private/archives/",
+            "auditLogs": "private/compliance/audit/",
+            "parentConsent": "private/compliance/consent/"
+          },
+          "encryptionConfiguration": {
+            "sseAlgorithm": "aws:kms",
+            "kmsKeyId": "alias/amplify-schoolmanagementsystem-prod",
+            "bucketKeyEnabled": true,
+            "encryptInTransit": true,
+            "encryptAtRest": true
+          },
+          "lifecycleConfiguration": {
+            "deleteOldVersions": 30,
+            "transitionToIA": 30,
+            "transitionToGlacier": 90,
+            "transitionToDeepArchive": 2555,
+            "complianceArchiving": 2555,
+            "intelligentTiering": true
+          },
+          "accessLogging": {
+            "enabled": true,
+            "targetBucket": "schoolmanagementsystem-access-logs-prod-345678",
+            "targetPrefix": "access-logs/"
+          }
+        }
+      },
+      "api": {
+        "schoolapi": {
+          "service": "AppSync",
+          "providerPlugin": "@aws-amplify/amplify-category-api",
+          "GraphQLAPIIdOutput": "cdefghijklmnopqrstuvwxyzab",
+          "GraphQLAPIEndpointOutput": "https://cdefghijklmnopqrstuvwxyzab.appsync-api.us-east-1.amazonaws.com/graphql",
+          "GraphQLAPIKeyOutput": "da2-3456789012cdefghijklmnopqrstuvwxyzab",
+          "GraphQLAPIRegion": "us-east-1",
+          "GraphQLAPIArn": "arn:aws:appsync:us-east-1:123456789012:apis/cdefghijklmnopqrstuvwxyzab",
+          "DynamoDBTables": {
+            "Student": "Student-cdefghijklmnopqrstuvwxyzab-prod",
+            "Staff": "Staff-cdefghijklmnopqrstuvwxyzab-prod",
+            "Supply": "Supply-cdefghijklmnopqrstuvwxyzab-prod",
+            "Infrastructure": "Infrastructure-cdefghijklmnopqrstuvwxyzab-prod",
+            "Attendance": "Attendance-cdefghijklmnopqrstuvwxyzab-prod",
+            "AuditLog": "AuditLog-cdefghijklmnopqrstuvwxyzab-prod",
+            "Class": "Class-cdefghijklmnopqrstuvwxyzab-prod",
+            "Notification": "Notification-cdefghijklmnopqrstuvwxyzab-prod"
+          },
+          "DynamoDBTableArns": {
+            "Student": "arn:aws:dynamodb:us-east-1:123456789012:table/Student-cdefghijklmnopqrstuvwxyzab-prod",
+            "Staff": "arn:aws:dynamodb:us-east-1:123456789012:table/Staff-cdefghijklmnopqrstuvwxyzab-prod",
+            "Supply": "arn:aws:dynamodb:us-east-1:123456789012:table/Supply-cdefghijklmnopqrstuvwxyzab-prod",
+            "Infrastructure": "arn:aws:dynamodb:us-east-1:123456789012:table/Infrastructure-cdefghijklmnopqrstuvwxyzab-prod",
+            "Attendance": "arn:aws:dynamodb:us-east-1:123456789012:table/Attendance-cdefghijklmnopqrstuvwxyzab-prod",
+            "AuditLog": "arn:aws:dynamodb:us-east-1:123456789012:table/AuditLog-cdefghijklmnopqrstuvwxyzab-prod",
+            "Class": "arn:aws:dynamodb:us-east-1:123456789012:table/Class-cdefghijklmnopqrstuvwxyzab-prod",
+            "Notification": "arn:aws:dynamodb:us-east-1:123456789012:table/Notification-cdefghijklmnopqrstuvwxyzab-prod"
+          },
+          "GlobalTables": {
+            "enabled": true,
+            "regions": ["us-east-1", "us-west-2", "eu-west-1"],
+            "backupEnabled": true,
+            "pointInTimeRecovery": true
+          },
+          "educationalApiConfiguration": {
+            "authenticationTypes": ["AMAZON_COGNITO_USER_POOLS"],
+            "roleBasedAccess": true,
+            "dataEncryptionEnabled": true,
+            "auditLoggingEnabled": true,
+            "rateLimitingEnabled": true,
+            "wafEnabled": true,
+            "offlineFirstCapability": true,
+            "conflictResolution": "OPTIMISTIC_CONCURRENCY",
+            "cacheConfiguration": {
+              "enabled": true,
+              "ttl": 300,
+              "perRequestCachingEnabled": true
+            },
+            "fieldLevelEncryption": {
+              "enabled": true,
+              "encryptedFields": ["personalInfo", "parentContact", "medicalInfo"]
+            }
+          }
+        }
+      },
+      "function": {
+        "AdminQueries": {
+          "service": "Lambda",
+          "providerPlugin": "@aws-amplify/amplify-category-function",
+          "Arn": "arn:aws:lambda:us-east-1:123456789012:function:AdminQueries-prod",
+          "Name": "AdminQueries-prod",
+          "LambdaExecutionRole": "AdminQueries-LambdaRole-prod",
+          "LambdaExecutionRoleArn": "arn:aws:iam::123456789012:role/AdminQueries-LambdaRole-prod",
+          "CloudWatchRule": "AdminQueries-cloudWatchRule-prod",
+          "Region": "us-east-1",
+          "runtime": "nodejs18.x",
+          "timeout": 30,
+          "memorySize": 256,
+          "ReservedConcurrency": 5,
+          "DeadLetterConfig": {
+            "TargetArn": "arn:aws:sqs:us-east-1:123456789012:AdminQueries-dlq-prod"
+          }
+        },
+        "DataSyncProcessor": {
+          "service": "Lambda",
+          "providerPlugin": "@aws-amplify/amplify-category-function",
+          "Arn": "arn:aws:lambda:us-east-1:123456789012:function:DataSyncProcessor-prod",
+          "Name": "DataSyncProcessor-prod",
+          "LambdaExecutionRole": "DataSyncProcessor-LambdaRole-prod",
+          "LambdaExecutionRoleArn": "arn:aws:iam::123456789012:role/DataSyncProcessor-LambdaRole-prod",
+          "Region": "us-east-1",
+          "runtime": "nodejs18.x",
+          "timeout": 300,
+          "memorySize": 512,
+          "ReservedConcurrency": 10,
+          "EventSourceMappings": [
+            {
+              "UUID": "34567890-3456-3456-3456-345678901234",
+              "EventSourceArn": "arn:aws:dynamodb:us-east-1:123456789012:table/Student-cdefghijklmnopqrstuvwxyzab-prod/stream/2024-12-01T02:00:00.000",
+              "StartingPosition": "LATEST",
+              "BatchSize": 10,
+              "MaximumBatchingWindowInSeconds": 5,
+              "ParallelizationFactor": 2
+            }
+          ]
+        },
+        "ConflictResolver": {
+          "service": "Lambda",
+          "providerPlugin": "@aws-amplify/amplify-category-function",
+          "Arn": "arn:aws:lambda:us-east-1:123456789012:function:ConflictResolver-prod",
+          "Name": "ConflictResolver-prod",
+          "LambdaExecutionRole": "ConflictResolver-LambdaRole-prod",
+          "LambdaExecutionRoleArn": "arn:aws:iam::123456789012:role/ConflictResolver-LambdaRole-prod",
+          "Region": "us-east-1",
+          "runtime": "nodejs18.x",
+          "timeout": 60,
+          "memorySize": 256,
+          "ReservedConcurrency": 3
+        },
+        "ComplianceValidator": {
+          "service": "Lambda",
+          "providerPlugin": "@aws-amplify/amplify-category-function",
+          "Arn": "arn:aws:lambda:us-east-1:123456789012:function:ComplianceValidator-prod",
+          "Name": "ComplianceValidator-prod",
+          "LambdaExecutionRole": "ComplianceValidator-LambdaRole-prod",
+          "LambdaExecutionRoleArn": "arn:aws:iam::123456789012:role/ComplianceValidator-LambdaRole-prod",
+          "ScheduleExpression": "rate(6 hours)",
+          "Region": "us-east-1",
+          "runtime": "nodejs18.x",
+          "timeout": 120,
+          "memorySize": 512,
+          "ReservedConcurrency": 2
+        },
+        "NotificationProcessor": {
+          "service": "Lambda",
+          "providerPlugin": "@aws-amplify/amplify-category-function",
+          "Arn": "arn:aws:lambda:us-east-1:123456789012:function:NotificationProcessor-prod",
+          "Name": "NotificationProcessor-prod",
+          "LambdaExecutionRole": "NotificationProcessor-LambdaRole-prod",
+          "LambdaExecutionRoleArn": "arn:aws:iam::123456789012:role/NotificationProcessor-LambdaRole-prod",
+          "Region": "us-east-1",
+          "runtime": "nodejs18.x",
+          "timeout": 30,
+          "memorySize": 256,
+          "ReservedConcurrency": 5
+        }
+      },
+      "analytics": {
+        "schoolanalytics": {
+          "service": "Pinpoint",
+          "providerPlugin": "@aws-amplify/amplify-category-analytics",
+          "Id": "34567890123456789012345678901234",
+          "Region": "us-east-1",
+          "appName": "schoolmanagementsystem_analytics_prod",
+          "KinesisStreamArn": "arn:aws:kinesis:us-east-1:123456789012:stream/school-analytics-stream-prod",
+          "KinesisStreamShards": 5,
+          "educationalAnalyticsConfig": {
+            "privacyCompliant": true,
+            "ferpaCompliant": true,
+            "coppaCompliant": true,
+            "offlineDataCollection": true,
+            "parentalConsentTracking": true,
+            "advancedPrivacyControls": true,
+            "dataAnonymization": true,
+            "usagePatternsTracking": true,
+            "performanceMetrics": true,
+            "complianceReporting": true
+          },
+          "dataRetention": {
+            "eventDataRetention": 90,
+            "campaignDataRetention": 365,
+            "endpointDataRetention": 730
+          }
+        }
+      },
+      "hosting": {
+        "amplifyhosting": {
+          "service": "AmplifyHosting",
+          "providerPlugin": "@aws-amplify/amplify-category-hosting",
+          "type": "cicd",
+          "appId": "d1234567890123",
+          "envName": "prod",
+          "branchName": "production",
+          "domainName": "schoolmgmt.edu",
+          "cloudFrontDistribution": "E3456789012CDE",
+          "customDomain": {
+            "enabled": true,
+            "domainName": "schoolmgmt.edu",
+            "alternativeDomains": ["www.schoolmgmt.edu", "app.schoolmgmt.edu"],
+            "certificateArn": "arn:aws:acm:us-east-1:123456789012:certificate/34567890-3456-3456-3456-345678901234"
+          },
+          "wafConfiguration": {
+            "enabled": true,
+            "webAclArn": "arn:aws:wafv2:us-east-1:123456789012:global/webacl/school-mgmt-prod-waf/12345678-1234-1234-1234-123456789012",
+            "rules": [
+              "AWSManagedRulesCommonRuleSet",
+              "AWSManagedRulesKnownBadInputsRuleSet",
+              "AWSManagedRulesAnonymousIpList"
+            ]
+          },
+          "pwaConfiguration": {
+            "serviceWorkerEnabled": true,
+            "manifestEnabled": true,
+            "offlineCapabilities": true,
+            "cacheStrategies": ["CacheFirst", "NetworkFirst", "StaleWhileRevalidate"],
+            "performanceOptimization": true,
+            "compressionEnabled": true,
+            "imageOptimization": true
+          }
+        }
+      }
+    },
+    "parameters": {
+      "AMPLIFY_function_AdminQueries_deploymentBucketName": "amplify-schoolmanagementsystem-prod-20241201000003-deployment",
+      "AMPLIFY_function_AdminQueries_s3Key": "amplify-builds/AdminQueries-3456789012-build.zip",
+      "AMPLIFY_function_DataSyncProcessor_deploymentBucketName": "amplify-schoolmanagementsystem-prod-20241201000003-deployment",
+      "AMPLIFY_function_DataSyncProcessor_s3Key": "amplify-builds/DataSyncProcessor-3456789012-build.zip",
+      "AMPLIFY_function_ConflictResolver_deploymentBucketName": "amplify-schoolmanagementsystem-prod-20241201000003-deployment",
+      "AMPLIFY_function_ConflictResolver_s3Key": "amplify-builds/ConflictResolver-3456789012-build.zip",
+      "AMPLIFY_function_ComplianceValidator_deploymentBucketName": "amplify-schoolmanagementsystem-prod-20241201000003-deployment",
+      "AMPLIFY_function_ComplianceValidator_s3Key": "amplify-builds/ComplianceValidator-3456789012-build.zip",
+      "AMPLIFY_function_NotificationProcessor_deploymentBucketName": "amplify-schoolmanagementsystem-prod-20241201000003-deployment",
+      "AMPLIFY_function_NotificationProcessor_s3Key": "amplify-builds/NotificationProcessor-3456789012-build.zip"
+    },
+    "secrets": {
+      "AMPLIFY_auth_schoolauth_googleClientId": "3456789012-cdefghijklmnopqrstuvwxyzab.apps.googleusercontent.com",
+      "AMPLIFY_auth_schoolauth_googleClientSecret": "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5678",
+      "AMPLIFY_auth_schoolauth_facebookAppId": "3456789012345678",
+      "AMPLIFY_auth_schoolauth_facebookAppSecret": "cdefghijklmnopqrstuvwxyzab345678901",
+      "AMPLIFY_notifications_fcmApiKey": "AAAAcdefghi:APA91bIjklmnopqrstuvwxyzab3456789012cdefghijklmnopqrstuvwxyzab",
+      "AMPLIFY_analytics_schoolanalytics_apiKey": "da2-3456789012cdefghijklmnopqrstuvwxyzab",
+      "AMPLIFY_encryption_masterKey": "alias/amplify-schoolmanagementsystem-prod-master-key",
+      "AMPLIFY_compliance_auditKey": "alias/amplify-schoolmanagementsystem-prod-audit-key",
+      "AMPLIFY_encryption_fieldLevelKey": "alias/amplify-schoolmanagementsystem-prod-field-encryption-key"
+    },
+    "educationalEnvironmentConfig": {
+      "academicYear": "2024-2025",
+      "schoolSystem": "K-12",
+      "complianceLevel": "FERPA_COPPA_ENHANCED",
+      "offlineOperationDays": 30,
+      "dataRetentionYears": 7,
+      "encryptionLevel": "AES256_KMS",
+      "auditingLevel": "COMPREHENSIVE_ENHANCED",
+      "roleBasedAccess": true,
+      "parentalConsentRequired": true,
+      "backgroundSyncEnabled": true,
+      "conflictResolutionEnabled": true,
+      "emergencyNotificationEnabled": true,
+      "performanceMonitoring": true,
+      "complianceValidation": "strict",
+      "disasterRecovery": true,
+      "globalReplication": true,
+      "advancedSecurity": true,
+      "dataGovernance": "enforced",
+      "productionFeatures": {
+        "highAvailability": true,
+        "autoScaling": true,
+        "loadBalancing": true,
+        "healthChecks": true,
+        "alerting": true,
+        "backupAutomation": true,
+        "complianceReporting": true,
+        "securityMonitoring": true
+      }
+    }
+  }
+}
