@@ -1,0 +1,2234 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2024-01-15T00:00:00Z",
+  "metadata": {
+    "description": "Comprehensive AWS IAM roles configuration for the School Management System Progressive Web Application infrastructure deployment",
+    "compliance": ["FERPA", "COPPA"],
+    "educationalOptimization": true,
+    "offlineFirstSupport": true,
+    "multiTenantArchitecture": true,
+    "globalVariables": {
+      "IAM_ROLES_VERSION": "1.0.0",
+      "AWS_ACCOUNT_PLACEHOLDER": "123456789012",
+      "EDUCATIONAL_IAM_ROLE_COUNT": 15,
+      "SERVICE_ROLE_COUNT": 8,
+      "APPLICATION_ROLE_COUNT": 4,
+      "COMPLIANCE_ROLE_COUNT": 3,
+      "AWS_REGION_PRIMARY": "us-east-1",
+      "AWS_REGION_SECONDARY": "us-west-2",
+      "EDUCATIONAL_TAG_STRUCTURE": {
+        "Application": "SchoolManagement",
+        "Environment": "${environment}",
+        "Compliance": "FERPA_COPPA",
+        "DataClassification": "Educational-Sensitive"
+      }
+    }
+  },
+  "awsServiceRoles": {
+    "amplifyServiceRole": {
+      "roleName": "EducationalAmplifyServiceRole",
+      "roleId": "ESR-AMPLIFY-001",
+      "description": "AWS Amplify service role for Progressive Web Application hosting, CI/CD pipeline management, and educational PWA deployment with offline-first optimization",
+      "version": "1.0.0",
+      "lastUpdated": "2024-01-15T00:00:00Z",
+      "assumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "amplify.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole",
+            "Condition": {
+              "StringEquals": {
+                "aws:SourceAccount": "${AWS_ACCOUNT_PLACEHOLDER}"
+              }
+            }
+          }
+        ]
+      },
+      "attachedPolicies": [
+        {
+          "policyName": "EducationalAmplifyBasePolicy",
+          "policyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "s3:GetObject",
+                  "s3:PutObject",
+                  "s3:DeleteObject",
+                  "s3:ListBucket"
+                ],
+                "Resource": [
+                  "arn:aws:s3:::educational-amplify-*",
+                  "arn:aws:s3:::educational-amplify-*/*"
+                ]
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "cloudfront:CreateInvalidation",
+                  "cloudfront:GetInvalidation",
+                  "cloudfront:ListInvalidations"
+                ],
+                "Resource": "arn:aws:cloudfront::${AWS_ACCOUNT_PLACEHOLDER}:distribution/*"
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "logs:CreateLogGroup",
+                  "logs:CreateLogStream",
+                  "logs:PutLogEvents",
+                  "logs:DescribeLogGroups",
+                  "logs:DescribeLogStreams"
+                ],
+                "Resource": "arn:aws:logs:*:${AWS_ACCOUNT_PLACEHOLDER}:log-group:/aws/amplify/*"
+              }
+            ]
+          }
+        }
+      ],
+      "educationalContext": {
+        "applicableInstitutions": ["public_schools", "private_schools", "charter_schools", "district_offices"],
+        "dataAccess": "infrastructure_deployment_only",
+        "complianceLevel": "ADMINISTRATIVE",
+        "auditRequired": true
+      },
+      "tags": {
+        "Application": "SchoolManagement",
+        "Service": "Amplify",
+        "Environment": "${environment}",
+        "Compliance": "FERPA_COPPA",
+        "DataClassification": "Infrastructure",
+        "Purpose": "PWAHosting"
+      }
+    },
+    "cloudFrontServiceRole": {
+      "roleName": "EducationalCloudFrontServiceRole",
+      "roleId": "ESR-CLOUDFRONT-001",
+      "description": "CloudFront service role for global content delivery network, educational caching strategies, and PWA optimization with 600+ edge locations worldwide",
+      "version": "1.0.0",
+      "lastUpdated": "2024-01-15T00:00:00Z",
+      "assumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "cloudfront.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole",
+            "Condition": {
+              "StringEquals": {
+                "aws:SourceAccount": "${AWS_ACCOUNT_PLACEHOLDER}"
+              }
+            }
+          }
+        ]
+      },
+      "attachedPolicies": [
+        {
+          "policyName": "EducationalCloudFrontPolicy",
+          "policyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "s3:GetObject",
+                  "s3:ListBucket"
+                ],
+                "Resource": [
+                  "arn:aws:s3:::educational-static-*",
+                  "arn:aws:s3:::educational-static-*/*"
+                ]
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "wafv2:GetWebACL",
+                  "wafv2:AssociateWebACL"
+                ],
+                "Resource": "arn:aws:wafv2:*:${AWS_ACCOUNT_PLACEHOLDER}:*/webacl/educational-*/*"
+              }
+            ]
+          }
+        }
+      ],
+      "educationalContext": {
+        "applicableInstitutions": ["all_educational_institutions"],
+        "dataAccess": "public_educational_content_only",
+        "complianceLevel": "GENERAL",
+        "auditRequired": false
+      },
+      "tags": {
+        "Application": "SchoolManagement",
+        "Service": "CloudFront",
+        "Environment": "${environment}",
+        "Compliance": "FERPA_COPPA",
+        "DataClassification": "Public",
+        "Purpose": "ContentDelivery"
+      }
+    },
+    "lambdaExecutionRole": {
+      "roleName": "EducationalLambdaExecutionRole",
+      "roleId": "ESR-LAMBDA-001",
+      "description": "Lambda execution role for educational backend operations including data synchronization, compliance monitoring, workflow automation, and FERPA-compliant processing",
+      "version": "1.0.0",
+      "lastUpdated": "2024-01-15T00:00:00Z",
+      "assumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "lambda.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "attachedPolicies": [
+        {
+          "policyName": "EducationalLambdaBaseExecutionPolicy",
+          "policyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "logs:CreateLogGroup",
+                  "logs:CreateLogStream",
+                  "logs:PutLogEvents"
+                ],
+                "Resource": "arn:aws:logs:*:${AWS_ACCOUNT_PLACEHOLDER}:log-group:/aws/lambda/educational-*"
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "dynamodb:GetItem",
+                  "dynamodb:PutItem",
+                  "dynamodb:UpdateItem",
+                  "dynamodb:DeleteItem",
+                  "dynamodb:Query",
+                  "dynamodb:Scan"
+                ],
+                "Resource": [
+                  "arn:aws:dynamodb:*:${AWS_ACCOUNT_PLACEHOLDER}:table/educational-*",
+                  "arn:aws:dynamodb:*:${AWS_ACCOUNT_PLACEHOLDER}:table/educational-*/index/*"
+                ]
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "s3:GetObject",
+                  "s3:PutObject",
+                  "s3:DeleteObject"
+                ],
+                "Resource": "arn:aws:s3:::educational-*/*"
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "kms:Decrypt",
+                  "kms:Encrypt",
+                  "kms:GenerateDataKey"
+                ],
+                "Resource": "arn:aws:kms:*:${AWS_ACCOUNT_PLACEHOLDER}:key/*",
+                "Condition": {
+                  "StringEquals": {
+                    "kms:ViaService": [
+                      "s3.*.amazonaws.com",
+                      "dynamodb.*.amazonaws.com"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "educationalContext": {
+        "applicableInstitutions": ["all_educational_institutions"],
+        "dataAccess": "encrypted_educational_data",
+        "complianceLevel": "FERPA",
+        "auditRequired": true
+      },
+      "tags": {
+        "Application": "SchoolManagement",
+        "Service": "Lambda",
+        "Environment": "${environment}",
+        "Compliance": "FERPA_COPPA",
+        "DataClassification": "Educational-Sensitive",
+        "Purpose": "BackendProcessing"
+      }
+    },
+    "dynamoDBServiceRole": {
+      "roleName": "EducationalDynamoDBServiceRole",
+      "roleId": "ESR-DYNAMODB-001",
+      "description": "DynamoDB service role for educational cloud synchronization, conflict resolution, audit trails, and global table replication with FERPA-compliant data handling",
+      "version": "1.0.0",
+      "lastUpdated": "2024-01-15T00:00:00Z",
+      "assumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "dynamodb.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "attachedPolicies": [
+        {
+          "policyName": "EducationalDynamoDBReplicationPolicy",
+          "policyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "dynamodb:CreateGlobalTable",
+                  "dynamodb:UpdateGlobalTable",
+                  "dynamodb:DescribeGlobalTable",
+                  "dynamodb:ListGlobalTables"
+                ],
+                "Resource": "arn:aws:dynamodb:*:${AWS_ACCOUNT_PLACEHOLDER}:table/educational-*"
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "dynamodb:EnableKinesisStreamingDestination",
+                  "dynamodb:DisableKinesisStreamingDestination",
+                  "dynamodb:DescribeKinesisStreamingDestination"
+                ],
+                "Resource": "arn:aws:dynamodb:*:${AWS_ACCOUNT_PLACEHOLDER}:table/educational-*"
+              }
+            ]
+          }
+        }
+      ],
+      "educationalContext": {
+        "applicableInstitutions": ["all_educational_institutions"],
+        "dataAccess": "synchronization_metadata_only",
+        "complianceLevel": "FERPA",
+        "auditRequired": true
+      },
+      "tags": {
+        "Application": "SchoolManagement",
+        "Service": "DynamoDB",
+        "Environment": "${environment}",
+        "Compliance": "FERPA_COPPA",
+        "DataClassification": "Educational-Sensitive",
+        "Purpose": "DataSynchronization"
+      }
+    },
+    "s3ServiceRole": {
+      "roleName": "EducationalS3ServiceRole",
+      "roleId": "ESR-S3-001",
+      "description": "S3 service role for educational storage infrastructure including document storage, photo management, backup operations, and intelligent tiering with FERPA-compliant encryption",
+      "version": "1.0.0",
+      "lastUpdated": "2024-01-15T00:00:00Z",
+      "assumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "s3.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "attachedPolicies": [
+        {
+          "policyName": "EducationalS3ReplicationPolicy",
+          "policyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "s3:GetObjectVersionForReplication",
+                  "s3:GetObjectVersionAcl",
+                  "s3:GetObjectVersionTagging",
+                  "s3:ListBucket"
+                ],
+                "Resource": [
+                  "arn:aws:s3:::educational-*",
+                  "arn:aws:s3:::educational-*/*"
+                ]
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "s3:ReplicateObject",
+                  "s3:ReplicateDelete",
+                  "s3:ReplicateTags"
+                ],
+                "Resource": "arn:aws:s3:::educational-*-replica/*"
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "kms:Decrypt",
+                  "kms:GenerateDataKey"
+                ],
+                "Resource": "arn:aws:kms:*:${AWS_ACCOUNT_PLACEHOLDER}:key/*",
+                "Condition": {
+                  "StringEquals": {
+                    "kms:ViaService": "s3.*.amazonaws.com"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "educationalContext": {
+        "applicableInstitutions": ["all_educational_institutions"],
+        "dataAccess": "educational_documents_and_media",
+        "complianceLevel": "FERPA",
+        "auditRequired": true
+      },
+      "tags": {
+        "Application": "SchoolManagement",
+        "Service": "S3",
+        "Environment": "${environment}",
+        "Compliance": "FERPA_COPPA",
+        "DataClassification": "Educational-Sensitive",
+        "Purpose": "DataStorage"
+      }
+    },
+    "cognitoServiceRole": {
+      "roleName": "EducationalCognitoServiceRole",
+      "roleId": "ESR-COGNITO-001",
+      "description": "Cognito service role for educational authentication, user pool management, identity federation, and FERPA-compliant session management with MFA support for administrative roles",
+      "version": "1.0.0",
+      "lastUpdated": "2024-01-15T00:00:00Z",
+      "assumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "cognito-idp.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "attachedPolicies": [
+        {
+          "policyName": "EducationalCognitoUserPoolPolicy",
+          "policyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "ses:SendEmail",
+                  "ses:SendRawEmail"
+                ],
+                "Resource": "arn:aws:ses:*:${AWS_ACCOUNT_PLACEHOLDER}:identity/*educational*"
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "sns:Publish"
+                ],
+                "Resource": "arn:aws:sns:*:${AWS_ACCOUNT_PLACEHOLDER}:educational-*"
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "kms:Decrypt",
+                  "kms:Encrypt",
+                  "kms:GenerateDataKey"
+                ],
+                "Resource": "arn:aws:kms:*:${AWS_ACCOUNT_PLACEHOLDER}:key/*",
+                "Condition": {
+                  "StringEquals": {
+                    "kms:ViaService": "cognito-idp.*.amazonaws.com"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "educationalContext": {
+        "applicableInstitutions": ["all_educational_institutions"],
+        "dataAccess": "authentication_and_session_data",
+        "complianceLevel": "FERPA",
+        "auditRequired": true
+      },
+      "tags": {
+        "Application": "SchoolManagement",
+        "Service": "Cognito",
+        "Environment": "${environment}",
+        "Compliance": "FERPA_COPPA",
+        "DataClassification": "Educational-Sensitive",
+        "Purpose": "Authentication"
+      }
+    },
+    "kmsServiceRole": {
+      "roleName": "EducationalKMSServiceRole",
+      "roleId": "ESR-KMS-001",
+      "description": "KMS service role for educational data encryption key management, automatic key rotation, and FERPA-compliant encryption controls with multi-tenant key isolation",
+      "version": "1.0.0",
+      "lastUpdated": "2024-01-15T00:00:00Z",
+      "assumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "kms.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "attachedPolicies": [
+        {
+          "policyName": "EducationalKMSKeyManagementPolicy",
+          "policyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "cloudtrail:CreateTrail",
+                  "cloudtrail:StartLogging",
+                  "cloudtrail:StopLogging",
+                  "cloudtrail:DescribeTrails"
+                ],
+                "Resource": "arn:aws:cloudtrail:*:${AWS_ACCOUNT_PLACEHOLDER}:trail/educational-kms-*"
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "logs:CreateLogGroup",
+                  "logs:CreateLogStream",
+                  "logs:PutLogEvents"
+                ],
+                "Resource": "arn:aws:logs:*:${AWS_ACCOUNT_PLACEHOLDER}:log-group:/aws/kms/educational-*"
+              }
+            ]
+          }
+        }
+      ],
+      "educationalContext": {
+        "applicableInstitutions": ["all_educational_institutions"],
+        "dataAccess": "encryption_key_metadata_only",
+        "complianceLevel": "HIGH_SECURITY",
+        "auditRequired": true
+      },
+      "tags": {
+        "Application": "SchoolManagement",
+        "Service": "KMS",
+        "Environment": "${environment}",
+        "Compliance": "FERPA_COPPA",
+        "DataClassification": "Security-Infrastructure",
+        "Purpose": "DataEncryption"
+      }
+    },
+    "wafServiceRole": {
+      "roleName": "EducationalWAFServiceRole",
+      "roleId": "ESR-WAF-001",
+      "description": "WAF service role for educational web application firewall, threat protection, rate limiting, and security monitoring with educational-specific rules and geo-blocking",
+      "version": "1.0.0",
+      "lastUpdated": "2024-01-15T00:00:00Z",
+      "assumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "wafv2.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "attachedPolicies": [
+        {
+          "policyName": "EducationalWAFLoggingPolicy",
+          "policyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "logs:CreateLogGroup",
+                  "logs:CreateLogStream",
+                  "logs:PutLogEvents",
+                  "logs:DescribeLogGroups",
+                  "logs:DescribeLogStreams"
+                ],
+                "Resource": "arn:aws:logs:*:${AWS_ACCOUNT_PLACEHOLDER}:log-group:/aws/wafv2/educational-*"
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "firehose:PutRecord",
+                  "firehose:PutRecordBatch"
+                ],
+                "Resource": "arn:aws:firehose:*:${AWS_ACCOUNT_PLACEHOLDER}:deliverystream/educational-waf-*"
+              }
+            ]
+          }
+        }
+      ],
+      "educationalContext": {
+        "applicableInstitutions": ["all_educational_institutions"],
+        "dataAccess": "security_event_logs_only",
+        "complianceLevel": "ADMINISTRATIVE",
+        "auditRequired": true
+      },
+      "tags": {
+        "Application": "SchoolManagement",
+        "Service": "WAF",
+        "Environment": "${environment}",
+        "Compliance": "FERPA_COPPA",
+        "DataClassification": "Security-Monitoring",
+        "Purpose": "SecurityProtection"
+      }
+    }
+  },
+  "educationalApplicationRoles": {
+    "districtAdminRole": {
+      "roleName": "EducationalDistrictAdminRole",
+      "roleId": "EAR-DISTRICT-001",
+      "description": "District/National Administrator role with comprehensive multi-school oversight, policy management, resource allocation, and full system access with enhanced audit requirements",
+      "version": "1.0.0",
+      "lastUpdated": "2024-01-15T00:00:00Z",
+      "educationalHierarchy": {
+        "level": 1,
+        "scope": "DISTRICT_WIDE",
+        "inheritedRoles": [],
+        "delegatedRoles": ["principal", "teacher", "supply_officer"]
+      },
+      "assumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": "arn:aws:iam::${AWS_ACCOUNT_PLACEHOLDER}:root"
+            },
+            "Action": "sts:AssumeRole",
+            "Condition": {
+              "StringEquals": {
+                "cognito-identity.amazonaws.com:aud": "${COGNITO_IDENTITY_POOL_ID}",
+                "custom:role": "DISTRICT_ADMIN"
+              },
+              "ForAnyValue:StringLike": {
+                "cognito-identity.amazonaws.com:amr": "authenticated"
+              }
+            }
+          }
+        ]
+      },
+      "attachedPolicies": [
+        {
+          "policyName": "EducationalDistrictAdminPolicy",
+          "policyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "s3:GetObject",
+                  "s3:PutObject",
+                  "s3:DeleteObject",
+                  "s3:ListBucket"
+                ],
+                "Resource": [
+                  "arn:aws:s3:::educational-${DISTRICT_ID}/*",
+                  "arn:aws:s3:::educational-${DISTRICT_ID}"
+                ]
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "dynamodb:GetItem",
+                  "dynamodb:PutItem",
+                  "dynamodb:UpdateItem",
+                  "dynamodb:DeleteItem",
+                  "dynamodb:Query",
+                  "dynamodb:Scan"
+                ],
+                "Resource": "arn:aws:dynamodb:*:${AWS_ACCOUNT_PLACEHOLDER}:table/educational-*",
+                "Condition": {
+                  "ForAllValues:StringEquals": {
+                    "dynamodb:Attributes": [
+                      "district_id",
+                      "school_id",
+                      "student_data",
+                      "staff_data",
+                      "supply_data",
+                      "infrastructure_data",
+                      "audit_data"
+                    ]
+                  }
+                }
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "cognito-idp:AdminCreateUser",
+                  "cognito-idp:AdminDeleteUser",
+                  "cognito-idp:AdminUpdateUserAttributes",
+                  "cognito-idp:AdminGetUser",
+                  "cognito-idp:ListUsers"
+                ],
+                "Resource": "arn:aws:cognito-idp:*:${AWS_ACCOUNT_PLACEHOLDER}:userpool/*"
+              }
+            ]
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "type": "DISTRICT_SCOPE",
+          "description": "Access limited to assigned district schools",
+          "implementation": "Resource ARN must contain district identifier"
+        },
+        {
+          "type": "FERPA_LEVEL",
+          "description": "Enhanced FERPA compliance with full audit trail",
+          "implementation": "All educational record access logged and monitored"
+        },
+        {
+          "type": "TIME_WINDOW",
+          "description": "Administrative access during business hours",
+          "implementation": "Access restricted to 6 AM - 10 PM local time"
+        }
+      ],
+      "educationalContext": {
+        "applicableInstitutions": ["district_offices", "multi_school_systems"],
+        "dataAccess": "multi_school_educational_data",
+        "complianceLevel": "FERPA",
+        "auditRequired": true,
+        "mfaRequired": true
+      },
+      "tags": {
+        "Application": "SchoolManagement",
+        "Role": "DistrictAdmin",
+        "Environment": "${environment}",
+        "Compliance": "FERPA_COPPA",
+        "DataClassification": "Educational-Sensitive",
+        "Purpose": "DistrictManagement"
+      }
+    },
+    "principalRole": {
+      "roleName": "EducationalPrincipalRole",
+      "roleId": "EAR-PRINCIPAL-001",
+      "description": "Principal role with comprehensive school-wide management including student oversight, staff supervision, resource allocation, and infrastructure management with school-scope limitations",
+      "version": "1.0.0",
+      "lastUpdated": "2024-01-15T00:00:00Z",
+      "educationalHierarchy": {
+        "level": 2,
+        "scope": "SCHOOL_WIDE",
+        "inheritedRoles": [],
+        "delegatedRoles": ["teacher", "supply_officer"]
+      },
+      "assumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": "arn:aws:iam::${AWS_ACCOUNT_PLACEHOLDER}:root"
+            },
+            "Action": "sts:AssumeRole",
+            "Condition": {
+              "StringEquals": {
+                "cognito-identity.amazonaws.com:aud": "${COGNITO_IDENTITY_POOL_ID}",
+                "custom:role": "PRINCIPAL"
+              },
+              "ForAnyValue:StringLike": {
+                "cognito-identity.amazonaws.com:amr": "authenticated"
+              }
+            }
+          }
+        ]
+      },
+      "attachedPolicies": [
+        {
+          "policyName": "EducationalPrincipalPolicy",
+          "policyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "s3:GetObject",
+                  "s3:PutObject",
+                  "s3:DeleteObject",
+                  "s3:ListBucket"
+                ],
+                "Resource": [
+                  "arn:aws:s3:::educational-${DISTRICT_ID}/${SCHOOL_ID}/*",
+                  "arn:aws:s3:::educational-${DISTRICT_ID}/${SCHOOL_ID}"
+                ]
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "dynamodb:GetItem",
+                  "dynamodb:PutItem",
+                  "dynamodb:UpdateItem",
+                  "dynamodb:DeleteItem",
+                  "dynamodb:Query",
+                  "dynamodb:Scan"
+                ],
+                "Resource": "arn:aws:dynamodb:*:${AWS_ACCOUNT_PLACEHOLDER}:table/educational-*",
+                "Condition": {
+                  "StringEquals": {
+                    "dynamodb:LeadingKeys": ["${SCHOOL_ID}"]
+                  }
+                }
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "cognito-idp:AdminGetUser",
+                  "cognito-idp:ListUsers"
+                ],
+                "Resource": "arn:aws:cognito-idp:*:${AWS_ACCOUNT_PLACEHOLDER}:userpool/*",
+                "Condition": {
+                  "StringEquals": {
+                    "custom:school_id": "${SCHOOL_ID}"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "type": "SCHOOL_SCOPE",
+          "description": "Access limited to assigned school only",
+          "implementation": "Resource ARN must contain school identifier"
+        },
+        {
+          "type": "FERPA_LEVEL",
+          "description": "FERPA compliance with educational record protection",
+          "implementation": "Educational record access with legitimate interest logging"
+        },
+        {
+          "type": "ACADEMIC_YEAR",
+          "description": "Access limited to current and previous academic year",
+          "implementation": "Data filtering by academic year scope"
+        }
+      ],
+      "educationalContext": {
+        "applicableInstitutions": ["public_schools", "private_schools", "charter_schools"],
+        "dataAccess": "school_wide_educational_data",
+        "complianceLevel": "FERPA",
+        "auditRequired": true,
+        "mfaRequired": false
+      },
+      "tags": {
+        "Application": "SchoolManagement",
+        "Role": "Principal",
+        "Environment": "${environment}",
+        "Compliance": "FERPA_COPPA",
+        "DataClassification": "Educational-Sensitive",
+        "Purpose": "SchoolManagement"
+      }
+    },
+    "teacherRole": {
+      "roleName": "EducationalTeacherRole",
+      "roleId": "EAR-TEACHER-001",
+      "description": "Teacher role with class-specific access to assigned student data, attendance management, academic performance tracking, and limited supply access with class assignment constraints",
+      "version": "1.0.0",
+      "lastUpdated": "2024-01-15T00:00:00Z",
+      "educationalHierarchy": {
+        "level": 3,
+        "scope": "CLASS_ASSIGNMENT",
+        "inheritedRoles": [],
+        "delegatedRoles": []
+      },
+      "assumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": "arn:aws:iam::${AWS_ACCOUNT_PLACEHOLDER}:root"
+            },
+            "Action": "sts:AssumeRole",
+            "Condition": {
+              "StringEquals": {
+                "cognito-identity.amazonaws.com:aud": "${COGNITO_IDENTITY_POOL_ID}",
+                "custom:role": "TEACHER"
+              },
+              "ForAnyValue:StringLike": {
+                "cognito-identity.amazonaws.com:amr": "authenticated"
+              }
+            }
+          }
+        ]
+      },
+      "attachedPolicies": [
+        {
+          "policyName": "EducationalTeacherPolicy",
+          "policyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "s3:GetObject",
+                  "s3:PutObject"
+                ],
+                "Resource": [
+                  "arn:aws:s3:::educational-${DISTRICT_ID}/${SCHOOL_ID}/classes/${CLASS_ID}/*",
+                  "arn:aws:s3:::educational-${DISTRICT_ID}/${SCHOOL_ID}/students/${STUDENT_ID}/*"
+                ],
+                "Condition": {
+                  "StringEquals": {
+                    "s3:ExistingObjectTag/teacher_id": "${TEACHER_ID}"
+                  }
+                }
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "dynamodb:GetItem",
+                  "dynamodb:PutItem",
+                  "dynamodb:UpdateItem",
+                  "dynamodb:Query"
+                ],
+                "Resource": "arn:aws:dynamodb:*:${AWS_ACCOUNT_PLACEHOLDER}:table/educational-*",
+                "Condition": {
+                  "ForAllValues:StringEquals": {
+                    "dynamodb:Attributes": [
+                      "class_id",
+                      "student_id",
+                      "attendance_data",
+                      "academic_performance",
+                      "basic_info"
+                    ]
+                  },
+                  "StringEquals": {
+                    "dynamodb:LeadingKeys": ["${CLASS_ID}"]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "type": "CLASS_ASSIGNMENT",
+          "description": "Access limited to assigned classes only",
+          "implementation": "Resource access filtered by class assignment"
+        },
+        {
+          "type": "FERPA_LEVEL",
+          "description": "Limited educational record access with legitimate interest",
+          "implementation": "Access to assigned students only with audit logging"
+        },
+        {
+          "type": "TIME_WINDOW",
+          "description": "Access during school hours and reasonable preparation time",
+          "implementation": "Access restricted to 6 AM - 8 PM school days"
+        },
+        {
+          "type": "DATA_SENSITIVITY",
+          "description": "No access to highly sensitive records",
+          "implementation": "Blocked access to disciplinary and medical records"
+        }
+      ],
+      "educationalContext": {
+        "applicableInstitutions": ["public_schools", "private_schools", "charter_schools"],
+        "dataAccess": "assigned_student_educational_data",
+        "complianceLevel": "FERPA",
+        "auditRequired": true,
+        "mfaRequired": false
+      },
+      "tags": {
+        "Application": "SchoolManagement",
+        "Role": "Teacher",
+        "Environment": "${environment}",
+        "Compliance": "FERPA_COPPA",
+        "DataClassification": "Educational-Sensitive",
+        "Purpose": "ClassroomManagement"
+      }
+    },
+    "supplyOfficerRole": {
+      "roleName": "EducationalSupplyOfficerRole",
+      "roleId": "EAR-SUPPLY-001",
+      "description": "Supply Officer role with comprehensive inventory management, supply allocation tracking, asset lifecycle management, and limited student data access for allocation purposes",
+      "version": "1.0.0",
+      "lastUpdated": "2024-01-15T00:00:00Z",
+      "educationalHierarchy": {
+        "level": 3,
+        "scope": "SUPPLY_CHAIN",
+        "inheritedRoles": [],
+        "delegatedRoles": []
+      },
+      "assumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": "arn:aws:iam::${AWS_ACCOUNT_PLACEHOLDER}:root"
+            },
+            "Action": "sts:AssumeRole",
+            "Condition": {
+              "StringEquals": {
+                "cognito-identity.amazonaws.com:aud": "${COGNITO_IDENTITY_POOL_ID}",
+                "custom:role": "SUPPLY_OFFICER"
+              },
+              "ForAnyValue:StringLike": {
+                "cognito-identity.amazonaws.com:amr": "authenticated"
+              }
+            }
+          }
+        ]
+      },
+      "attachedPolicies": [
+        {
+          "policyName": "EducationalSupplyOfficerPolicy",
+          "policyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "s3:GetObject",
+                  "s3:PutObject",
+                  "s3:DeleteObject",
+                  "s3:ListBucket"
+                ],
+                "Resource": [
+                  "arn:aws:s3:::educational-${DISTRICT_ID}/${SCHOOL_ID}/supplies/*",
+                  "arn:aws:s3:::educational-${DISTRICT_ID}/${SCHOOL_ID}/infrastructure/*",
+                  "arn:aws:s3:::educational-${DISTRICT_ID}/${SCHOOL_ID}/supplies",
+                  "arn:aws:s3:::educational-${DISTRICT_ID}/${SCHOOL_ID}/infrastructure"
+                ]
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "dynamodb:GetItem",
+                  "dynamodb:PutItem",
+                  "dynamodb:UpdateItem",
+                  "dynamodb:DeleteItem",
+                  "dynamodb:Query",
+                  "dynamodb:Scan"
+                ],
+                "Resource": "arn:aws:dynamodb:*:${AWS_ACCOUNT_PLACEHOLDER}:table/educational-*",
+                "Condition": {
+                  "ForAllValues:StringEquals": {
+                    "dynamodb:Attributes": [
+                      "supply_id",
+                      "infrastructure_id",
+                      "allocation_data",
+                      "audit_trail",
+                      "basic_student_info"
+                    ]
+                  },
+                  "StringEquals": {
+                    "dynamodb:LeadingKeys": ["${SCHOOL_ID}"]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "type": "SCHOOL_SCOPE",
+          "description": "Access limited to assigned school supply chain",
+          "implementation": "Resource access filtered by school identifier"
+        },
+        {
+          "type": "DATA_SENSITIVITY",
+          "description": "Limited student data access for allocation purposes only",
+          "implementation": "Access to basic directory information only"
+        },
+        {
+          "type": "AUDIT_REQUIRED",
+          "description": "All supply transactions must be audited",
+          "implementation": "Comprehensive audit trail for all supply operations"
+        }
+      ],
+      "educationalContext": {
+        "applicableInstitutions": ["public_schools", "private_schools", "charter_schools"],
+        "dataAccess": "supply_chain_and_basic_student_data",
+        "complianceLevel": "GENERAL",
+        "auditRequired": true,
+        "mfaRequired": false
+      },
+      "tags": {
+        "Application": "SchoolManagement",
+        "Role": "SupplyOfficer",
+        "Environment": "${environment}",
+        "Compliance": "FERPA_COPPA",
+        "DataClassification": "Educational-General",
+        "Purpose": "SupplyManagement"
+      }
+    }
+  },
+  "complianceAndAuditRoles": {
+    "ferpaComplianceRole": {
+      "roleName": "EducationalFERPAComplianceRole",
+      "roleId": "CAR-FERPA-001",
+      "description": "FERPA Compliance role for educational record protection, privacy monitoring, consent management, and compliance verification with comprehensive audit capabilities",
+      "version": "1.0.0",
+      "lastUpdated": "2024-01-15T00:00:00Z",
+      "assumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": "arn:aws:iam::${AWS_ACCOUNT_PLACEHOLDER}:root"
+            },
+            "Action": "sts:AssumeRole",
+            "Condition": {
+              "StringEquals": {
+                "cognito-identity.amazonaws.com:aud": "${COGNITO_IDENTITY_POOL_ID}",
+                "custom:role": "FERPA_COMPLIANCE_OFFICER"
+              }
+            }
+          }
+        ]
+      },
+      "attachedPolicies": [
+        {
+          "policyName": "FERPAComplianceAuditPolicy",
+          "policyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "logs:DescribeLogGroups",
+                  "logs:DescribeLogStreams",
+                  "logs:GetLogEvents",
+                  "logs:FilterLogEvents"
+                ],
+                "Resource": "arn:aws:logs:*:${AWS_ACCOUNT_PLACEHOLDER}:log-group:/aws/*/educational-*"
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "dynamodb:GetItem",
+                  "dynamodb:Query",
+                  "dynamodb:Scan"
+                ],
+                "Resource": "arn:aws:dynamodb:*:${AWS_ACCOUNT_PLACEHOLDER}:table/educational-audit-*"
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "cloudtrail:GetTrailStatus",
+                  "cloudtrail:DescribeTrails",
+                  "cloudtrail:LookupEvents"
+                ],
+                "Resource": "*"
+              }
+            ]
+          }
+        }
+      ],
+      "educationalContext": {
+        "applicableInstitutions": ["all_educational_institutions"],
+        "dataAccess": "audit_and_compliance_data_only",
+        "complianceLevel": "FERPA",
+        "auditRequired": true,
+        "mfaRequired": true
+      },
+      "tags": {
+        "Application": "SchoolManagement",
+        "Role": "FERPACompliance",
+        "Environment": "${environment}",
+        "Compliance": "FERPA",
+        "DataClassification": "Compliance-Audit",
+        "Purpose": "FERPACompliance"
+      }
+    },
+    "coppaComplianceRole": {
+      "roleName": "EducationalCOPPAComplianceRole",
+      "roleId": "CAR-COPPA-001",
+      "description": "COPPA Compliance role for children under 13 privacy protection, parental consent management, and enhanced privacy controls with specialized audit requirements",
+      "version": "1.0.0",
+      "lastUpdated": "2024-01-15T00:00:00Z",
+      "assumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": "arn:aws:iam::${AWS_ACCOUNT_PLACEHOLDER}:root"
+            },
+            "Action": "sts:AssumeRole",
+            "Condition": {
+              "StringEquals": {
+                "cognito-identity.amazonaws.com:aud": "${COGNITO_IDENTITY_POOL_ID}",
+                "custom:role": "COPPA_COMPLIANCE_OFFICER"
+              }
+            }
+          }
+        ]
+      },
+      "attachedPolicies": [
+        {
+          "policyName": "COPPAComplianceMonitoringPolicy",
+          "policyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "dynamodb:GetItem",
+                  "dynamodb:Query",
+                  "dynamodb:Scan"
+                ],
+                "Resource": "arn:aws:dynamodb:*:${AWS_ACCOUNT_PLACEHOLDER}:table/educational-*",
+                "Condition": {
+                  "ForAllValues:StringEquals": {
+                    "dynamodb:Attributes": [
+                      "age_verification",
+                      "parental_consent",
+                      "privacy_settings",
+                      "data_collection_audit"
+                    ]
+                  }
+                }
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "s3:GetObject"
+                ],
+                "Resource": "arn:aws:s3:::educational-*/compliance/coppa/*"
+              }
+            ]
+          }
+        }
+      ],
+      "educationalContext": {
+        "applicableInstitutions": ["elementary_schools", "k12_schools"],
+        "dataAccess": "children_privacy_compliance_data",
+        "complianceLevel": "COPPA",
+        "auditRequired": true,
+        "mfaRequired": true
+      },
+      "tags": {
+        "Application": "SchoolManagement",
+        "Role": "COPPACompliance",
+        "Environment": "${environment}",
+        "Compliance": "COPPA",
+        "DataClassification": "Compliance-Audit",
+        "Purpose": "COPPACompliance"
+      }
+    },
+    "auditRole": {
+      "roleName": "EducationalAuditRole",
+      "roleId": "CAR-AUDIT-001",
+      "description": "Comprehensive audit role for security monitoring, compliance verification, forensic analysis, and educational data access auditing with read-only access to all audit trails",
+      "version": "1.0.0",
+      "lastUpdated": "2024-01-15T00:00:00Z",
+      "assumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": "arn:aws:iam::${AWS_ACCOUNT_PLACEHOLDER}:root"
+            },
+            "Action": "sts:AssumeRole",
+            "Condition": {
+              "StringEquals": {
+                "cognito-identity.amazonaws.com:aud": "${COGNITO_IDENTITY_POOL_ID}",
+                "custom:role": "AUDITOR"
+              }
+            }
+          }
+        ]
+      },
+      "attachedPolicies": [
+        {
+          "policyName": "EducationalAuditReadOnlyPolicy",
+          "policyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "logs:DescribeLogGroups",
+                  "logs:DescribeLogStreams",
+                  "logs:GetLogEvents",
+                  "logs:FilterLogEvents",
+                  "logs:StartQuery",
+                  "logs:StopQuery",
+                  "logs:GetQueryResults"
+                ],
+                "Resource": "*"
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "cloudtrail:GetTrailStatus",
+                  "cloudtrail:DescribeTrails",
+                  "cloudtrail:LookupEvents"
+                ],
+                "Resource": "*"
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "dynamodb:GetItem",
+                  "dynamodb:Query",
+                  "dynamodb:Scan"
+                ],
+                "Resource": "arn:aws:dynamodb:*:${AWS_ACCOUNT_PLACEHOLDER}:table/educational-audit-*"
+              }
+            ]
+          }
+        }
+      ],
+      "educationalContext": {
+        "applicableInstitutions": ["all_educational_institutions"],
+        "dataAccess": "audit_trails_and_security_logs",
+        "complianceLevel": "ADMINISTRATIVE",
+        "auditRequired": true,
+        "mfaRequired": true
+      },
+      "tags": {
+        "Application": "SchoolManagement",
+        "Role": "Auditor",
+        "Environment": "${environment}",
+        "Compliance": "FERPA_COPPA",
+        "DataClassification": "Audit-Logs",
+        "Purpose": "SecurityAudit"
+      }
+    }
+  },
+  "multiTenantRoles": {
+    "tenantIsolationRole": {
+      "roleName": "EducationalTenantIsolationRole",
+      "roleId": "MTR-ISOLATION-001",
+      "description": "Multi-tenant isolation role ensuring complete separation between educational institutions with zero cross-tenant data access and tenant-specific resource management",
+      "version": "1.0.0",
+      "lastUpdated": "2024-01-15T00:00:00Z",
+      "assumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "lambda.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "attachedPolicies": [
+        {
+          "policyName": "TenantIsolationEnforcementPolicy",
+          "policyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "dynamodb:GetItem",
+                  "dynamodb:PutItem",
+                  "dynamodb:UpdateItem",
+                  "dynamodb:DeleteItem",
+                  "dynamodb:Query"
+                ],
+                "Resource": "arn:aws:dynamodb:*:${AWS_ACCOUNT_PLACEHOLDER}:table/educational-*",
+                "Condition": {
+                  "StringEquals": {
+                    "dynamodb:LeadingKeys": ["${TENANT_ID}"]
+                  }
+                }
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "s3:GetObject",
+                  "s3:PutObject",
+                  "s3:DeleteObject"
+                ],
+                "Resource": "arn:aws:s3:::educational-${TENANT_ID}/*"
+              }
+            ]
+          }
+        }
+      ],
+      "educationalContext": {
+        "applicableInstitutions": ["all_educational_institutions"],
+        "dataAccess": "tenant_specific_data_only",
+        "complianceLevel": "HIGH_SECURITY",
+        "auditRequired": true
+      },
+      "tags": {
+        "Application": "SchoolManagement",
+        "Role": "TenantIsolation",
+        "Environment": "${environment}",
+        "Compliance": "FERPA_COPPA",
+        "DataClassification": "Tenant-Isolation",
+        "Purpose": "MultiTenantSecurity"
+      }
+    },
+    "crossTenantDataRole": {
+      "roleName": "EducationalCrossTenantDataRole",
+      "roleId": "MTR-CROSSTENANT-001",
+      "description": "Controlled cross-tenant data access role for legitimate educational scenarios including student transfers, district oversight, and aggregated reporting with enhanced approval workflows",
+      "version": "1.0.0",
+      "lastUpdated": "2024-01-15T00:00:00Z",
+      "assumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": "arn:aws:iam::${AWS_ACCOUNT_PLACEHOLDER}:root"
+            },
+            "Action": "sts:AssumeRole",
+            "Condition": {
+              "StringEquals": {
+                "custom:role": "DISTRICT_ADMIN"
+              },
+              "Bool": {
+                "aws:MultiFactorAuthPresent": "true"
+              }
+            }
+          }
+        ]
+      },
+      "attachedPolicies": [
+        {
+          "policyName": "CrossTenantEducationalDataPolicy",
+          "policyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "dynamodb:GetItem",
+                  "dynamodb:Query"
+                ],
+                "Resource": "arn:aws:dynamodb:*:${AWS_ACCOUNT_PLACEHOLDER}:table/educational-*",
+                "Condition": {
+                  "ForAllValues:StringEquals": {
+                    "dynamodb:Attributes": [
+                      "aggregate_data",
+                      "transfer_records",
+                      "district_summary"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "educationalContext": {
+        "applicableInstitutions": ["district_offices"],
+        "dataAccess": "aggregated_multi_tenant_data",
+        "complianceLevel": "FERPA",
+        "auditRequired": true,
+        "mfaRequired": true
+      },
+      "tags": {
+        "Application": "SchoolManagement",
+        "Role": "CrossTenant",
+        "Environment": "${environment}",
+        "Compliance": "FERPA_COPPA",
+        "DataClassification": "Cross-Tenant",
+        "Purpose": "CrossTenantAccess"
+      }
+    },
+    "tenantMonitoringRole": {
+      "roleName": "EducationalTenantMonitoringRole",
+      "roleId": "MTR-MONITORING-001",
+      "description": "Tenant-specific monitoring role for performance tracking, cost allocation, resource utilization, and compliance monitoring with per-tenant isolation",
+      "version": "1.0.0",
+      "lastUpdated": "2024-01-15T00:00:00Z",
+      "assumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": ["lambda.amazonaws.com", "monitoring.amazonaws.com"]
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "attachedPolicies": [
+        {
+          "policyName": "TenantMonitoringPolicy",
+          "policyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "cloudwatch:GetMetricStatistics",
+                  "cloudwatch:ListMetrics",
+                  "cloudwatch:PutMetricData"
+                ],
+                "Resource": "*",
+                "Condition": {
+                  "StringEquals": {
+                    "cloudwatch:namespace": "Educational/${TENANT_ID}"
+                  }
+                }
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "logs:CreateLogGroup",
+                  "logs:CreateLogStream",
+                  "logs:PutLogEvents"
+                ],
+                "Resource": "arn:aws:logs:*:${AWS_ACCOUNT_PLACEHOLDER}:log-group:/aws/educational/${TENANT_ID}/*"
+              }
+            ]
+          }
+        }
+      ],
+      "educationalContext": {
+        "applicableInstitutions": ["all_educational_institutions"],
+        "dataAccess": "monitoring_and_performance_data",
+        "complianceLevel": "ADMINISTRATIVE",
+        "auditRequired": false
+      },
+      "tags": {
+        "Application": "SchoolManagement",
+        "Role": "TenantMonitoring",
+        "Environment": "${environment}",
+        "Compliance": "FERPA_COPPA",
+        "DataClassification": "Monitoring-Data",
+        "Purpose": "TenantMonitoring"
+      }
+    }
+  },
+  "offlineFirstRoles": {
+    "serviceWorkerRole": {
+      "roleName": "EducationalServiceWorkerRole",
+      "roleId": "OFR-SERVICEWORKER-001",
+      "description": "Service worker deployment and management role for PWA offline functionality, cache management, and background sync with educational optimization",
+      "version": "1.0.0",
+      "lastUpdated": "2024-01-15T00:00:00Z",
+      "assumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "lambda.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "attachedPolicies": [
+        {
+          "policyName": "ServiceWorkerDeploymentPolicy",
+          "policyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "s3:GetObject",
+                  "s3:PutObject"
+                ],
+                "Resource": [
+                  "arn:aws:s3:::educational-*/sw.js",
+                  "arn:aws:s3:::educational-*/workbox-*",
+                  "arn:aws:s3:::educational-*/manifest.json"
+                ]
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "cloudfront:CreateInvalidation"
+                ],
+                "Resource": "arn:aws:cloudfront::${AWS_ACCOUNT_PLACEHOLDER}:distribution/*"
+              }
+            ]
+          }
+        }
+      ],
+      "educationalContext": {
+        "applicableInstitutions": ["all_educational_institutions"],
+        "dataAccess": "service_worker_assets_only",
+        "complianceLevel": "GENERAL",
+        "auditRequired": false
+      },
+      "tags": {
+        "Application": "SchoolManagement",
+        "Role": "ServiceWorker",
+        "Environment": "${environment}",
+        "Compliance": "FERPA_COPPA",
+        "DataClassification": "PWA-Assets",
+        "Purpose": "OfflineSupport"
+      }
+    },
+    "backgroundSyncRole": {
+      "roleName": "EducationalBackgroundSyncRole",
+      "roleId": "OFR-BACKGROUNDSYNC-001",
+      "description": "Background synchronization role for offline-to-online data sync, conflict resolution, and educational data integrity with FERPA-compliant processing",
+      "version": "1.0.0",
+      "lastUpdated": "2024-01-15T00:00:00Z",
+      "assumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "lambda.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "attachedPolicies": [
+        {
+          "policyName": "BackgroundSyncPolicy",
+          "policyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "dynamodb:GetItem",
+                  "dynamodb:PutItem",
+                  "dynamodb:UpdateItem",
+                  "dynamodb:Query",
+                  "dynamodb:BatchGetItem",
+                  "dynamodb:BatchWriteItem"
+                ],
+                "Resource": [
+                  "arn:aws:dynamodb:*:${AWS_ACCOUNT_PLACEHOLDER}:table/educational-sync-*",
+                  "arn:aws:dynamodb:*:${AWS_ACCOUNT_PLACEHOLDER}:table/educational-conflicts-*"
+                ]
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "sqs:SendMessage",
+                  "sqs:ReceiveMessage",
+                  "sqs:DeleteMessage"
+                ],
+                "Resource": "arn:aws:sqs:*:${AWS_ACCOUNT_PLACEHOLDER}:educational-sync-*"
+              }
+            ]
+          }
+        }
+      ],
+      "educationalContext": {
+        "applicableInstitutions": ["all_educational_institutions"],
+        "dataAccess": "synchronization_and_conflict_data",
+        "complianceLevel": "FERPA",
+        "auditRequired": true
+      },
+      "tags": {
+        "Application": "SchoolManagement",
+        "Role": "BackgroundSync",
+        "Environment": "${environment}",
+        "Compliance": "FERPA_COPPA",
+        "DataClassification": "Sync-Data",
+        "Purpose": "DataSynchronization"
+      }
+    },
+    "cacheManagementRole": {
+      "roleName": "EducationalCacheManagementRole",
+      "roleId": "OFR-CACHE-001",
+      "description": "Cache management role for PWA asset caching, educational content optimization, and offline resource management with performance optimization",
+      "version": "1.0.0",
+      "lastUpdated": "2024-01-15T00:00:00Z",
+      "assumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "lambda.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "attachedPolicies": [
+        {
+          "policyName": "CacheManagementPolicy",
+          "policyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "cloudfront:CreateInvalidation",
+                  "cloudfront:GetInvalidation",
+                  "cloudfront:ListInvalidations"
+                ],
+                "Resource": "arn:aws:cloudfront::${AWS_ACCOUNT_PLACEHOLDER}:distribution/*"
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "s3:ListBucket",
+                  "s3:GetObject",
+                  "s3:GetObjectVersion"
+                ],
+                "Resource": [
+                  "arn:aws:s3:::educational-cache-*",
+                  "arn:aws:s3:::educational-cache-*/*"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "educationalContext": {
+        "applicableInstitutions": ["all_educational_institutions"],
+        "dataAccess": "cache_and_static_assets",
+        "complianceLevel": "GENERAL",
+        "auditRequired": false
+      },
+      "tags": {
+        "Application": "SchoolManagement",
+        "Role": "CacheManagement",
+        "Environment": "${environment}",
+        "Compliance": "FERPA_COPPA",
+        "DataClassification": "Cache-Assets",
+        "Purpose": "PerformanceOptimization"
+      }
+    }
+  },
+  "emergencyAccessRoles": {
+    "emergencyPrincipalRole": {
+      "roleName": "EducationalEmergencyPrincipalRole",
+      "roleId": "EAR-EMERGENCY-001",
+      "description": "Emergency principal access role for crisis situations, safety emergencies, and uninterrupted educational operations with enhanced audit and time limitations",
+      "version": "1.0.0",
+      "lastUpdated": "2024-01-15T00:00:00Z",
+      "assumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": "arn:aws:iam::${AWS_ACCOUNT_PLACEHOLDER}:root"
+            },
+            "Action": "sts:AssumeRole",
+            "Condition": {
+              "StringEquals": {
+                "custom:emergency_code": "${EMERGENCY_ACCESS_CODE}"
+              },
+              "Bool": {
+                "aws:MultiFactorAuthPresent": "true"
+              },
+              "DateGreaterThan": {
+                "aws:CurrentTime": "${EMERGENCY_START_TIME}"
+              },
+              "DateLessThan": {
+                "aws:CurrentTime": "${EMERGENCY_END_TIME}"
+              }
+            }
+          }
+        ]
+      },
+      "attachedPolicies": [
+        {
+          "policyName": "EmergencyEducationalAccessPolicy",
+          "policyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "s3:GetObject",
+                  "s3:PutObject"
+                ],
+                "Resource": [
+                  "arn:aws:s3:::educational-emergency-*/*",
+                  "arn:aws:s3:::educational-${SCHOOL_ID}/emergency/*"
+                ]
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "dynamodb:GetItem",
+                  "dynamodb:PutItem",
+                  "dynamodb:UpdateItem"
+                ],
+                "Resource": "arn:aws:dynamodb:*:${AWS_ACCOUNT_PLACEHOLDER}:table/educational-*",
+                "Condition": {
+                  "ForAllValues:StringEquals": {
+                    "dynamodb:Attributes": [
+                      "emergency_contact",
+                      "safety_information",
+                      "evacuation_data",
+                      "student_location"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "educationalContext": {
+        "applicableInstitutions": ["all_educational_institutions"],
+        "dataAccess": "emergency_and_safety_data",
+        "complianceLevel": "FERPA",
+        "auditRequired": true,
+        "mfaRequired": true,
+        "timeRestricted": true
+      },
+      "tags": {
+        "Application": "SchoolManagement",
+        "Role": "EmergencyAccess",
+        "Environment": "${environment}",
+        "Compliance": "FERPA_COPPA",
+        "DataClassification": "Emergency-Data",
+        "Purpose": "EmergencyResponse"
+      }
+    },
+    "disasterRecoveryRole": {
+      "roleName": "EducationalDisasterRecoveryRole",
+      "roleId": "EAR-DISASTER-001",
+      "description": "Disaster recovery role for educational data restoration, system recovery, and business continuity with comprehensive backup access and restoration capabilities",
+      "version": "1.0.0",
+      "lastUpdated": "2024-01-15T00:00:00Z",
+      "assumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": "arn:aws:iam::${AWS_ACCOUNT_PLACEHOLDER}:root"
+            },
+            "Action": "sts:AssumeRole",
+            "Condition": {
+              "StringEquals": {
+                "custom:disaster_recovery_authorization": "approved"
+              },
+              "Bool": {
+                "aws:MultiFactorAuthPresent": "true"
+              }
+            }
+          }
+        ]
+      },
+      "attachedPolicies": [
+        {
+          "policyName": "DisasterRecoveryPolicy",
+          "policyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "s3:GetObject",
+                  "s3:PutObject",
+                  "s3:RestoreObject",
+                  "s3:ListBucket"
+                ],
+                "Resource": [
+                  "arn:aws:s3:::educational-backup-*",
+                  "arn:aws:s3:::educational-backup-*/*",
+                  "arn:aws:s3:::educational-archive-*",
+                  "arn:aws:s3:::educational-archive-*/*"
+                ]
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "dynamodb:RestoreTableFromBackup",
+                  "dynamodb:RestoreTableToPointInTime",
+                  "dynamodb:DescribeBackup",
+                  "dynamodb:ListBackups"
+                ],
+                "Resource": "*"
+              }
+            ]
+          }
+        }
+      ],
+      "educationalContext": {
+        "applicableInstitutions": ["all_educational_institutions"],
+        "dataAccess": "backup_and_archive_data",
+        "complianceLevel": "HIGH_SECURITY",
+        "auditRequired": true,
+        "mfaRequired": true
+      },
+      "tags": {
+        "Application": "SchoolManagement",
+        "Role": "DisasterRecovery",
+        "Environment": "${environment}",
+        "Compliance": "FERPA_COPPA",
+        "DataClassification": "Backup-Archive",
+        "Purpose": "DisasterRecovery"
+      }
+    },
+    "breakGlassRole": {
+      "roleName": "EducationalBreakGlassRole",
+      "roleId": "EAR-BREAKGLASS-001",
+      "description": "Break-glass emergency access role for critical system access during extreme emergencies with comprehensive audit trails and immediate notification requirements",
+      "version": "1.0.0",
+      "lastUpdated": "2024-01-15T00:00:00Z",
+      "assumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": "arn:aws:iam::${AWS_ACCOUNT_PLACEHOLDER}:root"
+            },
+            "Action": "sts:AssumeRole",
+            "Condition": {
+              "StringEquals": {
+                "custom:break_glass_code": "${BREAK_GLASS_CODE}"
+              },
+              "Bool": {
+                "aws:MultiFactorAuthPresent": "true"
+              }
+            }
+          }
+        ]
+      },
+      "attachedPolicies": [
+        {
+          "policyName": "BreakGlassEmergencyPolicy",
+          "policyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": "*",
+                "Resource": "*",
+                "Condition": {
+                  "StringEquals": {
+                    "aws:RequestedRegion": ["us-east-1", "us-west-2"]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "educationalContext": {
+        "applicableInstitutions": ["all_educational_institutions"],
+        "dataAccess": "unrestricted_emergency_access",
+        "complianceLevel": "HIGH_SECURITY",
+        "auditRequired": true,
+        "mfaRequired": true,
+        "immediateNotification": true,
+        "timeRestricted": true
+      },
+      "tags": {
+        "Application": "SchoolManagement",
+        "Role": "BreakGlass",
+        "Environment": "${environment}",
+        "Compliance": "FERPA_COPPA",
+        "DataClassification": "Emergency-Unrestricted",
+        "Purpose": "BreakGlassAccess"
+      }
+    }
+  },
+  "crossReferenceIndex": {
+    "rolesByEducationalLevel": {
+      "district_level": ["districtAdminRole", "crossTenantDataRole"],
+      "school_level": ["principalRole", "teacherRole", "supplyOfficerRole"],
+      "classroom_level": ["teacherRole"],
+      "administrative_level": ["ferpaComplianceRole", "coppaComplianceRole", "auditRole"]
+    },
+    "rolesByComplianceLevel": {
+      "FERPA": ["districtAdminRole", "principalRole", "teacherRole", "ferpaComplianceRole"],
+      "COPPA": ["coppaComplianceRole"],
+      "ADMINISTRATIVE": ["auditRole", "tenantMonitoringRole"],
+      "HIGH_SECURITY": ["tenantIsolationRole", "disasterRecoveryRole", "breakGlassRole"],
+      "GENERAL": ["supplyOfficerRole", "serviceWorkerRole", "cacheManagementRole"]
+    },
+    "rolesByResourceAccess": {
+      "student_data": ["districtAdminRole", "principalRole", "teacherRole"],
+      "staff_data": ["districtAdminRole", "principalRole"],
+      "supply_data": ["districtAdminRole", "principalRole", "supplyOfficerRole"],
+      "infrastructure_data": ["districtAdminRole", "principalRole", "supplyOfficerRole"],
+      "audit_data": ["ferpaComplianceRole", "coppaComplianceRole", "auditRole"],
+      "emergency_data": ["emergencyPrincipalRole", "disasterRecoveryRole", "breakGlassRole"]
+    },
+    "rolesByServiceType": {
+      "aws_service_roles": ["amplifyServiceRole", "cloudFrontServiceRole", "lambdaExecutionRole", "dynamoDBServiceRole", "s3ServiceRole", "cognitoServiceRole", "kmsServiceRole", "wafServiceRole"],
+      "application_roles": ["districtAdminRole", "principalRole", "teacherRole", "supplyOfficerRole"],
+      "compliance_roles": ["ferpaComplianceRole", "coppaComplianceRole", "auditRole"],
+      "infrastructure_roles": ["tenantIsolationRole", "crossTenantDataRole", "tenantMonitoringRole"],
+      "pwa_roles": ["serviceWorkerRole", "backgroundSyncRole", "cacheManagementRole"],
+      "emergency_roles": ["emergencyPrincipalRole", "disasterRecoveryRole", "breakGlassRole"]
+    }
+  },
+  "educationalSecurityPolicies": {
+    "educationalDataProtectionPolicies": {
+      "ferpaDataProtection": {
+        "description": "FERPA-compliant educational data protection policies ensuring privacy and security of student educational records",
+        "dataClassifications": {
+          "educational_records": {
+            "sensitivity": "HIGH",
+            "encryptionRequired": true,
+            "accessLoggingRequired": true,
+            "legitimateInterestRequired": true
+          },
+          "directory_information": {
+            "sensitivity": "MEDIUM",
+            "encryptionRequired": false,
+            "accessLoggingRequired": true,
+            "parentalOptOutAllowed": true
+          },
+          "non_educational_personal": {
+            "sensitivity": "LOW",
+            "encryptionRequired": false,
+            "accessLoggingRequired": false,
+            "generalAccessAllowed": true
+          }
+        },
+        "complianceRequirements": {
+          "consentTracking": true,
+          "parentalRights": true,
+          "dataMinimization": true,
+          "auditTrails": true,
+          "breachNotification": true
+        }
+      },
+      "coppaDataProtection": {
+        "description": "COPPA-compliant privacy protection for children under 13 with enhanced parental consent and data minimization",
+        "ageVerification": {
+          "required": true,
+          "method": "birthdate_verification",
+          "parentalConsentThreshold": 13
+        },
+        "parentalConsent": {
+          "required": true,
+          "verificationMethods": ["email_plus_verification", "digital_signature", "postal_mail"],
+          "trackingRequired": true,
+          "renewalPeriod": "annually"
+        },
+        "dataCollection": {
+          "minimumDataOnly": true,
+          "prohibitedData": ["behavioral_tracking", "third_party_sharing", "marketing_data"],
+          "deletionRights": true,
+          "accessRights": true
+        }
+      },
+      "encryptionStandards": {
+        "dataAtRest": {
+          "algorithm": "AES-256-GCM",
+          "keyRotation": "automatic_90_days",
+          "keyManagement": "aws_kms"
+        },
+        "dataInTransit": {
+          "protocol": "TLS_1_3",
+          "certificateValidation": true,
+          "perfectForwardSecrecy": true
+        },
+        "clientSideEncryption": {
+          "sensitiveFields": true,
+          "webCryptoAPI": true,
+          "keyDerivation": "user_credential_based"
+        }
+      }
+    },
+    "accessControlPolicies": {
+      "roleBasedAccessControl": {
+        "description": "Comprehensive RBAC implementation for educational hierarchy with principle of least privilege",
+        "roleHierarchy": {
+          "district_admin": {
+            "level": 1,
+            "scope": "multi_school",
+            "inheritedRoles": [],
+            "delegatedRoles": ["principal", "teacher", "supply_officer"]
+          },
+          "principal": {
+            "level": 2,
+            "scope": "single_school",
+            "inheritedRoles": [],
+            "delegatedRoles": ["teacher", "supply_officer"]
+          },
+          "teacher": {
+            "level": 3,
+            "scope": "assigned_classes",
+            "inheritedRoles": [],
+            "delegatedRoles": []
+          },
+          "supply_officer": {
+            "level": 3,
+            "scope": "supply_chain",
+            "inheritedRoles": [],
+            "delegatedRoles": []
+          }
+        },
+        "permissionGrants": {
+          "explicit": "directly_assigned_permissions",
+          "inherited": "role_hierarchy_permissions",
+          "dynamic": "context_based_permissions",
+          "constrained": "time_location_data_constraints"
+        },
+        "accessConstraints": {
+          "timeWindow": {
+            "businessHours": "6AM_10PM_local",
+            "emergencyAccess": "24x7_with_approval",
+            "maintenanceWindow": "limited_access"
+          },
+          "dataScope": {
+            "currentAcademicYear": true,
+            "historicalData": "role_dependent",
+            "crossSchoolData": "district_admin_only"
+          },
+          "operationalConstraints": {
+            "separationOfDuties": true,
+            "approvalWorkflows": "high_risk_operations",
+            "auditRequirements": "all_privileged_access"
+          }
+        }
+      },
+      "multiFactorAuthentication": {
+        "description": "Enhanced authentication requirements for educational roles with varying MFA requirements",
+        "requirements": {
+          "district_admin": {
+            "mfaRequired": true,
+            "methods": ["totp", "sms", "hardware_token"],
+            "sessionDuration": "4_hours",
+            "reauthenticationRequired": "sensitive_operations"
+          },
+          "principal": {
+            "mfaRequired": false,
+            "mfaRecommended": true,
+            "methods": ["totp", "sms"],
+            "sessionDuration": "8_hours",
+            "reauthenticationRequired": "student_data_export"
+          },
+          "teacher": {
+            "mfaRequired": false,
+            "passwordComplexity": "high",
+            "sessionDuration": "12_hours",
+            "reauthenticationRequired": "none"
+          },
+          "supply_officer": {
+            "mfaRequired": false,
+            "passwordComplexity": "medium",
+            "sessionDuration": "8_hours",
+            "reauthenticationRequired": "high_value_assets"
+          }
+        }
+      },
+      "sessionManagement": {
+        "description": "Secure session handling with educational context and offline considerations",
+        "tokenManagement": {
+          "jwtSigning": "HMAC_SHA256",
+          "tokenExpiration": "role_based_duration",
+          "refreshTokens": true,
+          "tokenRotation": "per_session"
+        },
+        "offlineCapabilities": {
+          "cachedTokenValidation": true,
+          "gracePeriod": "24_hours_offline",
+          "localStorageEncryption": true,
+          "syncOnReconnect": true
+        }
+      }
+    },
+    "cloudInfrastructureSecurityPolicies": {
+      "awsSecurityBaseline": {
+        "description": "AWS security baseline for educational cloud infrastructure with enhanced monitoring and compliance",
+        "networkSecurity": {
+          "vpcIsolation": true,
+          "privateSubnets": true,
+          "natGateways": true,
+          "securityGroups": "least_privilege",
+          "nacls": "defense_in_depth"
+        },
+        "dataProtection": {
+          "encryptionAtRest": true,
+          "encryptionInTransit": true,
+          "keyManagement": "aws_kms_customer_managed",
+          "backupEncryption": true,
+          "crossRegionReplication": true
+        },
+        "accessManagement": {
+          "iamRoles": "service_specific",
+          "assumeRoleConditions": true,
+          "resourceBasedPolicies": true,
+          "crossAccountAccess": "disabled",
+          "privilegedAccessWorkstation": "required_for_admin"
+        }
+      },
+      "monitoringAndAlerting": {
+        "description": "Comprehensive monitoring for educational security events with real-time alerting",
+        "cloudTrail": {
+          "enabled": true,
+          "logFileIntegrity": true,
+          "multiRegion": true,
+          "managementEvents": true,
+          "dataEvents": "s3_dynamodb_educational_buckets_tables"
+        },
+        "cloudWatch": {
+          "logAggregation": true,
+          "metricFilters": "security_events",
+          "alarms": "anomaly_detection",
+          "dashboards": "educational_security_metrics"
+        },
+        "securityHub": {
+          "enabled": true,
+          "complianceStandards": ["AWS_Foundational", "CIS_AWS", "PCI_DSS"],
+          "customFindings": "educational_compliance_checks"
+        },
+        "guardDuty": {
+          "enabled": true,
+          "threatIntelligence": true,
+          "anomalyDetection": true,
+          "educationalThreatModels": "school_specific_patterns"
+        }
+      },
+      "incidentResponse": {
+        "description": "Educational incident response procedures with FERPA breach notification requirements",
+        "automatedResponse": {
+          "suspiciousActivity": "automatic_investigation",
+          "dataExfiltration": "immediate_containment",
+          "unauthorizedAccess": "account_suspension",
+          "complianceViolations": "stakeholder_notification"
+        },
+        "escalationProcedures": {
+          "level1": "security_team_investigation",
+          "level2": "principal_district_notification",
+          "level3": "legal_compliance_team",
+          "level4": "regulatory_authority_notification"
+        },
+        "breachNotification": {
+          "ferpaRequirements": "affected_individuals_notification",
+          "timeframes": "without_unreasonable_delay",
+          "documentation": "incident_response_records",
+          "remediation": "corrective_action_plans"
+        }
+      }
+    }
+  }
+}
