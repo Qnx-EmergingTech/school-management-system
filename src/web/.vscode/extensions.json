@@ -1,0 +1,47 @@
+{
+  "recommendations": [
+    // Core Development Extensions (8) - Essential for React TypeScript PWA development
+    "ms-vscode.vscode-typescript-next",
+    "bradlc.vscode-tailwindcss",
+    "ms-vscode.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "ms-vscode.vscode-json",
+    "formulahendry.auto-rename-tag",
+    "christian-kohler.path-intellisense",
+    "ms-vscode.vscode-css-peek",
+
+    // Testing and Debugging Extensions (4) - Educational PWA testing framework integration
+    "orta.vscode-jest",
+    "ms-playwright.playwright",
+    "ms-vscode.vscode-chrome-debug",
+    "ms-vscode.vscode-node-debug2",
+
+    // Accessibility and Compliance Extensions (3) - WCAG 2.1 AA and educational compliance
+    "axe-core.axe-linter",
+    "deque-systems.vscode-axe-linter",
+    "streetsidesoftware.code-spell-checker",
+
+    // PWA Development Extensions (3) - Service worker and offline-first development
+    "ms-vscode.live-server",
+    "ritwickdey.liveserver",
+    "ms-vscode.vscode-typescript-tslint-plugin",
+
+    // Productivity Extensions (4) - Educational development workflow optimization
+    "usernamehw.errorlens",
+    "gruntfuggly.todo-tree",
+    "eamodio.gitlens",
+    "ms-vscode-remote.vscode-remote-extensionpack",
+
+    // Documentation and Collaboration Extensions (3) - Educational team collaboration
+    "ms-vscode.vscode-github-pullrequests",
+    "ms-vscode.vscode-markdown",
+    "yzhang.markdown-all-in-one"
+  ],
+  "unwantedRecommendations": [
+    // Extensions that may conflict with educational PWA development workflow
+    "ms-vscode.vscode-typescript-tslint-plugin",
+    "hookyqr.beautify",
+    "ms-vscode.vscode-json-languageservice",
+    "redhat.vscode-yaml"
+  ]
+}
