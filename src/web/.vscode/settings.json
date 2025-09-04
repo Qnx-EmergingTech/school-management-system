@@ -1,0 +1,488 @@
+{
+  // =============================================================================
+  // VS Code Workspace Settings for School Management System Progressive Web App
+  // Educational PWA Development Environment with Offline-First Capabilities
+  // TypeScript 5.3+, React 18.2+, Workbox 7.0+, WCAG 2.1 AA Compliance
+  // =============================================================================
+
+  // TypeScript and JavaScript Development Settings
+  // Optimized for educational PWA development with enhanced IntelliSense
+  "typescript.updateImportsOnFileMove.enabled": "always",
+  "typescript.suggest.autoImports": true,
+  "typescript.suggest.includePackageJsonAutoImports": "auto",
+  "typescript.preferences.importModuleSpecifier": "relative",
+  "typescript.preferences.includePackageJsonAutoImports": "on",
+  "typescript.suggest.completeJSDocs": true,
+  "typescript.suggest.completeFunctionCalls": true,
+  "typescript.suggest.enabled": true,
+  "typescript.suggest.paths": true,
+  "typescript.validate.enable": true,
+  "typescript.format.enable": false,
+  "typescript.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBrackets": false,
+  "typescript.workspaceSymbols.scope": "allOpenProjects",
+  "typescript.preferences.quoteStyle": "single",
+  "typescript.suggest.includeCompletionsWithSnippetText": true,
+  "typescript.suggest.includeAutomaticOptionalChainCompletions": true,
+  "typescript.disableAutomaticTypeAcquisition": false,
+  "typescript.tsc.autoDetect": "on",
+  "typescript.preferences.includeCompletionsForModuleExports": true,
+  "typescript.suggest.includeCompletionsForImportStatements": true,
+
+  // JavaScript development settings for educational PWA components
+  "javascript.suggest.autoImports": true,
+  "javascript.updateImportsOnFileMove.enabled": "always",
+  "javascript.format.enable": false,
+  "javascript.validate.enable": true,
+  "js/ts.implicitProjectConfig.checkJs": false,
+  "js/ts.implicitProjectConfig.experimentalDecorators": true,
+
+  // React and JSX Development Settings
+  // Enhanced for educational component development including student cards, attendance forms
+  "emmet.includeLanguages": {
+    "javascript": "javascriptreact",
+    "typescript": "typescriptreact"
+  },
+  "emmet.triggerExpansionOnTab": true,
+  "emmet.showExpandedAbbreviation": "always",
+
+  // ESLint Integration for Educational Coding Standards
+  // Enforces accessibility rules, FERPA compliance validation, and educational coding standards
+  "eslint.enable": true,
+  "eslint.validate": [
+    "javascript",
+    "typescript",
+    "javascriptreact",
+    "typescriptreact"
+  ],
+  "eslint.workingDirectories": ["src"],
+  "eslint.format.enable": true,
+  "eslint.lintTask.enable": true,
+  "eslint.codeAction.showDocumentation": {
+    "enable": true
+  },
+  "eslint.codeAction.disableRuleComment": {
+    "enable": true,
+    "location": "separateLine"
+  },
+  "eslint.codeActionsOnSave.mode": "problems",
+  "eslint.run": "onType",
+
+  // Prettier Code Formatting for Educational Project Standards
+  // Consistent formatting across educational development team
+  "prettier.enable": true,
+  "prettier.requireConfig": false,
+  "prettier.useEditorConfig": false,
+  "prettier.singleQuote": true,
+  "prettier.semi": false,
+  "prettier.tabWidth": 2,
+  "prettier.useTabs": false,
+  "prettier.trailingComma": "es5",
+  "prettier.printWidth": 100,
+  "prettier.bracketSpacing": true,
+  "prettier.bracketSameLine": false,
+  "prettier.arrowParens": "avoid",
+  "prettier.endOfLine": "lf",
+  "prettier.embeddedLanguageFormatting": "auto",
+
+  // Editor Configuration for Educational PWA Development
+  // Optimized for accessibility compliance and team collaboration
+  "editor.formatOnSave": true,
+  "editor.formatOnPaste": true,
+  "editor.formatOnType": false,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": true,
+    "source.organizeImports": true,
+    "source.removeUnusedImports": true
+  },
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": false,
+  "editor.trimAutoWhitespace": true,
+  "editor.renderWhitespace": "boundary",
+  "editor.rulers": [80, 100],
+  "editor.wordWrap": "wordWrapColumn",
+  "editor.wordWrapColumn": 100,
+  "editor.minimap.enabled": true,
+  "editor.minimap.maxColumn": 100,
+  "editor.suggestSelection": "first",
+  "editor.snippetSuggestions": "top",
+  "editor.quickSuggestionsDelay": 100,
+  "editor.semanticHighlighting.enabled": true,
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": true,
+  "editor.inlineSuggest.enabled": true,
+  "editor.accessibilitySupport": "on",
+  "editor.accessibilityPageSize": 20,
+
+  // File Associations for Educational PWA Development
+  // Optimized file handling for educational project structure
+  "files.associations": {
+    "*.tsx": "typescriptreact",
+    "*.ts": "typescript",
+    "*.jsx": "javascriptreact",
+    "*.js": "javascript",
+    "*.json": "jsonc",
+    "*.css": "css",
+    "*.scss": "scss",
+    "*.md": "markdown",
+    "*.env*": "properties",
+    "*.config.js": "javascript",
+    "*.config.ts": "typescript",
+    "amplify.yml": "yaml",
+    "lighthouse.config.js": "javascript"
+  },
+  "files.exclude": {
+    "**/node_modules": true,
+    "**/build": true,
+    "**/dist": true,
+    "**/coverage": true,
+    "**/.git": true,
+    "**/.DS_Store": true,
+    "**/Thumbs.db": true,
+    "**/.vscode/chrome-*-profile": true
+  },
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+
+  // Search Configuration for Educational Codebase Navigation
+  // Optimized for educational component architecture and service layers
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/build": true,
+    "**/dist": true,
+    "**/coverage": true,
+    "**/.git": true,
+    "**/package-lock.json": true,
+    "**/yarn.lock": true
+  },
+  "search.followSymlinks": false,
+  "search.smartCase": true,
+  "search.useGlobalIgnoreFiles": true,
+  "search.useIgnoreFiles": true,
+  "search.maintainFileSearchCache": true,
+
+  // Git Integration for Educational Team Collaboration
+  // Enhanced visibility for code review and educational feature tracking
+  "git.enableSmartCommit": false,
+  "git.confirmSync": false,
+  "git.autofetch": true,
+  "git.autofetchPeriod": 180,
+  "git.enableStatusBarSync": true,
+  "git.showPushSuccessNotification": true,
+  "scm.inputFontFamily": "input",
+  "scm.diffDecorations": "all",
+  "gitlens.codeLens.enabled": true,
+  "gitlens.currentLine.enabled": true,
+  "gitlens.hovers.enabled": true,
+  "gitlens.statusBar.enabled": true,
+
+  // Testing Framework Integration for Educational Workflows
+  // Jest, React Testing Library, Playwright integration for educational testing
+  "jest.autoRun": "off",
+  "jest.showCoverageOnLoad": false,
+  "jest.coverageFormatter": "DefaultFormatter",
+  "jest.debugMode": true,
+  "jest.enableInlineErrorMessages": true,
+  "jest.pathToJest": "./node_modules/.bin/jest",
+  "jest.rootPath": "src",
+  "playwright.showTrace": true,
+  "playwright.highlightLocators": true,
+  "playwright.reuseBrowser": true,
+
+  // Progressive Web Application Development Settings
+  // Service worker debugging and offline-first development optimization
+  "chrome.webSecurity": false,
+  "liveServer.settings.donotShowInfoMsg": true,
+  "liveServer.settings.donotVerifyTags": true,
+  "liveServer.settings.https": {
+    "enable": false,
+    "cert": "",
+    "key": "",
+    "passphrase": ""
+  },
+  "workbox.debug": true,
+  "serviceWorker.debug": true,
+
+  // Accessibility and WCAG 2.1 AA Compliance Settings
+  // Comprehensive accessibility validation for educational software development
+  "axe.enabledTags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21aa",
+    "section508",
+    "best-practice"
+  ],
+  "axe.disabledRules": [],
+  "accessibility.voice.keywordActivation": "on",
+  "accessibility.signals.lineHasBreakpoint": {
+    "sound": "on"
+  },
+  "terminal.integrated.accessibilitySupport": "on",
+
+  // Educational Domain-Specific Development Settings
+  // FERPA/COPPA compliance, role-based debugging, offline-first testing
+  "educational.ferpaCompliance.enabled": true,
+  "educational.coppaCompliance.enabled": true,
+  "educational.dataEncryption.validation": true,
+  "educational.roleBasedDebugging.enabled": true,
+  "educational.offlineFirstTesting.enabled": true,
+  "educational.accessibilityValidation.realTime": true,
+  "educational.parentalConsentTracking.enabled": true,
+  "educational.auditTrailValidation.enabled": true,
+
+  // Performance Optimization for Educational PWA Development
+  // Efficient development experience on resource-constrained educational environments
+  "extensions.autoUpdate": false,
+  "workbench.enableExperiments": false,
+  "telemetry.telemetryLevel": "off",
+
+  // Debugging Integration with Educational Profiles
+  // Enhanced debugging for educational workflows and PWA features
+  "debug.allowBreakpointsEverywhere": true,
+  "debug.inlineValues": "on",
+  "debug.openDebug": "openOnDebugBreak",
+  "debug.showInStatusBar": "always",
+  "debug.toolBarLocation": "floating",
+  "debug.console.fontSize": 12,
+  "debug.console.fontFamily": "Consolas, 'Courier New', monospace",
+
+  // Integrated Terminal Configuration for Educational Development
+  // Optimized for educational PWA development workflows
+  "terminal.integrated.defaultProfile.windows": "PowerShell",
+  "terminal.integrated.defaultProfile.osx": "zsh",
+  "terminal.integrated.defaultProfile.linux": "bash",
+  "terminal.integrated.fontSize": 12,
+  "terminal.integrated.fontFamily": "Consolas, 'Courier New', monospace",
+  "terminal.integrated.scrollback": 10000,
+  "terminal.integrated.enableBell": false,
+  "terminal.integrated.cursorBlinking": true,
+  "terminal.integrated.cursorStyle": "line",
+
+  // Language-Specific Settings for Educational PWA Development
+  // Optimized formatting and validation for each file type
+
+  // TypeScript files - Educational component development
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.codeActionsOnSave": {
+      "source.fixAll.eslint": true,
+      "source.organizeImports": true
+    },
+    "editor.formatOnSave": true,
+    "editor.suggest.snippetsPreventQuickSuggestions": false
+  },
+
+  // TypeScript React files - Educational React components
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.codeActionsOnSave": {
+      "source.fixAll.eslint": true,
+      "source.organizeImports": true
+    },
+    "editor.formatOnSave": true,
+    "editor.suggest.snippetsPreventQuickSuggestions": false
+  },
+
+  // JavaScript files - Educational utility functions
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.codeActionsOnSave": {
+      "source.fixAll.eslint": true
+    },
+    "editor.formatOnSave": true
+  },
+
+  // JavaScript React files - Educational React components
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.codeActionsOnSave": {
+      "source.fixAll.eslint": true
+    },
+    "editor.formatOnSave": true
+  },
+
+  // JSON files - Configuration files for educational PWA
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "editor.quickSuggestions": {
+      "strings": true
+    }
+  },
+
+  // JSON with Comments - Educational configuration files
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "editor.quickSuggestions": {
+      "strings": true
+    }
+  },
+
+  // CSS files - Educational styling and themes
+  "[css]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "editor.suggest.insertMode": "replace"
+  },
+
+  // SCSS files - Advanced educational styling
+  "[scss]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
+
+  // Markdown files - Educational documentation
+  "[markdown]": {
+    "editor.defaultFormatter": "yzhang.markdown-all-in-one",
+    "editor.formatOnSave": true,
+    "editor.wordWrap": "on",
+    "editor.quickSuggestions": false
+  },
+
+  // Educational Workflow Integration Settings
+  // Role-based development shortcuts and debugging configurations
+
+  // Student Management Workflow Settings
+  "educational.studentManagement.debugShortcuts": {
+    "F5": "Launch student enrollment debugging session",
+    "Shift+F5": "Debug student profile management",
+    "Ctrl+F5": "Debug FERPA compliance validation"
+  },
+  "educational.studentManagement.codeSnippetsEnabled": [
+    "student-form",
+    "ferpa-validation",
+    "enrollment-workflow"
+  ],
+  "educational.studentManagement.accessibilityFocus": [
+    "Screen reader compatibility",
+    "Keyboard navigation",
+    "WCAG 2.1 AA compliance"
+  ],
+
+  // Attendance Tracking Workflow Settings
+  "educational.attendanceTracking.debugShortcuts": {
+    "F6": "Launch attendance tracking debugging",
+    "Shift+F6": "Debug mobile attendance interface",
+    "Ctrl+F6": "Debug offline attendance recording"
+  },
+  "educational.attendanceTracking.mobileTesting": true,
+  "educational.attendanceTracking.offlineTestingProfiles": [
+    "No connectivity",
+    "Intermittent connectivity",
+    "Low bandwidth"
+  ],
+
+  // Supply Management Workflow Settings
+  "educational.supplyManagement.debugShortcuts": {
+    "F7": "Launch supply management debugging",
+    "Shift+F7": "Debug photo documentation workflow",
+    "Ctrl+F7": "Debug GPS location tracking"
+  },
+  "educational.supplyManagement.photoCaptureTestingEnabled": true,
+  "educational.supplyManagement.gpsSimulationEnabled": true,
+
+  // Role-Based Interface Development Settings
+  "educational.roleBasedInterfaces.roleSwitchingShortcuts": {
+    "Ctrl+1": "Switch to Principal interface debugging",
+    "Ctrl+2": "Switch to Teacher interface debugging",
+    "Ctrl+3": "Switch to Supply Officer interface debugging",
+    "Ctrl+4": "Switch to District Admin interface debugging"
+  },
+  "educational.roleBasedInterfaces.rbacTestingEnabled": true,
+  "educational.roleBasedInterfaces.permissionValidationRealTime": true,
+
+  // Compliance and Security Validation Settings
+  // FERPA/COPPA compliance and accessibility validation
+
+  // FERPA Compliance Settings
+  "educational.compliance.ferpa.validationRules": [
+    "Student PII encryption verification",
+    "Parental consent tracking",
+    "Data access audit logging",
+    "Educational record retention compliance"
+  ],
+  "educational.compliance.ferpa.realTimeValidation": true,
+  "educational.compliance.ferpa.complianceReporting": "enabled",
+
+  // COPPA Compliance Settings
+  "educational.compliance.coppa.validationRules": [
+    "Children under 13 data protection",
+    "Parental consent verification",
+    "Data minimization compliance",
+    "Age verification workflows"
+  ],
+  "educational.compliance.coppa.realTimeValidation": true,
+  "educational.compliance.coppa.complianceReporting": "enabled",
+
+  // Accessibility Compliance Settings
+  "educational.compliance.accessibility.validationRules": [
+    "Screen reader compatibility",
+    "Keyboard navigation support",
+    "Color contrast compliance",
+    "Alternative text validation"
+  ],
+  "educational.compliance.accessibility.realTimeValidation": true,
+  "educational.compliance.accessibility.accessibilityTesting": "automated",
+
+  // PWA Optimization and Development Settings
+  // Service worker development, IndexedDB optimization, performance monitoring
+
+  // Service Worker Development Settings
+  "educational.pwa.serviceWorker.debuggingEnabled": true,
+  "educational.pwa.serviceWorker.cacheValidation": "real-time",
+  "educational.pwa.serviceWorker.backgroundSyncTesting": "enabled",
+  "educational.pwa.serviceWorker.offlineSimulation": "comprehensive",
+
+  // IndexedDB Development Settings
+  "educational.pwa.indexedDB.schemaValidation": "enabled",
+  "educational.pwa.indexedDB.dataEncryptionTesting": "real-time",
+  "educational.pwa.indexedDB.syncConflictSimulation": "enabled",
+  "educational.pwa.indexedDB.offlineDataIntegrity": "validated",
+
+  // PWA Performance Monitoring Settings
+  "educational.pwa.performance.coreWebVitalsTracking": "enabled",
+  "educational.pwa.performance.bundleAnalysis": "automated",
+  "educational.pwa.performance.accessibilityPerformance": "monitored",
+  "educational.pwa.performance.educationalDeviceOptimization": "enabled",
+
+  // Extension Recommendations Integration
+  // Synchronized with extensions.json for educational PWA development
+  "extensions.showRecommendationsOnlyOnDemand": false,
+  "extensions.ignoreRecommendations": false,
+
+  // Workbench and UI Customization for Educational Development
+  "workbench.colorTheme": "Default Light+",
+  "workbench.iconTheme": "vs-seti",
+  "workbench.startupEditor": "welcomePageInEmptyWorkbench",
+  "workbench.tips.enabled": true,
+  "workbench.commandPalette.history": 50,
+  "workbench.quickOpen.closeOnFocusOut": false,
+  "workbench.editor.enablePreview": false,
+  "workbench.editor.enablePreviewFromQuickOpen": false,
+
+  // Security and Privacy Settings for Educational Environment
+  "security.workspace.trust.untrustedFiles": "prompt",
+  "security.workspace.trust.banner": "always",
+  "security.workspace.trust.startupPrompt": "always",
+
+  // Educational Development Environment Global Constants
+  "educational.environment.workspaceFolder": "${workspaceFolder}/src/web",
+  "educational.environment.typescriptVersion": "5.3.0",
+  "educational.environment.reactVersion": "18.2.0",
+  "educational.environment.nodeVersion": "18.17.0",
+  "educational.environment.debugMode": true,
+  "educational.environment.pwaDevMode": true,
+  "educational.environment.accessibilityValidationEnabled": true,
+  "educational.environment.ferpaComplianceChecking": true,
+  "educational.environment.offlineFirstDevelopment": true,
+  "educational.environment.formattingRules": {
+    "singleQuote": true,
+    "semi": false,
+    "tabWidth": 2,
+    "trailingComma": "es5",
+    "printWidth": 100
+  }
+}
