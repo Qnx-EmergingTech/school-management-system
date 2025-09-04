@@ -1,0 +1,761 @@
+{
+  "version": "1.0.0",
+  "metadata": {
+    "name": "school-management-backend",
+    "description": "Comprehensive AWS Amplify backend configuration for Progressive Web Application supporting offline-first educational operations",
+    "deployment_model": "multi_tenant_educational",
+    "compliance_frameworks": [
+      "FERPA",
+      "COPPA",
+      "GDPR",
+      "Section 508"
+    ],
+    "target_institutions": "K-12 schools, educational districts, particularly in developing regions",
+    "offline_capabilities": "30-day offline operation with comprehensive synchronization",
+    "cost_optimization": "Serverless architecture targeting $0.10-0.25 per student monthly",
+    "global_accessibility": "CloudFront CDN distribution for worldwide educational access",
+    "disaster_recovery": "Multi-region backup and automated failover for educational continuity"
+  },
+  "localized_amplify_infrastructure": {
+    "deployment_model": "multi_tenant_educational",
+    "compliance_frameworks": [
+      "FERPA",
+      "COPPA",
+      "GDPR",
+      "Section 508"
+    ],
+    "target_regions": [
+      "us-east-1",
+      "us-west-2",
+      "eu-west-1",
+      "ap-southeast-1"
+    ],
+    "cost_optimization": true,
+    "global_distribution": true,
+    "disaster_recovery": true,
+    "repository": {
+      "provider": "GitHub",
+      "name": "school-management-system",
+      "branch": "main",
+      "framework": "React",
+      "build_command": "npm run build:production",
+      "output_directory": "build"
+    },
+    "environments": {
+      "development": {
+        "branch": "develop",
+        "build_command": "npm run build:dev",
+        "environment_variables": {
+          "NODE_ENV": "development",
+          "REACT_APP_ENV": "development",
+          "EDUCATIONAL_COMPLIANCE_LEVEL": "development",
+          "MULTI_TENANT_MODE": "enabled"
+        }
+      },
+      "staging": {
+        "branch": "staging",
+        "build_command": "npm run build:staging",
+        "environment_variables": {
+          "NODE_ENV": "staging",
+          "REACT_APP_ENV": "staging",
+          "EDUCATIONAL_COMPLIANCE_LEVEL": "pre_production",
+          "MULTI_TENANT_MODE": "enabled"
+        }
+      },
+      "production": {
+        "branch": "main",
+        "build_command": "npm run build:production",
+        "environment_variables": {
+          "NODE_ENV": "production",
+          "REACT_APP_ENV": "production",
+          "EDUCATIONAL_COMPLIANCE_LEVEL": "strict",
+          "MULTI_TENANT_MODE": "enabled"
+        }
+      }
+    }
+  },
+  "localized_deployment_config": {
+    "deployment_strategy": "multi_environment",
+    "automation_level": "full",
+    "approval_gates": {
+      "development": false,
+      "staging": true,
+      "production": true
+    },
+    "rollback_strategy": "automatic",
+    "health_checks": "comprehensive",
+    "performance_monitoring": "real_time",
+    "build_settings": {
+      "node_version": "18.17.0",
+      "package_manager": "npm",
+      "build_timeout": 30,
+      "test_timeout": 15
+    }
+  },
+  "amplify": {
+    "appId": "${REACT_APP_AWS_AMPLIFY_APP_ID}",
+    "appName": "school-management-system",
+    "framework": "React",
+    "platform": "WEB",
+    "repository": {
+      "provider": "GitHub",
+      "name": "school-management-system",
+      "branch": "main"
+    },
+    "buildSettings": {
+      "commands": [
+        "npm ci",
+        "npm run build:production",
+        "npm run test:production",
+        "npm run audit:pwa"
+      ],
+      "baseDirectory": "src/web",
+      "outputDirectory": "build",
+      "nodeVersion": "18.17.0",
+      "environment": {
+        "NODE_ENV": "production",
+        "REACT_APP_ENV": "production",
+        "EDUCATIONAL_COMPLIANCE_LEVEL": "strict",
+        "MULTI_TENANT_MODE": "enabled",
+        "OFFLINE_FIRST_MODE": "enabled"
+      }
+    },
+    "customHeaders": [
+      {
+        "pattern": "**/*",
+        "headers": {
+          "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+          "X-Frame-Options": "DENY",
+          "X-Content-Type-Options": "nosniff",
+          "Referrer-Policy": "strict-origin-when-cross-origin",
+          "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.amazonaws.com"
+        }
+      }
+    ],
+    "redirects": [
+      {
+        "source": "/app/<*>",
+        "target": "/index.html",
+        "status": "200",
+        "condition": null
+      }
+    ],
+    "educational_pwa_config": {
+      "offline_pages": [
+        "/",
+        "/login",
+        "/dashboard",
+        "/students",
+        "/attendance",
+        "/offline"
+      ],
+      "cache_strategy": "offline_first",
+      "background_sync": true,
+      "push_notifications": true,
+      "installation_prompt": true
+    }
+  },
+  "auth": {
+    "schoolmgmtauth": {
+      "service": "Cognito",
+      "providerPlugin": "@aws-amplify/amplify-category-auth",
+      "dependsOn": [],
+      "customAuth": false,
+      "frontendAuthConfig": {
+        "socialProviders": [],
+        "usernameAttributes": [
+          "email"
+        ],
+        "signupAttributes": [
+          "email",
+          "given_name",
+          "family_name"
+        ],
+        "passwordProtection": true,
+        "passwordPolicyMinLength": 12,
+        "passwordPolicyCharacters": [
+          "Requires Uppercase",
+          "Requires Lowercase",
+          "Requires Numbers",
+          "Requires Symbols"
+        ],
+        "verificationMechanisms": [
+          "email"
+        ],
+        "mfaConfiguration": "OPTIONAL",
+        "mfaTypes": [
+          "SMS Text Message",
+          "TOTP"
+        ]
+      },
+      "educational_user_management": {
+        "user_pool_groups": [
+          {
+            "group_name": "DistrictAdministrators",
+            "description": "District-level administrative access with full system oversight",
+            "precedence": 1,
+            "role_arn": "arn:aws:iam::${AWS_ACCOUNT_ID}:role/DistrictAdminRole"
+          },
+          {
+            "group_name": "SchoolPrincipals",
+            "description": "School-level administrative access with institution management",
+            "precedence": 2,
+            "role_arn": "arn:aws:iam::${AWS_ACCOUNT_ID}:role/PrincipalRole"
+          },
+          {
+            "group_name": "Teachers",
+            "description": "Classroom-level access with student and class management",
+            "precedence": 3,
+            "role_arn": "arn:aws:iam::${AWS_ACCOUNT_ID}:role/TeacherRole"
+          },
+          {
+            "group_name": "SupplyOfficers",
+            "description": "Supply chain management access with inventory control",
+            "precedence": 4,
+            "role_arn": "arn:aws:iam::${AWS_ACCOUNT_ID}:role/SupplyOfficerRole"
+          }
+        ],
+        "custom_attributes": [
+          {
+            "name": "school_id",
+            "type": "String",
+            "required": true,
+            "mutable": false
+          },
+          {
+            "name": "district_id",
+            "type": "String",
+            "required": true,
+            "mutable": false
+          },
+          {
+            "name": "employee_id",
+            "type": "String",
+            "required": false,
+            "mutable": true
+          },
+          {
+            "name": "department",
+            "type": "String",
+            "required": false,
+            "mutable": true
+          }
+        ]
+      },
+      "educational_compliance": {
+        "ferpa_settings": {
+          "directory_information_consent": true,
+          "education_record_access_logging": true,
+          "parental_consent_tracking": true,
+          "student_rights_transfer_age": 18
+        },
+        "coppa_settings": {
+          "age_verification_required": true,
+          "enhanced_privacy_under_13": true,
+          "parental_consent_verification": true,
+          "data_minimization_enforcement": true
+        },
+        "audit_requirements": {
+          "comprehensive_access_logging": true,
+          "login_attempt_monitoring": true,
+          "permission_change_tracking": true,
+          "data_access_trail": true
+        }
+      }
+    }
+  },
+  "storage": {
+    "schoolmgmtstorage": {
+      "service": "S3",
+      "providerPlugin": "@aws-amplify/amplify-category-storage",
+      "dependsOn": [],
+      "serviceConfiguration": {
+        "permissions": {
+          "authPolicy": "s3_amplify_policy",
+          "unauthPolicy": "s3_amplify_unauth_policy",
+          "authRoleName": {
+            "Ref": "AuthRoleName"
+          },
+          "unauthRoleName": {
+            "Ref": "UnauthRoleName"
+          },
+          "selectedGuestPermissions": [],
+          "selectedAuthenticatedPermissions": [
+            "s3:GetObject",
+            "s3:ListBucket",
+            "s3:PutObject",
+            "s3:DeleteObject"
+          ]
+        },
+        "bucketConfiguration": {
+          "bucketName": "${AWS_S3_BUCKET}",
+          "region": "${REACT_APP_AWS_S3_REGION}",
+          "versioning": true,
+          "encryption": {
+            "type": "AES256",
+            "kmsKeyId": "${AWS_KMS_KEY_ID}"
+          },
+          "lifecycle": {
+            "rules": [
+              {
+                "id": "educational_data_lifecycle",
+                "status": "Enabled",
+                "transitions": [
+                  {
+                    "days": 30,
+                    "storageClass": "STANDARD_IA"
+                  },
+                  {
+                    "days": 90,
+                    "storageClass": "GLACIER"
+                  },
+                  {
+                    "days": 2555,
+                    "storageClass": "DEEP_ARCHIVE"
+                  }
+                ]
+              }
+            ]
+          },
+          "cors": [
+            {
+              "allowedMethods": [
+                "GET",
+                "POST",
+                "PUT",
+                "DELETE",
+                "HEAD"
+              ],
+              "allowedOrigins": [
+                "*"
+              ],
+              "allowedHeaders": [
+                "*"
+              ],
+              "maxAgeSeconds": 3000
+            }
+          ]
+        }
+      },
+      "educational_storage_organization": {
+        "folder_structure": {
+          "student_photos": {
+            "path": "students/photos/",
+            "access_level": "protected",
+            "encryption": "required",
+            "retention_years": 7
+          },
+          "educational_documents": {
+            "path": "documents/",
+            "access_level": "private",
+            "encryption": "required",
+            "retention_years": 7
+          },
+          "infrastructure_photos": {
+            "path": "infrastructure/photos/",
+            "access_level": "protected",
+            "encryption": "standard",
+            "retention_years": 10
+          },
+          "supply_documentation": {
+            "path": "supplies/",
+            "access_level": "protected",
+            "encryption": "standard",
+            "retention_years": 3
+          },
+          "system_backups": {
+            "path": "backups/",
+            "access_level": "private",
+            "encryption": "required",
+            "retention_years": 7
+          }
+        }
+      }
+    },
+    "schoolmgmtbackups": {
+      "service": "S3",
+      "providerPlugin": "@aws-amplify/amplify-category-storage",
+      "serviceConfiguration": {
+        "bucketConfiguration": {
+          "bucketName": "${AWS_S3_BACKUP_BUCKET}",
+          "region": "us-west-2",
+          "versioning": true,
+          "crossRegionReplication": {
+            "enabled": true,
+            "destinationRegion": "us-east-1",
+            "destinationBucket": "schoolmgmt-backup-replica"
+          },
+          "encryption": {
+            "type": "aws:kms",
+            "kmsKeyId": "${AWS_KMS_BACKUP_KEY_ID}"
+          }
+        }
+      },
+      "educational_backup_strategy": {
+        "backup_frequency": "continuous",
+        "retention_policy": "7_years_minimum",
+        "disaster_recovery": true,
+        "cross_region_replication": true,
+        "automated_testing": "monthly"
+      }
+    }
+  },
+  "api": {
+    "schoolmgmtapi": {
+      "service": "AppSync",
+      "providerPlugin": "@aws-amplify/amplify-category-api",
+      "dependsOn": [
+        {
+          "category": "auth",
+          "resourceName": "schoolmgmtauth",
+          "attributes": [
+            "UserPoolId"
+          ]
+        }
+      ],
+      "output": {
+        "authConfig": {
+          "defaultAuthentication": {
+            "authenticationType": "AMAZON_COGNITO_USER_POOLS",
+            "userPoolConfig": {
+              "userPoolId": "authschoolmgmtauth"
+            }
+          },
+          "additionalAuthenticationProviders": [
+            {
+              "authenticationType": "API_KEY",
+              "apiKeyConfig": {
+                "description": "School Management API Key",
+                "apiKeyExpirationDays": 365
+              }
+            }
+          ]
+        }
+      },
+      "educational_graphql_schema": {
+        "types": [
+          "Student",
+          "Class",
+          "Staff",
+          "Attendance",
+          "Supply",
+          "Infrastructure",
+          "AuditLog"
+        ],
+        "educational_directives": [
+          "@ferpa_protected",
+          "@coppa_compliant",
+          "@audit_required",
+          "@tenant_isolated"
+        ],
+        "sync_conflict_resolution": {
+          "strategy": "AutoMerge",
+          "detection": "VERSION",
+          "handler": "educational_conflict_resolver"
+        }
+      },
+      "educational_api_features": {
+        "offline_sync": {
+          "enabled": true,
+          "conflict_resolution": "server_wins_with_audit",
+          "delta_sync": true,
+          "real_time_subscriptions": true
+        },
+        "data_validation": {
+          "ferpa_compliance": true,
+          "coppa_compliance": true,
+          "educational_business_rules": true,
+          "data_integrity_checks": true
+        },
+        "multi_tenant_isolation": {
+          "tenant_field": "school_id",
+          "authorization_rules": "@tenant_isolated",
+          "data_segregation": "complete"
+        }
+      }
+    }
+  },
+  "function": {
+    "educationaldataprocessor": {
+      "service": "Lambda",
+      "providerPlugin": "@aws-amplify/amplify-category-function",
+      "build": true,
+      "dependsOn": [
+        {
+          "category": "auth",
+          "resourceName": "schoolmgmtauth",
+          "attributes": [
+            "UserPoolId"
+          ]
+        },
+        {
+          "category": "storage",
+          "resourceName": "schoolmgmtstorage",
+          "attributes": [
+            "BucketName"
+          ]
+        }
+      ],
+      "environment": {
+        "FERPA_COMPLIANCE_MODE": "strict",
+        "COPPA_COMPLIANCE_ENABLED": "true",
+        "ENCRYPTION_KEY_ID": "${AWS_KMS_KEY_ID}",
+        "AUDIT_LOGGING_ENABLED": "true"
+      },
+      "educational_processing": {
+        "student_data_validation": true,
+        "attendance_analytics": true,
+        "performance_calculations": true,
+        "compliance_monitoring": true
+      }
+    },
+    "conflictresolutionengine": {
+      "service": "Lambda",
+      "providerPlugin": "@aws-amplify/amplify-category-function",
+      "build": true,
+      "educational_conflict_handling": {
+        "student_records": "manual_review_required",
+        "attendance_data": "latest_timestamp_wins",
+        "supply_quantities": "manual_reconciliation",
+        "infrastructure_conditions": "photo_comparison_review"
+      }
+    },
+    "complianceauditor": {
+      "service": "Lambda",
+      "providerPlugin": "@aws-amplify/amplify-category-function",
+      "build": true,
+      "compliance_monitoring": {
+        "ferpa_violation_detection": true,
+        "coppa_compliance_validation": true,
+        "audit_trail_verification": true,
+        "automated_compliance_reporting": true
+      }
+    },
+    "educationalreportgenerator": {
+      "service": "Lambda",
+      "providerPlugin": "@aws-amplify/amplify-category-function",
+      "build": true,
+      "educational_reporting": {
+        "enrollment_reports": true,
+        "attendance_analytics": true,
+        "supply_utilization": true,
+        "infrastructure_assessments": true,
+        "compliance_dashboards": true
+      }
+    },
+    "backgroundsyncmanager": {
+      "service": "Lambda",
+      "providerPlugin": "@aws-amplify/amplify-category-function",
+      "build": true,
+      "offline_sync_capabilities": {
+        "thirty_day_offline_support": true,
+        "intelligent_conflict_resolution": true,
+        "priority_based_sync": true,
+        "educational_data_prioritization": true
+      }
+    }
+  },
+  "analytics": {
+    "schoolmgmtanalytics": {
+      "service": "Pinpoint",
+      "providerPlugin": "@aws-amplify/amplify-category-analytics",
+      "educational_analytics": {
+        "user_engagement_tracking": {
+          "daily_active_users": true,
+          "feature_adoption_rates": true,
+          "workflow_completion_metrics": true,
+          "offline_usage_analytics": true
+        },
+        "educational_kpis": {
+          "student_enrollment_trends": true,
+          "attendance_rate_analytics": true,
+          "supply_utilization_metrics": true,
+          "infrastructure_condition_tracking": true
+        },
+        "privacy_compliant_tracking": {
+          "ferpa_compliant_analytics": true,
+          "coppa_privacy_protection": true,
+          "anonymized_data_collection": true,
+          "consent_based_tracking": true
+        }
+      }
+    }
+  },
+  "hosting": {
+    "amplifyhosting": {
+      "service": "ElasticContainer",
+      "providerPlugin": "@aws-amplify/amplify-category-hosting",
+      "type": "manual",
+      "educational_hosting_config": {
+        "global_cdn": true,
+        "edge_locations": "worldwide",
+        "performance_optimization": {
+          "gzip_compression": true,
+          "brotli_compression": true,
+          "image_optimization": true,
+          "caching_strategy": "aggressive_for_educational_content"
+        },
+        "accessibility_features": {
+          "wcag_2_1_aa_compliance": true,
+          "section_508_compliance": true,
+          "screen_reader_optimization": true,
+          "keyboard_navigation_support": true
+        }
+      }
+    }
+  },
+  "educational_compliance": {
+    "ferpa_implementation": {
+      "data_encryption": {
+        "at_rest": "AES_256_GCM",
+        "in_transit": "TLS_1_3",
+        "key_management": "AWS_KMS_customer_managed",
+        "key_rotation": "automatic_annual"
+      },
+      "access_controls": {
+        "role_based_hierarchy": "district_principal_teacher_supply",
+        "multi_factor_auth": "required_for_administrators",
+        "session_management": "8_hour_timeout_with_extension",
+        "geographic_restrictions": "configurable_by_district"
+      },
+      "audit_logging": {
+        "comprehensive_access_trail": "all_educational_data_operations",
+        "log_retention": "7_years_minimum",
+        "immutable_logging": "cryptographically_signed",
+        "real_time_monitoring": "suspicious_activity_detection"
+      },
+      "data_retention": {
+        "student_records": "7_years_post_graduation",
+        "staff_records": "7_years_post_employment",
+        "audit_logs": "permanent_retention",
+        "temporary_data": "automatic_30_day_cleanup"
+      }
+    },
+    "coppa_implementation": {
+      "age_verification": {
+        "birth_date_validation": "automatic_under_13_detection",
+        "enhanced_protection": "additional_privacy_controls",
+        "parental_consent": "digital_signature_workflow"
+      },
+      "data_minimization": {
+        "collection_limitation": "educational_necessity_only",
+        "retention_limitation": "minimal_required_period",
+        "processing_limitation": "educational_purposes_exclusively"
+      },
+      "parental_rights": {
+        "access_rights": "complete_data_transparency",
+        "correction_rights": "self_service_modification",
+        "deletion_rights": "right_to_be_forgotten"
+      }
+    },
+    "accessibility_compliance": {
+      "wcag_2_1_aa": {
+        "color_contrast": "4_5_1_minimum_ratio",
+        "keyboard_navigation": "complete_functionality",
+        "screen_reader": "comprehensive_aria_support",
+        "text_scaling": "200_percent_zoom_support"
+      },
+      "section_508": {
+        "federal_compliance": "full_adherence",
+        "assistive_technology": "comprehensive_support",
+        "accessibility_testing": "automated_continuous_validation"
+      }
+    }
+  },
+  "multi_tenant_configuration": {
+    "tenant_isolation": {
+      "data_separation": "complete_logical_isolation",
+      "compute_isolation": "tenant_specific_resources",
+      "storage_isolation": "encrypted_tenant_buckets",
+      "network_isolation": "vpc_security_groups"
+    },
+    "tenant_scaling_tiers": {
+      "small_schools": {
+        "student_capacity": "100_to_300_students",
+        "resource_allocation": "basic_tier",
+        "monthly_cost_target": "$25_to_$50",
+        "features": [
+          "core_management",
+          "basic_reporting",
+          "offline_mode"
+        ]
+      },
+      "medium_schools": {
+        "student_capacity": "300_to_800_students",
+        "resource_allocation": "standard_tier",
+        "monthly_cost_target": "$50_to_$120",
+        "features": [
+          "enhanced_analytics",
+          "advanced_reporting",
+          "integration_apis"
+        ]
+      },
+      "large_schools": {
+        "student_capacity": "800_to_2000_students",
+        "resource_allocation": "premium_tier",
+        "monthly_cost_target": "$120_to_$250",
+        "features": [
+          "comprehensive_analytics",
+          "custom_reporting",
+          "priority_support"
+        ]
+      },
+      "district_deployments": {
+        "student_capacity": "2000_plus_students",
+        "resource_allocation": "enterprise_tier",
+        "monthly_cost_target": "$250_to_$500",
+        "features": [
+          "multi_school_management",
+          "district_analytics",
+          "white_label_options"
+        ]
+      }
+    },
+    "automated_provisioning": {
+      "infrastructure_as_code": true,
+      "tenant_onboarding": "self_service_with_approval",
+      "resource_allocation": "automated_tier_based",
+      "compliance_validation": "automated_ferpa_coppa_check"
+    }
+  },
+  "performance_optimization": {
+    "serverless_architecture": {
+      "lambda_cold_start_optimization": true,
+      "dynamodb_on_demand_scaling": true,
+      "s3_intelligent_tiering": true,
+      "cloudfront_global_acceleration": true
+    },
+    "educational_workload_optimization": {
+      "school_hours_scaling": "auto_scale_during_peak_hours",
+      "academic_calendar_awareness": "scale_for_enrollment_periods",
+      "geographic_optimization": "edge_locations_for_rural_access",
+      "low_bandwidth_optimization": "compression_and_cdn_acceleration"
+    },
+    "cost_optimization": {
+      "resource_right_sizing": "educational_usage_patterns",
+      "reserved_capacity": "predictable_educational_workloads",
+      "spot_instance_utilization": "non_critical_background_processing",
+      "intelligent_archiving": "automated_educational_data_lifecycle"
+    }
+  },
+  "disaster_recovery": {
+    "backup_strategy": {
+      "continuous_backup": "all_educational_data",
+      "cross_region_replication": "automated_multi_region",
+      "point_in_time_recovery": "15_minute_granularity",
+      "backup_encryption": "end_to_end_encrypted"
+    },
+    "failover_configuration": {
+      "automated_health_checks": "comprehensive_service_monitoring",
+      "recovery_time_objective": "5_minutes_maximum",
+      "recovery_point_objective": "1_minute_maximum",
+      "failover_testing": "monthly_automated_testing"
+    },
+    "business_continuity": {
+      "offline_mode_continuation": "30_day_educational_operations",
+      "data_sync_on_recovery": "intelligent_conflict_resolution",
+      "service_degradation_management": "priority_feature_maintenance",
+      "educational_communication": "automated_stakeholder_notification"
+    }
+  }
+}
