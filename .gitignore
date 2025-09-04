@@ -1,0 +1,831 @@
+# =============================================================================
+# School Management System PWA - Root Git Ignore Configuration
+# =============================================================================
+# Version: 2.0
+# Description: Comprehensive gitignore configuration for School Management System
+#              Progressive Web Application with multi-component architecture
+#              including React PWA frontend, AWS infrastructure, and educational
+#              compliance requirements for FERPA/COPPA data protection.
+# 
+# Project Structure:
+# - src/web/                    # React PWA frontend application
+# - infrastructure/cdk/         # AWS CDK infrastructure as code
+# - infrastructure/amplify/     # AWS Amplify deployment configuration
+# 
+# Educational Security: Enhanced exclusions for student data protection
+# Multi-Component Support: Comprehensive coverage for PWA, CDK, and testing
+# AWS Infrastructure: Complete AWS deployment artifact exclusions
+# Collaborative Development: Team-friendly IDE and development tool exclusions
+# =============================================================================
+
+# =============================================================================
+# DEPENDENCIES AND PACKAGE MANAGERS
+# =============================================================================
+# Node.js dependencies and package manager artifacts across all components
+# Prevents large dependency directories and lock files from being committed
+node_modules/
+*/node_modules/
+**/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+.pnpm-store/
+.npm/
+.yarn/
+.yarn-cache/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/install-state.gz
+.pnp/
+.pnp.js
+.yarnrc
+yarn.lock.backup
+package-lock.json.backup
+shrinkwrap.json
+
+# Package manager cache and temporary directories
+.npm-cache/
+.yarn-integrity
+.eslintcache
+.prettiercache
+.stylelintcache
+
+# Rush and Nx monorepo tools
+.rush/
+.nx/
+.lerna/
+
+# =============================================================================
+# BUILD OUTPUTS AND ARTIFACTS
+# =============================================================================
+# React PWA build outputs and compilation artifacts
+build/
+dist/
+out/
+*/build/
+**/build/
+*/dist/
+**/dist/
+*/out/
+**/out/
+.next/
+.nuxt/
+.vitepress/dist/
+storybook-static/
+
+# TypeScript compilation outputs
+*.tsbuildinfo
+.tscache/
+tsconfig.tsbuildinfo
+lib/
+
+# Webpack and bundler outputs
+.webpack/
+.parcel-cache/
+.cache/
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+.tmp/
+tmp/
+.temp/
+temp/
+*.tmp
+*.temp
+
+# Bundle analysis reports
+bundle-analyzer-report.html
+webpack-bundle-analyzer.json
+stats.json
+
+# =============================================================================
+# TESTING AND COVERAGE
+# =============================================================================
+# Comprehensive testing framework outputs for Jest, Playwright, Lighthouse
+coverage/
+.coverage/
+.coverage.*
+.nyc_output/
+test-results/
+test-reports/
+test-report.*
+junit.xml
+coverage.xml
+coverage.lcov
+lcov.info
+allure-results/
+allure-report/
+mochawesome-report/
+
+# Jest testing framework
+jest_*
+.jest/
+__coverage__/
+jest-coverage/
+
+# Playwright testing framework
+playwright-report/
+playwright/.cache/
+playwright-videos/
+playwright-screenshots/
+playwright/test-results/
+test-videos/
+test-screenshots/
+test-artifacts/
+
+# Lighthouse CI and PWA auditing
+lhci_reports/
+lighthouse-report.html
+lighthouse-results/
+.lighthouse/
+lighthouse-ci-results/
+
+# Accessibility and compliance testing
+axe-reports/
+accessibility-reports/
+wcag-audit-results/
+compliance-test-results/
+ferpa-test-reports/
+coppa-test-reports/
+
+# Performance and monitoring reports
+performance-reports/
+monitoring-reports/
+web-vitals-report/
+
+# Educational testing artifacts
+educational-test-data/
+student-test-fixtures/
+compliance-validation-reports/
+
+# =============================================================================
+# ENVIRONMENT VARIABLES AND SENSITIVE CONFIGURATION
+# =============================================================================
+# Critical for educational data protection and FERPA/COPPA compliance
+# Prevents accidental exposure of student data access credentials
+.env
+.env.local
+.env.*.local
+.env.development
+.env.development.local
+.env.test
+.env.test.local
+.env.staging
+.env.staging.local
+.env.production
+.env.production.local
+.env.backup
+*.env.backup
+.environment
+
+# Configuration files that may contain sensitive educational data
+config.json
+config.local.json
+config/local.json
+config/production.json
+config/staging.json
+config/secrets.json
+settings.json
+secrets.json
+secrets.yaml
+secrets.yml
+*.secret
+*.secrets
+api-keys.json
+credentials.json
+auth-config.json
+database-config.json
+
+# Educational-specific sensitive files
+student-data-config.json
+ferpa-config.json
+coppa-config.json
+educational-secrets.json
+school-credentials.json
+district-config.json
+
+# =============================================================================
+# AWS INFRASTRUCTURE AND DEPLOYMENT
+# =============================================================================
+# AWS CDK, Amplify, and cloud deployment artifacts
+# Protects AWS credentials and deployment configurations
+.aws/
+aws-config/
+aws-exports.js
+aws-exports.ts
+aws-config.js
+
+# AWS CDK outputs and build artifacts
+cdk.out/
+*/cdk.out/
+**/cdk.out/
+.cdk.staging/
+cdk.context.json
+*.zip
+cloudformation-template-*.json
+cloudformation-stack-*.json
+sam-deployment-*.yaml
+
+# AWS Amplify generated files and configurations
+amplify-build-config.json
+amplify/backend/amplify-meta.json
+amplify/backend/.temp/**
+amplify/#current-cloud-backend
+amplify/backend/awscloudformation/.amplify/**
+amplify/backend/awscloudformation/build/
+amplify/backend/awscloudformation/nested-stack/
+amplify/backend/function/*/dist/
+amplify/backend/function/*/src/node_modules/
+amplify/mock-data/
+amplify/mock-api-resources/
+amplify/mock-api-resources.json
+amplify-gradle-config.json
+amplifytools.xcconfig
+
+# Terraform state and configuration
+terraform.tfstate*
+terraform.tfvars*
+.terraform/
+.terraform.lock.hcl
+*.tf.backup
+terraform-plan
+
+# Deployment and infrastructure artifacts
+deployment-manifest.json
+deployment-config.json
+infrastructure-secrets.json
+cloud-config.json
+
+# =============================================================================
+# EDUCATIONAL SECURITY AND COMPLIANCE
+# =============================================================================
+# Enhanced security exclusions for educational data protection
+# Essential for FERPA/COPPA compliance and student privacy protection
+student-data/
+educational-records/
+ferpa-data/
+coppa-data/
+audit-logs/
+compliance-reports/
+privacy-assessments/
+security-assessments/
+
+# Security certificates and encryption
+*.key
+*.pem
+*.crt
+*.csr
+*.p12
+*.pfx
+*.cer
+*.der
+encryption-keys/
+private-keys/
+certificates/
+ssl/
+tls/
+jwt-secrets/
+session-keys/
+database-passwords/
+oauth-secrets/
+
+# SSH keys and authentication
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+known_hosts
+.ssh/
+
+# Educational data exports and reports (PII protection)
+exports/students/
+exports/sensitive/
+student-data-*.csv
+student-data-*.xlsx
+student-data-*.json
+pii-export-*.json
+ferpa-export-*.json
+coppa-export-*.json
+educational-data-export-*
+student-records-*.pdf
+grade-reports-*.pdf
+attendance-reports-*.pdf
+
+# Test data that might contain sensitive patterns
+*.seed
+*.fixture
+mock-student-data.json
+test-educational-data/
+sample-ferpa-records/
+demo-student-info.json
+test-pii-data/
+
+# Backup files that might contain sensitive data
+*.backup
+*.bak
+backup-*/
+ferpa-backup-*/
+student-backup-*/
+
+# =============================================================================
+# DEVELOPMENT TOOLS AND IDEs
+# =============================================================================
+# IDE configuration files and editor temporary files
+# Allows team collaboration without personal IDE setting conflicts
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+*.code-workspace
+
+# IntelliJ IDEA and WebStorm
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.idea_modules/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+.loadpath
+.recommenders/
+.metadata/
+.history/
+.vscode-test/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+*.sublime-session
+
+# Vim and editor temporary files
+*.swp
+*.swo
+*~
+.#*
+#*#
+.*.kate-swp
+.swp.*
+.vim/
+.netrwhist
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# Other editors
+.atom/
+.brackets.json
+
+# =============================================================================
+# PWA AND SERVICE WORKER SPECIFIC
+# =============================================================================
+# Progressive Web App generated files and offline operation artifacts
+# Maintains clean version control for offline-first educational PWA
+sw.js.map
+service-worker.js.map
+precache-manifest.*.js
+workbox-*.js
+workbox-*.js.map
+workbox-config.js
+sw-precache-config.js
+manifest.json.backup
+asset-manifest.json
+
+# PWA runtime and caching artifacts
+pwa-cache/
+offline-data/
+indexeddb-data/
+cache-storage/
+background-sync-queue/
+push-notification-cache/
+offline-queue/
+sync-conflicts/
+pwa-install-data/
+service-worker-cache/
+
+# Workbox generated files
+workbox-sw.js
+precache-manifest.js
+workbox-build-output/
+
+# PWA debugging and development
+pwa-debug-logs/
+service-worker-debug/
+cache-debug-info/
+
+# =============================================================================
+# OPERATING SYSTEM FILES
+# =============================================================================
+# Operating system generated files and thumbnails
+# Ensures clean version control across educational development environments
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+.AppleDouble
+.LSOverride
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+.VolumeIcon.icns
+.fseventsd/
+.DocumentRevisions-V100/
+.TemporaryItems/
+.Trashes/
+.com.apple.timemachine.donotpresent
+
+# Windows system files
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux system files
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+.gvfs/
+.localized
+
+# =============================================================================
+# LOGS AND RUNTIME FILES
+# =============================================================================
+# Application logs, process files, and runtime generated content
+# Prevents log files containing student activity data from being committed
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.npm-debug.log*
+application-*.log
+error-*.log
+debug-*.log
+access-*.log
+
+# Process and runtime files
+pids/
+*.pid
+*.seed
+*.pid.lock
+.lock-wscript
+.wafpickle-*
+
+# Application runtime data
+.cache/
+.tmp/
+runtime-data/
+session-data/
+user-sessions/
+
+# Educational application logs
+student-activity-*.log
+attendance-*.log
+supply-request-*.log
+audit-trail-*.log
+compliance-*.log
+
+# Monitoring and analytics logs
+analytics-*.log
+performance-*.log
+monitoring-*.log
+metrics-*.log
+
+# =============================================================================
+# DOCUMENTATION BUILD AND BACKUP FILES
+# =============================================================================
+# Documentation build outputs and backup files
+# Maintains clean documentation version control
+docs/build/
+docs/.docusaurus/
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata/
+
+# Backup files
+*.backup
+*.bak
+*.old
+*.orig
+*.tmp
+*.temp
+*~
+*.swp
+*.swo
+*.copy
+*.draft
+README.md.backup
+CHANGELOG.md.backup
+CONTRIBUTING.md.backup
+
+# Generated documentation
+api-docs/
+storybook-build/
+typedoc-output/
+
+# =============================================================================
+# MONITORING AND ANALYTICS
+# =============================================================================
+# Error tracking, monitoring, and analytics artifacts
+.sentry/
+sentry.properties
+.sentry-debug-meta/
+
+# Analytics and tracking files
+ga-*.json
+analytics.json
+analytics-data/
+metrics-data/
+monitoring-data/
+performance-data/
+
+# APM and observability
+apm-agent-java.jar
+newrelic.js
+datadog-*.json
+
+# Custom educational analytics
+educational-analytics/
+student-engagement-data/
+learning-analytics/
+usage-metrics/
+
+# =============================================================================
+# SECURITY AND AUDIT
+# =============================================================================
+# Security scanning and audit reports
+security-reports/
+vulnerability-reports/
+audit-reports/
+compliance-audit/
+penetration-test-results/
+
+# Static analysis outputs
+sonarqube-reports/
+codeql-results/
+semgrep-results/
+
+# License compliance
+license-reports/
+dependency-license-check/
+
+# =============================================================================
+# DEPLOYMENT AND CI/CD
+# =============================================================================
+# Deployment artifacts and CI/CD generated files
+.github/workflows/*.log
+deployment-logs/
+build-logs/
+ci-artifacts/
+cd-artifacts/
+
+# GitHub Actions artifacts
+github-actions-*.log
+workflow-artifacts/
+
+# Docker development files
+docker-compose.override.yml
+.docker/
+Dockerfile.dev
+.dockerignore.dev
+docker-data/
+
+# Kubernetes development
+k8s-temp/
+kustomize-build/
+helm-charts/temp/
+
+# =============================================================================
+# EDUCATIONAL CONTEXT SPECIFIC
+# =============================================================================
+# School-specific temporary files and uploads
+uploads/temp/
+photos/temp/
+documents/temp/
+reports/temp/
+exports/temp/
+
+# Temporary educational data processing
+data-processing/temp/
+import-staging/
+export-staging/
+sync-staging/
+
+# Educational file processing
+student-photos/processing/
+document-processing/
+report-generation/temp/
+
+# School branding and customization
+branding/temp/
+themes/temp/
+customization/temp/
+
+# Multi-tenant temporary data
+tenant-data/temp/
+school-configs/temp/
+district-configs/temp/
+
+# =============================================================================
+# PERFORMANCE AND OPTIMIZATION
+# =============================================================================
+# Performance profiling and optimization artifacts
+profiling-results/
+performance-profiles/
+memory-snapshots/
+cpu-profiles/
+
+# Bundle and asset optimization
+bundle-reports/
+asset-optimization/
+image-optimization-cache/
+compression-cache/
+
+# Core Web Vitals and PWA metrics
+web-vitals-data/
+pwa-metrics/
+lighthouse-data/
+performance-budgets/
+
+# =============================================================================
+# DEVELOPMENT ENVIRONMENT
+# =============================================================================
+# Development environment specific files
+.env.development
+.env.dev
+.env.local.example
+local-development/
+dev-setup/
+developer-notes/
+
+# Hot reload and development server
+.hot-reload/
+dev-server-logs/
+webpack-dev-server/
+
+# Development databases
+dev.db
+development.sqlite
+dev-data/
+seed-data/temp/
+
+# =============================================================================
+# THIRD-PARTY INTEGRATIONS
+# =============================================================================
+# Third-party service configurations and caches
+.amplify/
+amplify-gradle-config.json
+googleservices.json
+firebase-debug.log
+firebase-debug.*.log
+
+# Content delivery and optimization
+cdn-cache/
+edge-cache/
+compression-cache/
+
+# Email and notification services
+email-templates/compiled/
+notification-cache/
+sms-logs/
+
+# Payment and billing (if applicable)
+billing-cache/
+payment-logs/
+subscription-data/temp/
+
+# =============================================================================
+# INTERNATIONALIZATION
+# =============================================================================
+# Internationalization build outputs
+locale/build/
+translations/compiled/
+i18n-cache/
+translation-memory/
+
+# Generated translation files
+*.pot.generated
+*.po.compiled
+messages.js
+
+# =============================================================================
+# MOBILE AND PWA SPECIFIC
+# =============================================================================
+# Mobile development artifacts
+ios/build/
+android/build/
+.expo/
+expo-env.d.ts
+
+# PWA installation and manifest
+pwa-installer-cache/
+manifest-cache/
+icon-cache/
+
+# Mobile testing
+appium-logs/
+mobile-test-results/
+
+# =============================================================================
+# COMPLIANCE AND GOVERNANCE
+# =============================================================================
+# Governance and compliance tracking
+governance-reports/
+policy-compliance/
+data-governance/
+privacy-impact-assessments/
+
+# Regulatory compliance
+regulatory-reports/
+compliance-evidence/
+audit-evidence/
+
+# Educational standards compliance
+educational-standards-reports/
+curriculum-compliance/
+accessibility-compliance-reports/
+
+# =============================================================================
+# BACKUP AND RECOVERY
+# =============================================================================
+# Backup and recovery artifacts
+backups/
+recovery-points/
+disaster-recovery-tests/
+backup-verification/
+
+# Data archival
+archives/
+archived-data/
+retention-policy-data/
+
+# =============================================================================
+# MACHINE LEARNING AND AI (if applicable)
+# =============================================================================
+# ML model artifacts and training data
+models/
+training-data/
+ml-cache/
+model-artifacts/
+
+# AI/ML development
+jupyter-checkpoints/
+.ipynb_checkpoints/
+ml-experiments/
+
+# =============================================================================
+# END OF GITIGNORE
+# =============================================================================
+# Note: This comprehensive .gitignore file is specifically designed for the
+# School Management System Progressive Web Application with multi-component
+# architecture including React PWA frontend, AWS infrastructure as code,
+# and comprehensive educational compliance requirements.
+#
+# Key Features:
+# - Educational data protection (FERPA/COPPA compliance)
+# - Multi-component project support (PWA + Infrastructure)
+# - AWS deployment artifact exclusion
+# - Comprehensive security exclusions
+# - Collaborative development optimization
+# - PWA-specific artifact management
+# 
+# Maintenance Guidelines:
+# - Review quarterly when adding new tools or frameworks
+# - Update environment exclusions for new deployment environments
+# - Validate educational data patterns remain properly excluded
+# - Coordinate updates with development team for consistency
+# - Regular security audits of exclusion patterns
+# 
+# Version: 2.0 - Root gitignore for School Management System PWA
+# Last Updated: 2024
+# Compliance: FERPA/COPPA, WCAG 2.1 AA, Educational Data Privacy
+# =============================================================================
