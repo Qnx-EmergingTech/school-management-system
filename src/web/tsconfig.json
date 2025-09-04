@@ -1,0 +1,238 @@
+{
+  // TypeScript Configuration for School Management System Progressive Web Application
+  // Provides comprehensive type checking, compilation settings, and educational domain support
+  // Configures TypeScript 5.3+ for React 18.2+ development with offline-first PWA capabilities
+  // Optimizes for educational device compatibility with ES2020 target and FERPA/COPPA compliance
+  
+  "extends": "react-scripts/tsconfig.json",
+  
+  "compilerOptions": {
+    // JavaScript compilation target for educational device compatibility
+    // ES2020+ features with browser compatibility for educational environments
+    "target": "es2020",
+    
+    // Library definitions for PWA development with service worker support
+    // Includes DOM APIs, service worker APIs, and educational web standards
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "es6",
+      "es2020",
+      "webworker",
+      "webworker.importscripts"
+    ],
+    
+    // Allow JavaScript files for progressive migration and third-party compatibility
+    "allowJs": true,
+    
+    // Skip library type checking for faster compilation during development
+    "skipLibCheck": true,
+    
+    // Enable ES module interoperability for React and PWA dependencies
+    "esModuleInterop": true,
+    
+    // Allow synthetic default imports for better module compatibility
+    "allowSyntheticDefaultImports": true,
+    
+    // Enable strict type checking for educational data safety and FERPA compliance
+    "strict": true,
+    
+    // Force consistent file naming for cross-platform educational deployment
+    "forceConsistentCasingInFileNames": true,
+    
+    // Prevent fallthrough in switch statements for educational logic safety
+    "noFallthroughCasesInSwitch": true,
+    
+    // Use ESNext modules for modern JavaScript features and tree shaking
+    "module": "esnext",
+    
+    // Node module resolution for React and PWA dependency management
+    "moduleResolution": "node",
+    
+    // Enable JSON module imports for configuration and educational data
+    "resolveJsonModule": true,
+    
+    // Isolated modules for better build performance and PWA optimization
+    "isolatedModules": true,
+    
+    // No emit for Create React App compilation workflow
+    "noEmit": true,
+    
+    // React JSX transformation for React 18.2+ components
+    "jsx": "react-jsx",
+    
+    // Disable declaration file generation for PWA client-side application
+    "declaration": false,
+    
+    // Disable declaration map generation for production optimization
+    "declarationMap": false,
+    
+    // Enable source maps for educational component debugging and development
+    "sourceMap": true,
+    
+    // Preserve comments for educational code documentation and compliance
+    "removeComments": false,
+    
+    // Strict type checking for educational data integrity and FERPA compliance
+    "noImplicitAny": true,
+    "noImplicitThis": true,
+    "noImplicitReturns": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    
+    // Enhanced type safety for educational domain objects and PWA APIs
+    "exactOptionalPropertyTypes": true,
+    "noUncheckedIndexedAccess": true,
+    "noPropertyAccessFromIndexSignature": false,
+    
+    // Use define for class fields to match educational JavaScript standards
+    "useDefineForClassFields": true,
+    
+    // Disable experimental decorators for PWA stability
+    "experimentalDecorators": false,
+    "emitDecoratorMetadata": false,
+    
+    // Base URL for educational application module resolution
+    "baseUrl": "src",
+    
+    // Path mappings for organized educational application architecture
+    "paths": {
+      "@/*": ["*"],
+      "@components/*": ["components/*"],
+      "@services/*": ["services/*"],
+      "@utils/*": ["utils/*"],
+      "@types/*": ["types/*"],
+      "@hooks/*": ["hooks/*"],
+      "@contexts/*": ["contexts/*"],
+      "@constants/*": ["constants/*"],
+      "@pages/*": ["pages/*"],
+      "@assets/*": ["assets/*"],
+      "@store/*": ["store/*"],
+      "@routing/*": ["routing/*"],
+      "@tests/*": ["__tests__/*"],
+      "@offline/*": ["offline/*"],
+      "@sync/*": ["sync/*"],
+      "@educational/*": ["educational/*"],
+      "@compliance/*": ["compliance/*"],
+      "@pwa/*": ["pwa/*"]
+    },
+    
+    // Type roots for educational application and testing types
+    "typeRoots": [
+      "../node_modules/@types",
+      "./src/types",
+      "./src/types/educational",
+      "./src/types/pwa",
+      "./src/types/compliance"
+    ],
+    
+    // Global types for educational PWA development and testing
+    "types": [
+      "node",
+      "react",
+      "react-dom",
+      "jest",
+      "testing-library__jest-dom",
+      "workbox-sw",
+      "web-app-manifest"
+    ]
+  },
+  
+  // Include patterns for comprehensive TypeScript compilation
+  "include": [
+    // Core TypeScript and React source files
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "src/**/*.js",
+    "src/**/*.jsx",
+    "src/**/*.d.ts",
+    
+    // PWA-specific service worker files
+    "src/serviceWorker.ts",
+    "src/serviceWorkerRegistration.ts",
+    "src/sw-custom.js",
+    "src/workbox-config.js",
+    
+    // Performance monitoring and PWA optimization
+    "src/reportWebVitals.ts",
+    
+    // Educational domain type definitions
+    "src/types/educational/**/*.ts",
+    "src/types/educational/**/*.d.ts",
+    
+    // PWA and offline-first type definitions
+    "src/types/pwa/**/*.ts",
+    "src/types/pwa/**/*.d.ts",
+    
+    // FERPA and COPPA compliance type definitions
+    "src/types/compliance/**/*.ts",
+    "src/types/compliance/**/*.d.ts",
+    
+    // Service worker and offline functionality
+    "src/offline/**/*.ts",
+    "src/offline/**/*.tsx",
+    "src/sync/**/*.ts",
+    "src/sync/**/*.tsx",
+    
+    // Educational components and services
+    "src/educational/**/*.ts",
+    "src/educational/**/*.tsx",
+    
+    // Testing files for educational functionality
+    "src/__tests__/**/*",
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx",
+    "src/**/*.spec.ts",
+    "src/**/*.spec.tsx",
+    
+    // End-to-end testing for educational workflows
+    "src/e2e/**/*",
+    "src/e2e/**/*.ts",
+    "src/e2e/**/*.tsx"
+  ],
+  
+  // Exclude patterns for optimized compilation and security
+  "exclude": [
+    // Node modules and build artifacts
+    "../node_modules",
+    "../build",
+    "../dist",
+    "../coverage",
+    "../public",
+    
+    // Test files that should not be included in production
+    "**/*.spec.ts",
+    "**/*.spec.tsx",
+    "**/*.test.ts", 
+    "**/*.test.tsx",
+    
+    // Mock files and test utilities
+    "src/__tests__/mocks/**/*",
+    "src/__tests__/utilities/**/*",
+    
+    // End-to-end test specifications
+    "src/e2e/**/*.spec.ts",
+    "src/e2e/**/*.spec.tsx",
+    
+    // Temporary and cache files
+    "**/*.tmp",
+    "**/*.cache",
+    "**/.DS_Store",
+    
+    // Development and configuration files
+    "src/setupTests.ts",
+    "src/reportWebVitals.ts"
+  ],
+  
+  // TypeScript compiler options for educational PWA development
+  "ts-node": {
+    "esm": true,
+    "experimentalSpecifierResolution": "node"
+  },
+  
+  // Global type augmentations for educational PWA development
+  "compileOnSave": false,
+  
+  // References for educational application modularity
+  "references": []
+}
