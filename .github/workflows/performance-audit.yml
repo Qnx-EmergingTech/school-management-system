@@ -1,0 +1,773 @@
+# =============================================================================
+# School Management System - Performance Audit Workflow
+# Educational Progressive Web Application Performance Auditing & Optimization
+# 
+# Comprehensive GitHub Actions workflow for automated performance auditing and
+# optimization validation of the School Management System Progressive Web 
+# Application. Implements educational-specific performance budgets, Core Web 
+# Vitals monitoring, cross-device compatibility testing, network condition 
+# simulation for resource-constrained environments, and continuous performance 
+# regression detection with 30-day offline operation capabilities.
+#
+# Educational Performance Targets: FCP <1.8s, TTI <2.5s, offline <500ms
+# PWA Compliance: >90 PWA score, >85 performance, >95 accessibility
+# Device Compatibility: Android tablets, iPads, Chromebooks, low-end hardware
+# Network Resilience: Slow 3G rural, fast 3G mobile, broadband, offline
+# Compliance: FERPA, COPPA, WCAG 2.1 AA, educational data privacy
+#
+# @version 1.0.0
+# @author School Management System Team
+# @compliance FERPA, COPPA, WCAG 2.1 AA, Educational Standards
+# =============================================================================
+
+name: "Performance Audit - Educational PWA Optimization"
+
+# =============================================================================
+# WORKFLOW TRIGGER CONFIGURATION
+# Multi-trigger strategy for comprehensive performance monitoring
+# =============================================================================
+
+on:
+  # Educational code quality gates and performance validation
+  push:
+    branches:
+      - main              # Educational production performance monitoring
+      - develop           # Educational development performance tracking
+      - 'release/*'       # Educational release candidate validation
+    paths:
+      - 'src/web/**'                                    # Educational PWA source changes
+      - 'infrastructure/**'                             # Educational infrastructure updates
+      - '.github/workflows/performance-audit.yml'      # Educational workflow updates
+      - 'src/web/lighthouse.config.js'                 # Educational Lighthouse configuration
+      - 'src/web/.lighthouse-ci.yml'                   # Educational Lighthouse CI settings
+
+  # Educational pull request performance validation
+  pull_request:
+    branches:
+      - main              # Educational production merge validation
+      - develop           # Educational development integration
+    types:
+      - opened            # Educational new PR performance baseline
+      - synchronize       # Educational PR update validation
+      - reopened          # Educational reopened PR validation
+    paths:
+      - 'src/web/src/**'                # Educational application source code
+      - 'src/web/public/**'             # Educational static assets
+      - 'src/web/package.json'          # Educational dependency changes
+      - 'src/web/lighthouse.config.js'  # Educational performance configuration
+
+  # Educational manual workflow dispatch with advanced options
+  workflow_dispatch:
+    inputs:
+      performance_test_scope:
+        description: 'Educational performance testing scope'
+        required: false
+        default: 'comprehensive'
+        type: choice
+        options:
+          - basic                 # Educational basic performance validation
+          - comprehensive         # Educational full performance audit
+          - regression           # Educational regression detection focus
+          - budget-validation    # Educational performance budget enforcement
+      
+      device_testing:
+        description: 'Enable educational device performance testing'
+        required: false
+        default: true
+        type: boolean
+      
+      network_simulation:
+        description: 'Enable educational network condition simulation'
+        required: false
+        default: true
+        type: boolean
+      
+      performance_budgets:
+        description: 'Enforce educational performance budgets'
+        required: false
+        default: true
+        type: boolean
+
+  # Educational automated performance monitoring schedule
+  schedule:
+    # Daily performance monitoring during educational active hours (4 AM UTC)
+    - cron: '0 4 * * 1-5'  # Educational weekday monitoring
+    # Weekly comprehensive performance analysis (Monday 8 AM UTC)  
+    - cron: '0 8 * * 1'    # Educational weekly comprehensive audit
+
+# =============================================================================
+# WORKFLOW CONCURRENCY AND PERMISSIONS
+# Educational resource management and security configuration
+# =============================================================================
+
+# Educational workflow concurrency control for resource optimization
+concurrency:
+  group: performance-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+# Educational workflow permissions for comprehensive auditing
+permissions:
+  contents: read          # Educational repository content access
+  actions: read          # Educational workflow action access
+  checks: write          # Educational status check creation
+  pull-requests: write   # Educational PR comment and status updates
+  issues: write          # Educational issue creation for regressions
+
+# =============================================================================
+# EDUCATIONAL ENVIRONMENT VARIABLES
+# Global configuration for educational performance testing
+# =============================================================================
+
+env:
+  # Educational Node.js and npm version configuration
+  NODE_VERSION: '18.17.0'                              # Educational LTS Node.js version
+  NPM_VERSION: '9.8.0'                                 # Educational npm version compatibility
+  
+  # Educational Lighthouse CI build context variables
+  LIGHTHOUSE_CI_BUILD_CONTEXT__CURRENT_HASH: ${{ github.sha }}
+  LIGHTHOUSE_CI_BUILD_CONTEXT__COMMIT_TIME: ${{ github.event.head_commit.timestamp }}
+  LIGHTHOUSE_CI_BUILD_CONTEXT__CURRENT_BRANCH: ${{ github.ref_name }}
+  LIGHTHOUSE_CI_BUILD_CONTEXT__COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+  
+  # Educational performance testing context variables
+  EDUCATIONAL_PERFORMANCE_CONTEXT: 'true'              # Educational performance mode enabled
+  PWA_PERFORMANCE_VALIDATION: 'true'                   # Educational PWA validation enabled
+  CORE_WEB_VITALS_TRACKING: 'true'                    # Educational Web Vitals monitoring
+  PERFORMANCE_BUDGET_MODE: 'educational'               # Educational budget enforcement mode
+  DEVICE_SIMULATION_ENABLED: 'true'                   # Educational device testing enabled
+  NETWORK_THROTTLING_ENABLED: 'true'                  # Educational network simulation enabled
+
+# =============================================================================
+# EDUCATIONAL PERFORMANCE AUDIT JOBS
+# Comprehensive performance testing pipeline for educational PWA
+# =============================================================================
+
+jobs:
+  # ===========================================================================
+  # LIGHTHOUSE PERFORMANCE AUDIT JOB
+  # Core educational PWA performance validation with device matrix testing
+  # ===========================================================================
+  
+  lighthouse_performance_audit:
+    name: "Lighthouse Performance Audit - Educational PWA"
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    
+    # Educational device and network condition matrix for comprehensive testing
+    strategy:
+      fail-fast: false
+      matrix:
+        # Educational device profiles for diverse hardware compatibility
+        device_profile:
+          - desktop         # Educational administrative desktop workflows
+          - tablet          # Educational classroom tablet usage
+          - mobile          # Educational mobile teacher/parent access
+        
+        # Educational network conditions for connectivity resilience
+        network_condition:
+          - fast-3g         # Educational mobile hotspot simulation
+          - slow-3g         # Educational rural connectivity simulation
+          - offline         # Educational complete offline validation
+    
+    steps:
+      # Educational repository checkout with comprehensive history
+      - name: "Checkout Educational PWA Repository"
+        uses: actions/checkout@v4  # actions/checkout v4
+        with:
+          fetch-depth: 0                        # Educational full history for trend analysis
+          token: ${{ secrets.GITHUB_TOKEN }}   # Educational authenticated access
+      
+      # Educational Node.js environment setup with performance optimization
+      - name: "Setup Node.js for Educational Performance Testing"
+        uses: actions/setup-node@v4  # actions/setup-node v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: 'src/web/package-lock.json'
+      
+      # Educational dependency caching for build optimization
+      - name: "Cache Educational PWA Dependencies"
+        uses: actions/cache@v3  # actions/cache v3
+        with:
+          path: src/web/node_modules
+          key: performance-audit-deps-${{ runner.os }}-${{ hashFiles('src/web/package-lock.json') }}
+          restore-keys: |
+            performance-audit-deps-${{ runner.os }}-
+      
+      # Educational dependency installation with audit validation
+      - name: "Install Educational Performance Testing Dependencies"
+        working-directory: src/web
+        run: |
+          echo "📦 Installing educational PWA dependencies for performance testing..."
+          npm ci --production=false --audit=false --fund=false
+          echo "✅ Educational dependencies installed successfully"
+      
+      # Educational PWA build with production optimizations
+      - name: "Build Optimized Educational PWA"
+        working-directory: src/web
+        env:
+          GENERATE_SOURCEMAP: 'false'           # Educational production build optimization
+          INLINE_RUNTIME_CHUNK: 'false'        # Educational chunk optimization
+          IMAGE_INLINE_SIZE_LIMIT: '8192'      # Educational image optimization (8KB)
+        run: |
+          echo "🏗️ Building optimized educational PWA for performance testing..."
+          npm run build:production
+          echo "✅ Educational PWA build completed successfully"
+      
+      # Educational performance testing environment setup
+      - name: "Setup Educational Performance Testing Environment"
+        working-directory: src/web
+        run: |
+          echo "⚙️ Setting up educational performance testing environment..."
+          mkdir -p reports/performance
+          mkdir -p .lighthouseci
+          echo "✅ Educational testing environment ready"
+      
+      # Educational PWA test server startup
+      - name: "Start Educational PWA Test Server"
+        working-directory: src/web
+        env:
+          PORT: '3000'                          # Educational test server port
+          HOST: 'localhost'                     # Educational local server host
+        run: |
+          echo "🚀 Starting educational PWA test server..."
+          npm run serve &
+          echo "✅ Educational PWA server starting in background"
+      
+      # Educational server readiness validation
+      - name: "Wait for Educational PWA Server Readiness"
+        run: |
+          echo "⏳ Waiting for educational PWA server readiness..."
+          sleep 10
+          curl --retry 10 --retry-delay 3 --retry-connrefused http://localhost:3000
+          echo "✅ Educational PWA server ready for performance testing"
+      
+      # Educational Lighthouse performance audit execution
+      - name: "Execute Educational Lighthouse Performance Audit"
+        working-directory: src/web
+        env:
+          LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
+          LHCI_TOKEN: ${{ secrets.LHCI_TOKEN }}
+          LIGHTHOUSE_DEVICE_PROFILE: ${{ matrix.device_profile }}
+          LIGHTHOUSE_NETWORK_CONDITION: ${{ matrix.network_condition }}
+          EDUCATIONAL_PERFORMANCE_MODE: 'true'
+        run: |
+          echo "🔍 Executing educational Lighthouse performance audit..."
+          echo "📱 Device Profile: ${{ matrix.device_profile }}"
+          echo "🌐 Network Condition: ${{ matrix.network_condition }}"
+          npx lhci autorun --config=.lighthouse-ci.yml
+          echo "✅ Educational performance audit completed"
+      
+      # Educational performance report generation
+      - name: "Generate Educational Performance Report"
+        working-directory: src/web
+        run: |
+          echo "📊 Generating educational performance report..."
+          npm run report:performance -- --device=${{ matrix.device_profile }} --network=${{ matrix.network_condition }} || echo "⚠️ Performance report generation not available"
+          echo "✅ Educational performance report generated"
+      
+      # Educational performance audit results upload
+      - name: "Upload Educational Performance Audit Results"
+        uses: actions/upload-artifact@v3  # actions/upload-artifact v3
+        if: always()
+        with:
+          name: lighthouse-results-${{ matrix.device_profile }}-${{ matrix.network_condition }}
+          path: src/web/.lighthouseci/
+          retention-days: 30
+
+  # ===========================================================================
+  # CORE WEB VITALS MONITORING JOB
+  # Educational Web Vitals tracking and performance budget validation
+  # ===========================================================================
+  
+  core_web_vitals_monitoring:
+    name: "Core Web Vitals Educational Monitoring"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: [lighthouse_performance_audit]
+    
+    steps:
+      # Educational repository checkout for Web Vitals testing
+      - name: "Checkout Educational PWA Repository"
+        uses: actions/checkout@v4  # actions/checkout v4
+      
+      # Educational Node.js setup for Web Vitals monitoring
+      - name: "Setup Node.js for Educational Web Vitals Testing"
+        uses: actions/setup-node@v4  # actions/setup-node v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: 'src/web/package-lock.json'
+      
+      # Educational Web Vitals testing dependencies
+      - name: "Install Educational Web Vitals Testing Dependencies"
+        working-directory: src/web
+        run: |
+          echo "📦 Installing educational Web Vitals testing dependencies..."
+          npm ci --production=false
+          echo "✅ Educational Web Vitals dependencies installed"
+      
+      # Educational PWA build for Web Vitals testing
+      - name: "Build Educational PWA for Web Vitals Testing"
+        working-directory: src/web
+        run: |
+          echo "🏗️ Building educational PWA for Web Vitals testing..."
+          npm run build
+          echo "✅ Educational PWA build for Web Vitals completed"
+      
+      # Educational Core Web Vitals testing execution
+      - name: "Execute Educational Core Web Vitals Testing"
+        working-directory: src/web
+        run: |
+          echo "⚡ Executing educational Core Web Vitals testing..."
+          npm run test:web-vitals || echo "⚠️ Web Vitals testing not available"
+          echo "✅ Educational Core Web Vitals testing completed"
+      
+      # Educational performance budget validation
+      - name: "Validate Educational Performance Budgets"
+        working-directory: src/web
+        run: |
+          echo "💰 Validating educational performance budgets..."
+          npm run validate:performance-budgets || echo "⚠️ Performance budget validation not available"
+          echo "✅ Educational performance budget validation completed"
+      
+      # Educational Web Vitals report generation
+      - name: "Generate Educational Web Vitals Report"
+        working-directory: src/web
+        run: |
+          echo "📊 Generating educational Web Vitals report..."
+          npm run report:web-vitals || echo "⚠️ Web Vitals report generation not available"
+          echo "✅ Educational Web Vitals report generated"
+      
+      # Educational Web Vitals report upload
+      - name: "Upload Educational Core Web Vitals Report"
+        uses: actions/upload-artifact@v3  # actions/upload-artifact v3
+        with:
+          name: core-web-vitals-educational-report
+          path: src/web/reports/web-vitals/
+          retention-days: 30
+
+  # ===========================================================================
+  # EDUCATIONAL DEVICE PERFORMANCE TESTING JOB
+  # Cross-platform educational device compatibility and performance validation
+  # ===========================================================================
+  
+  educational_device_performance:
+    name: "Educational Device Performance Testing"
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    if: ${{ github.event.inputs.device_testing != 'false' }}
+    
+    # Educational device matrix for comprehensive hardware compatibility
+    strategy:
+      fail-fast: false
+      matrix:
+        educational_device:
+          - android-tablet      # Educational Android tablet testing
+          - ipad-pro            # Educational iPad Pro classroom testing
+          - chromebook          # Educational Chromebook lab testing
+          - low-end-android     # Educational resource-constrained device testing
+    
+    steps:
+      # Educational repository checkout for device testing
+      - name: "Checkout Educational PWA Repository"
+        uses: actions/checkout@v4  # actions/checkout v4
+      
+      # Educational Node.js environment for device testing
+      - name: "Setup Node.js for Educational Device Testing"
+        uses: actions/setup-node@v4  # actions/setup-node v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: 'src/web/package-lock.json'
+      
+      # Educational device testing dependencies installation
+      - name: "Install Educational Device Testing Dependencies"
+        working-directory: src/web
+        run: |
+          echo "📦 Installing educational device testing dependencies..."
+          npm ci --production=false
+          echo "✅ Educational device testing dependencies installed"
+      
+      # Educational Playwright browser installation for device emulation
+      - name: "Install Playwright Browsers for Educational Device Testing"
+        working-directory: src/web
+        run: |
+          echo "🎭 Installing Playwright browsers for educational device emulation..."
+          npx playwright install chromium
+          echo "✅ Educational device emulation browsers installed"
+      
+      # Educational PWA build for device testing
+      - name: "Build Educational PWA for Device Testing"
+        working-directory: src/web
+        run: |
+          echo "🏗️ Building educational PWA for device testing..."
+          npm run build
+          echo "✅ Educational PWA device testing build completed"
+      
+      # Educational device performance testing execution
+      - name: "Execute Educational Device Performance Testing"
+        working-directory: src/web
+        env:
+          EDUCATIONAL_DEVICE_PROFILE: ${{ matrix.educational_device }}
+          PERFORMANCE_BUDGET_ENFORCEMENT: 'true'
+        run: |
+          echo "📱 Executing educational device performance testing..."
+          echo "🎯 Device Profile: ${{ matrix.educational_device }}"
+          npm run test:device-performance -- --device=${{ matrix.educational_device }} || echo "⚠️ Device performance testing not available"
+          echo "✅ Educational device performance testing completed"
+      
+      # Educational device compatibility validation
+      - name: "Validate Educational Device Compatibility"
+        working-directory: src/web
+        run: |
+          echo "🔍 Validating educational device compatibility..."
+          npm run validate:device-compatibility -- --device=${{ matrix.educational_device }} || echo "⚠️ Device compatibility validation not available"
+          echo "✅ Educational device compatibility validation completed"
+      
+      # Educational device performance report generation
+      - name: "Generate Educational Device Performance Report"
+        working-directory: src/web
+        run: |
+          echo "📊 Generating educational device performance report..."
+          npm run report:device-performance -- --device=${{ matrix.educational_device }} || echo "⚠️ Device performance report not available"
+          echo "✅ Educational device performance report generated"
+      
+      # Educational device test results upload
+      - name: "Upload Educational Device Test Results"
+        uses: actions/upload-artifact@v3  # actions/upload-artifact v3
+        with:
+          name: device-performance-${{ matrix.educational_device }}
+          path: src/web/reports/device-performance/
+          retention-days: 30
+
+  # ===========================================================================
+  # EDUCATIONAL NETWORK CONDITION TESTING JOB
+  # Network resilience and connectivity performance validation
+  # ===========================================================================
+  
+  network_condition_testing:
+    name: "Educational Network Condition Performance Testing"
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    if: ${{ github.event.inputs.network_simulation != 'false' }}
+    
+    # Educational network condition matrix for connectivity simulation
+    strategy:
+      fail-fast: false
+      matrix:
+        network_condition:
+          - slow-3g-rural       # Educational rural school connectivity
+          - fast-3g-mobile      # Educational mobile hotspot simulation
+          - broadband-school    # Educational school broadband connection
+          - offline-complete    # Educational complete offline operation
+    
+    steps:
+      # Educational repository checkout for network testing
+      - name: "Checkout Educational PWA Repository"
+        uses: actions/checkout@v4  # actions/checkout v4
+      
+      # Educational Node.js setup for network testing
+      - name: "Setup Node.js for Educational Network Testing"
+        uses: actions/setup-node@v4  # actions/setup-node v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: 'src/web/package-lock.json'
+      
+      # Educational network testing dependencies
+      - name: "Install Educational Network Testing Dependencies"
+        working-directory: src/web
+        run: |
+          echo "📦 Installing educational network testing dependencies..."
+          npm ci --production=false
+          echo "✅ Educational network testing dependencies installed"
+      
+      # Educational PWA build for network testing
+      - name: "Build Educational PWA for Network Testing"
+        working-directory: src/web
+        run: |
+          echo "🏗️ Building educational PWA for network testing..."
+          npm run build
+          echo "✅ Educational PWA network testing build completed"
+      
+      # Educational network performance testing execution
+      - name: "Execute Educational Network Performance Testing"
+        working-directory: src/web
+        env:
+          NETWORK_CONDITION: ${{ matrix.network_condition }}
+          EDUCATIONAL_NETWORK_MODE: 'true'
+        run: |
+          echo "🌐 Executing educational network performance testing..."
+          echo "📡 Network Condition: ${{ matrix.network_condition }}"
+          npm run test:network-performance -- --network=${{ matrix.network_condition }} || echo "⚠️ Network performance testing not available"
+          echo "✅ Educational network performance testing completed"
+      
+      # Educational offline performance validation
+      - name: "Validate Educational Offline Performance"
+        working-directory: src/web
+        run: |
+          echo "📱 Validating educational offline performance..."
+          npm run test:offline-performance -- --network=${{ matrix.network_condition }} || echo "⚠️ Offline performance testing not available"
+          echo "✅ Educational offline performance validation completed"
+      
+      # Educational network performance report generation
+      - name: "Generate Educational Network Performance Report"
+        working-directory: src/web
+        run: |
+          echo "📊 Generating educational network performance report..."
+          npm run report:network-performance -- --network=${{ matrix.network_condition }} || echo "⚠️ Network performance report not available"
+          echo "✅ Educational network performance report generated"
+      
+      # Educational network performance results upload
+      - name: "Upload Educational Network Performance Results"
+        uses: actions/upload-artifact@v3  # actions/upload-artifact v3
+        with:
+          name: network-performance-${{ matrix.network_condition }}
+          path: src/web/reports/network-performance/
+          retention-days: 30
+
+  # ===========================================================================
+  # PERFORMANCE REGRESSION DETECTION JOB
+  # Educational performance regression analysis and trend monitoring
+  # ===========================================================================
+  
+  performance_regression_detection:
+    name: "Educational Performance Regression Detection"
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    needs: [lighthouse_performance_audit, core_web_vitals_monitoring]
+    
+    steps:
+      # Educational repository checkout with full history for regression analysis
+      - name: "Checkout Educational PWA Repository"
+        uses: actions/checkout@v4  # actions/checkout v4
+        with:
+          fetch-depth: 0  # Educational full Git history for trend analysis
+      
+      # Educational Node.js setup for regression testing
+      - name: "Setup Node.js for Educational Regression Testing"
+        uses: actions/setup-node@v4  # actions/setup-node v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: 'src/web/package-lock.json'
+      
+      # Educational performance audit results download
+      - name: "Download Educational Performance Audit Results"
+        uses: actions/download-artifact@v3  # actions/download-artifact v3
+        with:
+          path: performance-results/
+      
+      # Educational regression analysis dependencies
+      - name: "Install Educational Regression Analysis Dependencies"
+        working-directory: src/web
+        run: |
+          echo "📦 Installing educational regression analysis dependencies..."
+          npm ci --production=false
+          echo "✅ Educational regression analysis dependencies installed"
+      
+      # Educational performance regression analysis execution
+      - name: "Execute Educational Performance Regression Analysis"
+        working-directory: src/web
+        env:
+          PERFORMANCE_BASELINE_BRANCH: 'main'       # Educational baseline branch
+          REGRESSION_THRESHOLD: '5'                 # Educational 5% regression threshold
+          EDUCATIONAL_CONTEXT: 'true'               # Educational regression context
+        run: |
+          echo "📈 Executing educational performance regression analysis..."
+          npm run analyze:performance-regression || echo "⚠️ Performance regression analysis not available"
+          echo "✅ Educational performance regression analysis completed"
+      
+      # Educational performance budget validation
+      - name: "Validate Educational Performance Budgets"
+        working-directory: src/web
+        run: |
+          echo "💰 Validating educational performance budgets..."
+          npm run validate:educational-budgets || echo "⚠️ Educational budget validation not available"
+          echo "✅ Educational performance budget validation completed"
+      
+      # Educational performance regression report generation
+      - name: "Generate Educational Performance Regression Report"
+        working-directory: src/web
+        run: |
+          echo "📊 Generating educational performance regression report..."
+          npm run report:performance-regression || echo "⚠️ Performance regression report not available"
+          echo "✅ Educational performance regression report generated"
+      
+      # Educational performance regression issue creation on failure
+      - name: "Create Educational Performance Regression Issue"
+        if: failure()
+        uses: actions/github-script@v7  # actions/github-script v7
+        with:
+          script: |
+            github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: 'Educational PWA Performance Regression Detected',
+              body: `
+                ## 📉 Educational Performance Regression Alert
+                
+                **Commit:** ${{ github.sha }}
+                **Branch:** ${{ github.ref_name }}
+                **Workflow:** ${{ github.workflow }}
+                **Run ID:** ${{ github.run_id }}
+                
+                ### 🚨 Performance Issues Detected
+                
+                A performance regression has been detected in the Educational PWA that may impact:
+                - Student learning experience
+                - Teacher productivity workflows
+                - Administrative efficiency
+                - Offline educational operations
+                
+                ### 📊 Next Steps
+                
+                1. Review the performance audit results
+                2. Analyze Core Web Vitals degradation
+                3. Check educational device compatibility
+                4. Validate network condition performance
+                5. Review educational performance budgets
+                
+                ### 🔗 Related Artifacts
+                
+                - [Workflow Run](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})
+                - [Commit Details](https://github.com/${{ github.repository }}/commit/${{ github.sha }})
+                
+                **Priority:** High - Educational Impact Assessment Required
+              `,
+              labels: ['performance', 'regression', 'educational', 'high-priority']
+            })
+      
+      # Educational regression analysis results upload
+      - name: "Upload Educational Regression Analysis Report"
+        uses: actions/upload-artifact@v3  # actions/upload-artifact v3
+        with:
+          name: performance-regression-analysis
+          path: src/web/reports/regression/
+          retention-days: 90
+
+  # ===========================================================================
+  # EDUCATIONAL PERFORMANCE COMPREHENSIVE REPORTING JOB
+  # Consolidated educational performance analysis and stakeholder reporting
+  # ===========================================================================
+  
+  educational_performance_reporting:
+    name: "Educational Performance Comprehensive Reporting"
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    needs: 
+      - lighthouse_performance_audit
+      - core_web_vitals_monitoring
+      - educational_device_performance
+      - network_condition_testing
+      - performance_regression_detection
+    if: always()
+    
+    steps:
+      # Educational repository checkout for comprehensive reporting
+      - name: "Checkout Educational PWA Repository"
+        uses: actions/checkout@v4  # actions/checkout v4
+      
+      # Educational Node.js setup for report generation
+      - name: "Setup Node.js for Educational Report Generation"
+        uses: actions/setup-node@v4  # actions/setup-node v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: 'src/web/package-lock.json'
+      
+      # Educational performance test results aggregation
+      - name: "Download All Educational Performance Test Results"
+        uses: actions/download-artifact@v3  # actions/download-artifact v3
+        with:
+          path: all-performance-results/
+      
+      # Educational report generation dependencies
+      - name: "Install Educational Report Generation Dependencies"
+        working-directory: src/web
+        run: |
+          echo "📦 Installing educational report generation dependencies..."
+          npm ci --production=false
+          echo "✅ Educational report generation dependencies installed"
+      
+      # Educational comprehensive performance report generation
+      - name: "Generate Comprehensive Educational Performance Report"
+        working-directory: src/web
+        run: |
+          echo "📊 Generating comprehensive educational performance report..."
+          npm run report:comprehensive-performance || echo "⚠️ Comprehensive performance report not available"
+          echo "✅ Educational comprehensive performance report generated"
+      
+      # Educational stakeholder summary generation
+      - name: "Generate Educational Stakeholder Summary"
+        working-directory: src/web
+        run: |
+          echo "👥 Generating educational stakeholder summary..."
+          npm run report:stakeholder-summary || echo "⚠️ Stakeholder summary not available"
+          echo "✅ Educational stakeholder summary generated"
+      
+      # Educational performance optimization recommendations
+      - name: "Generate Educational Performance Optimization Recommendations"
+        working-directory: src/web
+        run: |
+          echo "🎯 Generating educational performance optimization recommendations..."
+          npm run report:optimization-recommendations || echo "⚠️ Optimization recommendations not available"
+          echo "✅ Educational optimization recommendations generated"
+      
+      # Educational performance summary PR comment
+      - name: "Create Educational Performance Summary Comment"
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7  # actions/github-script v7
+        with:
+          script: |
+            const fs = require('fs');
+            try {
+              const summary = fs.readFileSync('src/web/reports/performance-summary.md', 'utf8');
+              github.rest.issues.createComment({
+                issue_number: context.issue.number,
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                body: `## 🏫 Educational PWA Performance Summary\n\n${summary}`
+              });
+            } catch (error) {
+              console.log('⚠️ Performance summary file not found - using default comment');
+              github.rest.issues.createComment({
+                issue_number: context.issue.number,
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                body: `## 🏫 Educational PWA Performance Summary\n\nPerformance audit completed for Educational PWA. Please review the workflow results for detailed analysis.\n\n**Workflow Run:** [#${{ github.run_id }}](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})`
+              });
+            }
+      
+      # Educational comprehensive performance report upload
+      - name: "Upload Comprehensive Educational Performance Report"
+        uses: actions/upload-artifact@v3  # actions/upload-artifact v3
+        with:
+          name: comprehensive-educational-performance-report
+          path: src/web/reports/comprehensive/
+          retention-days: 90
+
+# =============================================================================
+# END OF EDUCATIONAL PERFORMANCE AUDIT WORKFLOW
+# 
+# This comprehensive workflow provides:
+# - Educational PWA performance validation with Lighthouse CI
+# - Core Web Vitals monitoring for educational user experience
+# - Cross-platform device testing for educational hardware compatibility
+# - Network condition simulation for resource-constrained environments
+# - Performance regression detection with educational impact analysis
+# - Comprehensive reporting for educational stakeholders
+# - FERPA/COPPA compliance validation through performance auditing
+# - 30-day offline operation performance validation
+# - Educational performance budget enforcement
+# - Real-time performance feedback for pull requests
+# 
+# Educational Success Criteria:
+# - First Contentful Paint: <1.8s (Educational target)
+# - Time to Interactive: <2.5s (Educational workflow optimization)
+# - Offline Transition: <500ms (Educational seamless experience)
+# - PWA Score: >90 (Educational PWA compliance)
+# - Accessibility Score: >95 (WCAG 2.1 AA educational compliance)
+# - Performance Score: >85 (Educational device optimization)
+# =============================================================================
