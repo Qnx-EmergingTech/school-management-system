@@ -1,0 +1,458 @@
+# =============================================================================
+# School Management System PWA - Git Ignore Configuration
+# =============================================================================
+# Description: Git ignore configuration for the School Management System PWA
+#              React application, specifying files and directories that should
+#              be excluded from version control to maintain clean repository
+#              state and prevent sensitive information exposure.
+# 
+# Compliance: FERPA compliant, prevents accidental exposure of sensitive data
+# Technology: React 18.2+, TypeScript 5.3+, Node.js 18+, AWS Amplify
+# =============================================================================
+
+# =============================================================================
+# DEPENDENCIES AND PACKAGE MANAGERS
+# =============================================================================
+# Node.js dependencies and package manager files
+# Excludes node_modules and package manager lock files that can be regenerated
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+.pnpm-store/
+.npm/
+.yarn/
+.yarnrc
+yarn.lock
+package-lock.json
+shrinkwrap.json
+
+# Package manager cache and temporary directories
+.npm/
+.yarn-cache/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/install-state.gz
+.pnp.*
+
+# =============================================================================
+# BUILD OUTPUTS AND COMPILED CODE
+# =============================================================================
+# React build outputs and compilation artifacts
+build/
+dist/
+out/
+.next/
+.nuxt/
+
+# TypeScript compilation outputs
+*.tsbuildinfo
+.tscache/
+tsconfig.tsbuildinfo
+
+# Webpack and bundler outputs
+.webpack/
+.parcel-cache/
+.cache/
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# Coverage reports and test outputs
+coverage/
+.coverage/
+.nyc_output/
+test-results/
+test-report.*
+junit.xml
+coverage.xml
+
+# Lighthouse reports
+lhci_reports/
+lighthouse-report.html
+
+# =============================================================================
+# ENVIRONMENT CONFIGURATION AND SECRETS
+# =============================================================================
+# Environment variables and local configuration files
+# Critical for preventing exposure of API keys, database credentials, etc.
+.env
+.env.local
+.env.development
+.env.development.local
+.env.test
+.env.test.local
+.env.production
+.env.production.local
+.env.staging
+.env.staging.local
+.env.backup
+.environment
+
+# Configuration files that may contain sensitive data
+config.json
+config.local.json
+settings.json
+secrets.json
+credentials.json
+
+# =============================================================================
+# AWS AMPLIFY AND CLOUD SERVICES
+# =============================================================================
+# AWS Amplify generated files and configurations
+amplify-build-config.json
+amplify/backend/amplify-meta.json
+amplify/backend/.temp/**
+amplify/#current-cloud-backend
+amplify/backend/awscloudformation/.amplify/**
+amplify/backend/awscloudformation/build/
+amplify/backend/awscloudformation/nested-stack/
+amplify/backend/function/*/dist/
+amplify/backend/function/*/src/node_modules/
+amplify/mock-data/
+amplify/mock-api-resources.json
+
+# AWS CLI configuration
+.aws/
+aws-exports.js
+aws-exports.ts
+
+# CloudFormation templates with sensitive data
+*-parameters.json
+*-template.json
+
+# =============================================================================
+# IDE AND EDITOR CONFIGURATIONS
+# =============================================================================
+# Visual Studio Code settings and workspaces
+.vscode/
+.vscode/launch.json
+.vscode/tasks.json
+.vscode/*.code-workspace
+.vscode/settings.json
+.vscode/extensions.json
+
+# IntelliJ IDEA and WebStorm
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.idea_modules/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim and editor temporary files
+*.swp
+*.swo
+*~
+.vim/
+.netrwhist
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# =============================================================================
+# OPERATING SYSTEM FILES
+# =============================================================================
+# macOS system files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+.AppleDouble
+.LSOverride
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Windows system files
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux system files
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# =============================================================================
+# TESTING AND COVERAGE
+# =============================================================================
+# Test coverage reports and outputs
+coverage/
+.coverage
+.coverage.*
+coverage.lcov
+lcov.info
+.nyc_output/
+
+# Jest testing framework
+jest_*
+.jest/
+__coverage__/
+
+# Playwright testing framework
+playwright-report/
+playwright/.cache/
+test-results/
+playwright-videos/
+playwright-screenshots/
+
+# Testing databases and fixtures
+test.db
+test.sqlite
+test-data/
+fixtures/generated/
+
+# Storybook build outputs
+storybook-static/
+.storybook/build/
+
+# =============================================================================
+# LOGS AND TEMPORARY FILES
+# =============================================================================
+# Application and system logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.npm-debug.log*
+
+# Runtime and process files
+pids/
+*.pid
+*.seed
+*.pid.lock
+.lock-wscript
+
+# Temporary directories and files
+.tmp/
+tmp/
+temp/
+.temp/
+*.tmp
+*.temp
+
+# =============================================================================
+# PWA SPECIFIC FILES
+# =============================================================================
+# Service Worker generated files
+sw.js.map
+precache-manifest.*.js
+workbox-*.js
+sw-precache-config.js
+workbox-config.js
+
+# PWA build artifacts
+manifest.json.map
+asset-manifest.json
+service-worker.js.map
+
+# Workbox generated files
+workbox-sw.js
+precache-manifest.js
+
+# =============================================================================
+# SECURITY AND CERTIFICATES
+# =============================================================================
+# SSL/TLS certificates and private keys
+*.key
+*.pem
+*.crt
+*.csr
+*.p12
+*.pfx
+*.cer
+*.der
+
+# SSH keys
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+known_hosts
+
+# Security and authentication files
+.htpasswd
+.htaccess
+
+# =============================================================================
+# DATABASE AND STORAGE
+# =============================================================================
+# Local development databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+database.json
+db.json
+
+# Backup files
+*.bak
+*.backup
+*.sql.gz
+*.dump
+
+# =============================================================================
+# DEVELOPMENT TOOLS
+# =============================================================================
+# ESLint cache
+.eslintcache
+
+# Prettier cache
+.prettiercache
+
+# Stylelint cache
+.stylelintcache
+
+# TypeScript incremental compilation
+*.tsbuildinfo
+
+# Rush dependency management
+.rush/
+
+# Nx build system
+.nx/
+dist/
+node_modules/.cache/nx/
+
+# =============================================================================
+# DOCKER AND CONTAINERIZATION
+# =============================================================================
+# Docker development files
+docker-compose.override.yml
+.docker/
+Dockerfile.dev
+.dockerignore.dev
+
+# =============================================================================
+# MONITORING AND ANALYTICS
+# =============================================================================
+# Error tracking and monitoring
+.sentry/
+sentry.properties
+
+# Analytics and tracking files
+ga-*.json
+analytics.json
+
+# =============================================================================
+# SCHOOL-SPECIFIC FILES
+# =============================================================================
+# Student data exports (PII protection)
+exports/students/
+exports/sensitive/
+student-data-*.csv
+student-data-*.xlsx
+pii-export-*.json
+
+# Temporary report files
+reports/temp/
+*.report
+financial-*.pdf
+student-records-*.pdf
+
+# School photos and uploads
+uploads/temp/
+photos/temp/
+documents/temp/
+
+# =============================================================================
+# COMPLIANCE AND AUDIT
+# =============================================================================
+# Compliance documentation that shouldn't be in repo
+compliance/local/
+audit-logs/
+ferpa-reports/
+privacy-assessments/
+
+# =============================================================================
+# MISCELLANEOUS
+# =============================================================================
+# OS generated files
+.com.apple.timemachine.donotpresent
+
+# Archive files
+*.7z
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip
+
+# Optional npm cache directory
+.npm
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# parcel-bundler cache
+.cache
+.parcel-cache
+
+# next.js build output
+.next
+
+# nuxt.js build output
+.nuxt
+
+# vuepress build output
+.vuepress/dist
+
+# Serverless directories
+.serverless
+
+# FuseBox cache
+.fusebox/
+
+# DynamoDB Local files
+.dynamodb/
+
+# =============================================================================
+# END OF GITIGNORE
+# =============================================================================
+# Note: This .gitignore file is specifically designed for the School Management
+# System PWA application. It includes comprehensive patterns to protect
+# sensitive educational data, maintain clean version control, and support
+# the offline-first PWA architecture requirements.
+#
+# Regular maintenance: Review and update this file when adding new tools,
+# frameworks, or when deployment requirements change.
+# =============================================================================
