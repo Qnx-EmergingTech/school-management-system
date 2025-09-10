@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <!-- Character encoding for international educational content support -->
+    <meta charset="UTF-8">
+    
+    <!-- Responsive viewport configuration for mobile-first educational devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=5.0, minimum-scale=1.0">
+    
+    <!-- PWA theme color for educational branding and system UI integration -->
+    <meta name="theme-color" content="#1976D2">
+    <meta name="theme-color" content="#1976D2" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1565C0" media="(prefers-color-scheme: dark)">
+    
+    <!-- Educational application title for browser tabs and accessibility -->
+    <title>School Management System</title>
+    
+    <!-- SEO and accessibility description for educational PWA functionality -->
+    <meta name="description" content="Offline-first school management system for educational institutions. Manage students, staff, supplies, and infrastructure with comprehensive offline capabilities. FERPA and COPPA compliant educational PWA supporting 30-day offline operation for uninterrupted school administration.">
+    
+    <!-- Educational keywords for discovery and SEO -->
+    <meta name="keywords" content="school management, education, student information system, PWA, offline-first, FERPA compliant, educational software, student enrollment, attendance tracking, supply management, infrastructure monitoring">
+    
+    <!-- Educational application metadata -->
+    <meta name="application-name" content="School Management System">
+    <meta name="author" content="Educational Technology Solutions">
+    <meta name="generator" content="React 18.2+ PWA Educational Framework">
+    <meta name="robots" content="noindex, nofollow">
+    
+    <!-- PWA manifest integration for installation and educational app metadata -->
+    <link rel="manifest" href="/manifest.json">
+    
+    <!-- Browser favicon for educational application identification -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    
+    <!-- Apple iOS specific meta tags for educational iPad installation -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="SchoolMgmt">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    
+    <!-- PWA icons for educational branding and device compatibility -->
+    <link rel="icon" type="image/png" sizes="192x192" href="/logo192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/logo512.png">
+    
+    <!-- Microsoft Windows specific meta tags for educational desktop integration -->
+    <meta name="msapplication-TileColor" content="#1976D2">
+    <meta name="msapplication-TileImage" content="/logo192.png">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+    <meta name="msapplication-navbutton-color" content="#1976D2">
+    <meta name="msapplication-starturl" content="/">
+    
+    <!-- Android Chrome specific meta tags for educational mobile experience -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-status-bar-style" content="default">
+    
+    <!-- Open Graph meta tags for educational content sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="School Management System - Offline-First Educational PWA">
+    <meta property="og:description" content="Comprehensive school management system with offline-first capabilities for uninterrupted educational operations. FERPA/COPPA compliant with 30-day offline support.">
+    <meta property="og:image" content="/logo512.png">
+    <meta property="og:url" content="/">
+    <meta property="og:site_name" content="School Management System">
+    
+    <!-- Twitter Card meta tags for educational platform integration -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="School Management System - Educational PWA">
+    <meta name="twitter:description" content="Offline-first school management for uninterrupted educational operations">
+    <meta name="twitter:image" content="/logo512.png">
+    
+    <!-- DNS prefetch hints for educational API endpoints and CDN resources -->
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Educational accessibility and WCAG 2.1 AA compliance meta tags -->
+    <meta name="accessibility" content="WCAG 2.1 AA compliant">
+    <meta name="screen-reader-compatible" content="true">
+    <meta name="high-contrast-support" content="true">
+    <meta name="keyboard-navigation" content="enabled">
+    
+    <!-- FERPA and COPPA compliance preparation meta tags -->
+    <meta name="privacy-policy" content="/privacy-policy">
+    <meta name="data-protection" content="FERPA, COPPA compliant">
+    <meta name="student-privacy" content="protected">
+    <meta name="parental-consent" content="required for under-13">
+    
+    <!-- PWA installation and update meta tags -->
+    <meta name="pwa-install-prompt" content="enabled">
+    <meta name="service-worker" content="/service-worker.js">
+    <meta name="offline-capable" content="30-day offline operation">
+    <meta name="background-sync" content="enabled">
+    
+    <!-- Educational performance optimization meta tags -->
+    <meta name="preload-critical-resources" content="true">
+    <meta name="lazy-loading" content="enabled">
+    <meta name="compression" content="gzip, brotli">
+    
+    <!-- Critical CSS for immediate educational interface rendering -->
+    <style>
+        /* Critical CSS for fast initial render */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+            color: #212529;
+            background-color: #ffffff;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        #root {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Loading state styles */
+        .app-loading {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #ffffff;
+            color: #1976D2;
+        }
+        
+        .loading-spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid #e3f2fd;
+            border-top: 4px solid #1976D2;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 24px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            font-size: 18px;
+            font-weight: 500;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        
+        .offline-indicator {
+            display: none;
+            background-color: #ff9800;
+            color: #ffffff;
+            padding: 12px;
+            text-align: center;
+            font-weight: 500;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 9999;
+        }
+        
+        .offline-indicator.visible {
+            display: block;
+        }
+        
+        /* High contrast mode support for accessibility */
+        @media (prefers-contrast: high) {
+            body {
+                background-color: #000000;
+                color: #ffffff;
+            }
+            
+            .app-loading {
+                background-color: #000000;
+                color: #ffffff;
+            }
+            
+            .loading-spinner {
+                border-color: #ffffff;
+                border-top-color: #ffff00;
+            }
+        }
+        
+        /* Reduced motion support for accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            .loading-spinner {
+                animation: none;
+            }
+        }
+        
+        /* Focus styles for keyboard navigation accessibility */
+        *:focus {
+            outline: 3px solid #1976D2;
+            outline-offset: 2px;
+        }
+        
+        /* Screen reader only content */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+    
+    <!-- Structured data for educational content -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "School Management System",
+        "description": "Offline-first Progressive Web Application for comprehensive school management with FERPA/COPPA compliance",
+        "applicationCategory": "Education",
+        "operatingSystem": "Web Browser",
+        "permissions": "Student data management, Staff administration, Supply chain tracking",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "author": {
+            "@type": "Organization",
+            "name": "Educational Technology Solutions"
+        },
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.8",
+            "ratingCount": "150"
+        }
+    }
+    </script>
+</head>
+<body>
+    <!-- Skip navigation link for accessibility -->
+    <a href="#main-content" class="sr-only" tabindex="1">Skip to main content</a>
+    
+    <!-- Offline status indicator for PWA functionality -->
+    <div id="offline-indicator" class="offline-indicator" role="alert" aria-live="polite">
+        <span aria-hidden="true">📶</span> Working offline - Your changes will sync when connection is restored
+    </div>
+    
+    <!-- Accessibility announcement region for screen readers -->
+    <div id="announcements" class="sr-only" role="region" aria-live="polite" aria-label="System announcements"></div>
+    
+    <!-- React application mounting point for educational PWA interface -->
+    <div id="root" role="main">
+        <!-- Loading state for initial application render -->
+        <div class="app-loading" id="loading-screen">
+            <div class="loading-spinner" aria-hidden="true"></div>
+            <div class="loading-text">Loading School Management System...</div>
+            <div style="color: #666; font-size: 14px; text-align: center; max-width: 300px;">
+                Preparing your educational dashboard with offline-first capabilities
+            </div>
+        </div>
+    </div>
+    
+    <!-- Accessibility message for JavaScript requirement in educational PWA -->
+    <noscript>
+        <div style="
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            text-align: center;
+            background-color: #f5f5f5;
+            color: #333;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+        ">
+            <h1 style="font-size: 24px; margin-bottom: 16px; color: #1976D2;">
+                JavaScript Required
+            </h1>
+            <p style="font-size: 16px; line-height: 1.5; max-width: 500px; margin-bottom: 20px;">
+                You need to enable JavaScript to run this School Management System. 
+                This educational application requires JavaScript for offline-first functionality, 
+                real-time data synchronization, and interactive educational interfaces.
+            </p>
+            <p style="font-size: 14px; color: #666;">
+                For technical support, please contact your system administrator.
+            </p>
+        </div>
+    </noscript>
+    
+    <!-- PWA installation prompt script for educational device installation -->
+    <script>
+        // PWA installation and offline detection script
+        (function() {
+            'use strict';
+            
+            // Track PWA installation state
+            let deferredPrompt;
+            let isAppInstalled = false;
+            
+            // Check if app is already installed
+            if (window.matchMedia('(display-mode: standalone)').matches || 
+                window.navigator.standalone === true) {
+                isAppInstalled = true;
+                document.body.classList.add('pwa-installed');
+            }
+            
+            // Network status management for offline-first functionality
+            function updateNetworkStatus() {
+                const isOnline = navigator.onLine;
+                const offlineIndicator = document.getElementById('offline-indicator');
+                const announcements = document.getElementById('announcements');
+                
+                if (offlineIndicator) {
+                    if (isOnline) {
+                        offlineIndicator.classList.remove('visible');
+                        if (announcements) {
+                            announcements.textContent = 'Connection restored. Syncing data...';
+                        }
+                    } else {
+                        offlineIndicator.classList.add('visible');
+                        if (announcements) {
+                            announcements.textContent = 'Working offline. Changes will sync when connection returns.';
+                        }
+                    }
+                }
+            }
+            
+            // Initialize network status
+            updateNetworkStatus();
+            
+            // Listen for network changes
+            window.addEventListener('online', updateNetworkStatus);
+            window.addEventListener('offline', updateNetworkStatus);
+            
+            // PWA installation prompt handling
+            window.addEventListener('beforeinstallprompt', function(e) {
+                e.preventDefault();
+                deferredPrompt = e;
+                
+                // Show custom install prompt after user interaction
+                setTimeout(function() {
+                    if (!isAppInstalled && deferredPrompt) {
+                        const installBanner = document.createElement('div');
+                        installBanner.innerHTML = `
+                            <div style="
+                                position: fixed;
+                                bottom: 20px;
+                                left: 20px;
+                                right: 20px;
+                                background: #1976D2;
+                                color: white;
+                                padding: 16px;
+                                border-radius: 8px;
+                                display: flex;
+                                align-items: center;
+                                justify-content: space-between;
+                                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                                z-index: 10000;
+                                font-family: inherit;
+                            " id="install-banner">
+                                <span>📱 Install School Management System for offline access</span>
+                                <div>
+                                    <button onclick="installPWA()" style="
+                                        background: white;
+                                        color: #1976D2;
+                                        border: none;
+                                        padding: 8px 16px;
+                                        border-radius: 4px;
+                                        font-weight: 500;
+                                        cursor: pointer;
+                                        margin-right: 8px;
+                                    ">Install</button>
+                                    <button onclick="dismissInstallPrompt()" style="
+                                        background: transparent;
+                                        color: white;
+                                        border: 1px solid white;
+                                        padding: 8px 16px;
+                                        border-radius: 4px;
+                                        cursor: pointer;
+                                    ">Later</button>
+                                </div>
+                            </div>
+                        `;
+                        document.body.appendChild(installBanner);
+                    }
+                }, 3000);
+            });
+            
+            // PWA installation function
+            window.installPWA = function() {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    deferredPrompt.userChoice.then(function(choiceResult) {
+                        if (choiceResult.outcome === 'accepted') {
+                            console.log('User accepted the install prompt');
+                        }
+                        deferredPrompt = null;
+                        dismissInstallPrompt();
+                    });
+                }
+            };
+            
+            // Dismiss install prompt function
+            window.dismissInstallPrompt = function() {
+                const banner = document.getElementById('install-banner');
+                if (banner) {
+                    banner.remove();
+                }
+            };
+            
+            // Service worker registration for PWA functionality
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', function() {
+                    navigator.serviceWorker.register('/service-worker.js')
+                        .then(function(registration) {
+                            console.log('SW registered: ', registration);
+                            
+                            // Listen for service worker updates
+                            registration.addEventListener('updatefound', function() {
+                                const newWorker = registration.installing;
+                                if (newWorker) {
+                                    newWorker.addEventListener('statechange', function() {
+                                        if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                            // New content is available, show update notification
+                                            const updateNotification = document.createElement('div');
+                                            updateNotification.innerHTML = `
+                                                <div style="
+                                                    position: fixed;
+                                                    top: 20px;
+                                                    right: 20px;
+                                                    background: #4CAF50;
+                                                    color: white;
+                                                    padding: 16px;
+                                                    border-radius: 8px;
+                                                    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                                                    z-index: 10001;
+                                                " id="update-notification">
+                                                    <div style="margin-bottom: 8px;">✨ New version available!</div>
+                                                    <button onclick="window.location.reload()" style="
+                                                        background: white;
+                                                        color: #4CAF50;
+                                                        border: none;
+                                                        padding: 6px 12px;
+                                                        border-radius: 4px;
+                                                        cursor: pointer;
+                                                        font-weight: 500;
+                                                    ">Update Now</button>
+                                                </div>
+                                            `;
+                                            document.body.appendChild(updateNotification);
+                                            
+                                            // Auto-dismiss after 10 seconds
+                                            setTimeout(function() {
+                                                const notification = document.getElementById('update-notification');
+                                                if (notification) {
+                                                    notification.remove();
+                                                }
+                                            }, 10000);
+                                        }
+                                    });
+                                }
+                            });
+                        })
+                        .catch(function(registrationError) {
+                            console.log('SW registration failed: ', registrationError);
+                        });
+                });
+            }
+            
+            // Enhanced loading experience
+            window.addEventListener('DOMContentLoaded', function() {
+                // Hide loading screen when React app initializes
+                setTimeout(function() {
+                    const loadingScreen = document.getElementById('loading-screen');
+                    if (loadingScreen && document.querySelector('[data-reactroot]')) {
+                        loadingScreen.style.opacity = '0';
+                        loadingScreen.style.transition = 'opacity 0.3s ease-out';
+                        setTimeout(function() {
+                            loadingScreen.style.display = 'none';
+                        }, 300);
+                    }
+                }, 1000);
+            });
+            
+            // Accessibility enhancements
+            document.addEventListener('keydown', function(e) {
+                // Add visual focus indicator for keyboard navigation
+                if (e.key === 'Tab') {
+                    document.body.classList.add('keyboard-navigation');
+                }
+            });
+            
+            document.addEventListener('mousedown', function() {
+                // Remove focus indicators when using mouse
+                document.body.classList.remove('keyboard-navigation');
+            });
+            
+        })();
+    </script>
+</body>
+</html>

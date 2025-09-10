@@ -1,0 +1,1340 @@
+{
+  "dashboard_configurations": {
+    "principal_executive_dashboard": {
+      "name": "School-Management-Principal-Executive-Dashboard",
+      "description": "Comprehensive executive dashboard for school principals providing real-time school operations overview, enrollment metrics, performance indicators, resource utilization, and system health monitoring with educational KPIs and compliance status",
+      "role_access": ["PRINCIPAL", "DISTRICT_ADMIN"],
+      "refresh_interval": 300,
+      "time_range": "P1D",
+      "widgets": [
+        {
+          "type": "metric",
+          "x": 0,
+          "y": 0,
+          "width": 6,
+          "height": 6,
+          "properties": {
+            "metrics": [
+              ["SchoolManagement/Educational", "TotalEnrollment", "SchoolId", "${school_id}"],
+              [".", "ActiveStudents", ".", "."],
+              [".", "NewEnrollmentsDaily", ".", "."]
+            ],
+            "view": "timeSeries",
+            "stacked": false,
+            "region": "us-east-1",
+            "title": "Student Enrollment Overview",
+            "period": 3600,
+            "stat": "Average",
+            "annotations": {
+              "horizontal": [
+                {
+                  "label": "Target Enrollment",
+                  "value": "${target_enrollment}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "metric",
+          "x": 6,
+          "y": 0,
+          "width": 6,
+          "height": 6,
+          "properties": {
+            "metrics": [
+              ["SchoolManagement/Educational", "DailyAttendanceRate", "SchoolId", "${school_id}"],
+              [".", "WeeklyAttendanceRate", ".", "."],
+              [".", "MonthlyAttendanceRate", ".", "."]
+            ],
+            "view": "timeSeries",
+            "stacked": false,
+            "region": "us-east-1",
+            "title": "Attendance Rate Trends",
+            "period": 3600,
+            "stat": "Average",
+            "yAxis": {
+              "left": {
+                "min": 0,
+                "max": 100
+              }
+            },
+            "annotations": {
+              "horizontal": [
+                {
+                  "label": "Target Attendance Rate",
+                  "value": 90
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "metric",
+          "x": 12,
+          "y": 0,
+          "width": 6,
+          "height": 6,
+          "properties": {
+            "metrics": [
+              ["SchoolManagement/PWA", "PWAScore", "SchoolId", "${school_id}"],
+              ["SchoolManagement/Compliance", "AccessibilityScore", "SchoolId", "${school_id}"],
+              ["SchoolManagement/PWA", "PerformanceScore", "SchoolId", "${school_id}"]
+            ],
+            "view": "timeSeries",
+            "stacked": false,
+            "region": "us-east-1",
+            "title": "PWA Compliance and Performance Scores",
+            "period": 3600,
+            "stat": "Average",
+            "yAxis": {
+              "left": {
+                "min": 0,
+                "max": 100
+              }
+            },
+            "annotations": {
+              "horizontal": [
+                {
+                  "label": "PWA Target - 90",
+                  "value": 90
+                },
+                {
+                  "label": "Accessibility Target - 95",
+                  "value": 95
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "metric",
+          "x": 18,
+          "y": 0,
+          "width": 6,
+          "height": 6,
+          "properties": {
+            "metrics": [
+              ["SchoolManagement/Educational", "SupplyUtilizationRate", "SchoolId", "${school_id}"],
+              [".", "InfrastructureConditionScore", ".", "."],
+              [".", "MaintenanceEfficiency", ".", "."]
+            ],
+            "view": "timeSeries",
+            "stacked": false,
+            "region": "us-east-1",
+            "title": "Resource Management Overview",
+            "period": 3600,
+            "stat": "Average",
+            "annotations": {
+              "horizontal": [
+                {
+                  "label": "Optimal Utilization",
+                  "value": 80
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "metric",
+          "x": 0,
+          "y": 6,
+          "width": 12,
+          "height": 6,
+          "properties": {
+            "metrics": [
+              ["SchoolManagement/PWA", "SystemAvailability", "SchoolId", "${school_id}"],
+              [".", "AverageResponseTime", ".", "."],
+              [".", "OfflineOperationDuration", ".", "."]
+            ],
+            "view": "timeSeries",
+            "stacked": false,
+            "region": "us-east-1",
+            "title": "System Performance and Availability",
+            "period": 300,
+            "stat": "Average",
+            "annotations": {
+              "horizontal": [
+                {
+                  "label": "SLA Target - 99.5%",
+                  "value": 99.5
+                },
+                {
+                  "label": "Response Time Target - 3s",
+                  "value": 3000
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "metric",
+          "x": 12,
+          "y": 6,
+          "width": 12,
+          "height": 6,
+          "properties": {
+            "metrics": [
+              ["SchoolManagement/Cost", "MonthlyCostPerStudent", "SchoolId", "${school_id}"],
+              [".", "TotalMonthlyInfrastructureCost", ".", "."],
+              [".", "ResourceOptimizationSavings", ".", "."]
+            ],
+            "view": "timeSeries",
+            "stacked": false,
+            "region": "us-east-1",
+            "title": "Cost Management and Budget Tracking",
+            "period": 86400,
+            "stat": "Average",
+            "annotations": {
+              "horizontal": [
+                {
+                  "label": "Budget Target - $0.15/student",
+                  "value": 0.15
+                },
+                {
+                  "label": "Budget Warning - $0.20/student",
+                  "value": 0.2
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "metric",
+          "x": 0,
+          "y": 12,
+          "width": 8,
+          "height": 6,
+          "properties": {
+            "metrics": [
+              ["SchoolManagement/Compliance", "FERPAComplianceScore", "SchoolId", "${school_id}"],
+              [".", "AccessibilityComplianceScore", ".", "."],
+              [".", "AuditTrailCompleteness", ".", "."]
+            ],
+            "view": "timeSeries",
+            "stacked": false,
+            "region": "us-east-1",
+            "title": "Educational Compliance Status",
+            "period": 3600,
+            "stat": "Average",
+            "yAxis": {
+              "left": {
+                "min": 0,
+                "max": 100
+              }
+            },
+            "annotations": {
+              "horizontal": [
+                {
+                  "label": "Compliance Target - 95%",
+                  "value": 95
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "log",
+          "x": 8,
+          "y": 12,
+          "width": 16,
+          "height": 6,
+          "properties": {
+            "query": "SOURCE '/aws/lambda/school-management-audit' | fields @timestamp, @message\n| filter @message like /CRITICAL/\n| sort @timestamp desc\n| limit 10",
+            "region": "us-east-1",
+            "title": "Recent Critical Events and Alerts",
+            "view": "table",
+            "stacked": false
+          }
+        }
+      ],
+      "educational_context": {
+        "stakeholder_type": "executive",
+        "focus_areas": ["enrollment", "performance", "resources", "compliance"],
+        "kpi_priorities": ["student_success", "operational_efficiency", "budget_management"],
+        "alert_integration": true,
+        "real_time_updates": true
+      }
+    },
+    "teacher_operational_dashboard": {
+      "name": "School-Management-Teacher-Operational-Dashboard",
+      "description": "Teacher-focused operational dashboard providing class-specific metrics, attendance tracking, student performance indicators, and educational workflow efficiency monitoring with role-based data filtering and classroom-centric visualization",
+      "role_access": ["TEACHER", "PRINCIPAL"],
+      "refresh_interval": 300,
+      "time_range": "PT6H",
+      "widgets": [
+        {
+          "type": "metric",
+          "x": 0,
+          "y": 0,
+          "width": 12,
+          "height": 6,
+          "properties": {
+            "metrics": [
+              ["SchoolManagement/Educational", "ClassAttendanceRate", "TeacherId", "${teacher_id}", "ClassId", "${class_id}"],
+              [".", "StudentEngagementScore", ".", ".", ".", "."],
+              [".", "ClassPerformanceAverage", ".", ".", ".", "."]
+            ],
+            "view": "timeSeries",
+            "stacked": false,
+            "region": "us-east-1",
+            "title": "My Class Performance Overview",
+            "period": 900,
+            "stat": "Average",
+            "annotations": {
+              "horizontal": [
+                {
+                  "label": "Class Attendance Target",
+                  "value": 92
+                },
+                {
+                  "label": "Engagement Target",
+                  "value": 85
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "metric",
+          "x": 12,
+          "y": 0,
+          "width": 12,
+          "height": 6,
+          "properties": {
+            "metrics": [
+              ["SchoolManagement/Educational", "DailyAttendanceCount", "TeacherId", "${teacher_id}"],
+              [".", "AbsentStudentCount", ".", "."],
+              [".", "LateArrivalCount", ".", "."]
+            ],
+            "view": "timeSeries",
+            "stacked": true,
+            "region": "us-east-1",
+            "title": "Daily Attendance Tracking",
+            "period": 3600,
+            "stat": "Sum",
+            "yAxis": {
+              "left": {
+                "min": 0
+              }
+            }
+          }
+        },
+        {
+          "type": "metric",
+          "x": 0,
+          "y": 6,
+          "width": 8,
+          "height": 6,
+          "properties": {
+            "metrics": [
+              ["SchoolManagement/PWA", "TeacherWorkflowEfficiency", "TeacherId", "${teacher_id}"],
+              [".", "AttendanceEntryTime", ".", "."],
+              [".", "GradingWorkflowDuration", ".", "."]
+            ],
+            "view": "timeSeries",
+            "stacked": false,
+            "region": "us-east-1",
+            "title": "Teaching Workflow Efficiency",
+            "period": 3600,
+            "stat": "Average",
+            "annotations": {
+              "horizontal": [
+                {
+                  "label": "Efficiency Target",
+                  "value": 80
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "metric",
+          "x": 8,
+          "y": 6,
+          "width": 8,
+          "height": 6,
+          "properties": {
+            "metrics": [
+              ["SchoolManagement/PWA", "OfflineTeachingDuration", "TeacherId", "${teacher_id}"],
+              [".", "SyncSuccessRate", ".", "."],
+              [".", "DataEntryResponseTime", ".", "."]
+            ],
+            "view": "timeSeries",
+            "stacked": false,
+            "region": "us-east-1",
+            "title": "System Performance for Teaching",
+            "period": 300,
+            "stat": "Average",
+            "annotations": {
+              "horizontal": [
+                {
+                  "label": "Response Time Target - 1s",
+                  "value": 1000
+                },
+                {
+                  "label": "Sync Success Target - 95%",
+                  "value": 95
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "metric",
+          "x": 16,
+          "y": 6,
+          "width": 8,
+          "height": 6,
+          "properties": {
+            "metrics": [
+              ["SchoolManagement/Educational", "StudentSupplyRequests", "TeacherId", "${teacher_id}"],
+              [".", "ClassroomResourceUtilization", ".", "."],
+              [".", "SupplyAllocationEfficiency", ".", "."]
+            ],
+            "view": "timeSeries",
+            "stacked": false,
+            "region": "us-east-1",
+            "title": "Classroom Resource Management",
+            "period": 3600,
+            "stat": "Average"
+          }
+        },
+        {
+          "type": "log",
+          "x": 0,
+          "y": 12,
+          "width": 24,
+          "height": 6,
+          "properties": {
+            "query": "SOURCE '/aws/lambda/school-management-teacher' | fields @timestamp, @message, teacherId\n| filter teacherId = \"${teacher_id}\"\n| filter @message like /ATTENDANCE/ or @message like /GRADE/\n| sort @timestamp desc\n| limit 20",
+            "region": "us-east-1",
+            "title": "Recent Teaching Activities",
+            "view": "table",
+            "stacked": false
+          }
+        }
+      ],
+      "educational_context": {
+        "stakeholder_type": "operational",
+        "focus_areas": ["class_management", "attendance", "student_performance"],
+        "data_filtering": "teacher_classes_only",
+        "workflow_optimization": true,
+        "mobile_optimized": true
+      }
+    },
+    "supply_officer_inventory_dashboard": {
+      "name": "School-Management-Supply-Officer-Inventory-Dashboard",
+      "description": "Supply officer specialized dashboard for comprehensive inventory management, allocation tracking, resource utilization monitoring, and supply chain efficiency analysis with photo documentation integration and audit trail visualization",
+      "role_access": ["SUPPLY_OFFICER", "PRINCIPAL"],
+      "refresh_interval": 600,
+      "time_range": "P7D",
+      "widgets": [
+        {
+          "type": "metric",
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "height": 6,
+          "properties": {
+            "metrics": [
+              ["SchoolManagement/Educational", "TotalSupplyCount", "SchoolId", "${school_id}"],
+              [".", "AllocatedSupplyCount", ".", "."],
+              [".", "AvailableSupplyCount", ".", "."]
+            ],
+            "view": "timeSeries",
+            "stacked": true,
+            "region": "us-east-1",
+            "title": "Supply Inventory Overview",
+            "period": 3600,
+            "stat": "Average",
+            "yAxis": {
+              "left": {
+                "min": 0
+              }
+            }
+          }
+        },
+        {
+          "type": "metric",
+          "x": 8,
+          "y": 0,
+          "width": 8,
+          "height": 6,
+          "properties": {
+            "metrics": [
+              ["SchoolManagement/Educational", "LowStockItemCount", "SchoolId", "${school_id}"],
+              [".", "CriticalSupplyAlerts", ".", "."],
+              [".", "EmergencySupplyRequests", ".", "."]
+            ],
+            "view": "timeSeries",
+            "stacked": false,
+            "region": "us-east-1",
+            "title": "Supply Alerts and Critical Items",
+            "period": 3600,
+            "stat": "Sum",
+            "annotations": {
+              "horizontal": [
+                {
+                  "label": "Critical Threshold",
+                  "value": 5
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "metric",
+          "x": 16,
+          "y": 0,
+          "width": 8,
+          "height": 6,
+          "properties": {
+            "metrics": [
+              ["SchoolManagement/Educational", "SupplyAllocationRate", "SchoolId", "${school_id}"],
+              [".", "AllocationAccuracy", ".", "."],
+              [".", "SupplyWastageRate", ".", "."]
+            ],
+            "view": "timeSeries",
+            "stacked": false,
+            "region": "us-east-1",
+            "title": "Allocation Efficiency Metrics",
+            "period": 3600,
+            "stat": "Average",
+            "annotations": {
+              "horizontal": [
+                {
+                  "label": "Target Efficiency - 95%",
+                  "value": 95
+                },
+                {
+                  "label": "Wastage Limit - 5%",
+                  "value": 5
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "metric",
+          "x": 0,
+          "y": 6,
+          "width": 12,
+          "height": 6,
+          "properties": {
+            "metrics": [
+              ["SchoolManagement/Educational", "ClassroomSupplies", "Category", "Classroom"],
+              [".", "MaintenanceSupplies", ".", "Maintenance"],
+              [".", "OfficeSupplies", ".", "Office"],
+              [".", "EducationalMaterials", ".", "Educational"]
+            ],
+            "view": "timeSeries",
+            "stacked": true,
+            "region": "us-east-1",
+            "title": "Supply Distribution by Category",
+            "period": 86400,
+            "stat": "Average"
+          }
+        },
+        {
+          "type": "metric",
+          "x": 12,
+          "y": 6,
+          "width": 12,
+          "height": 6,
+          "properties": {
+            "metrics": [
+              ["SchoolManagement/Educational", "SupplyProcessingTime", "SchoolId", "${school_id}"],
+              [".", "AllocationApprovalTime", ".", "."],
+              [".", "InventoryUpdateLatency", ".", "."]
+            ],
+            "view": "timeSeries",
+            "stacked": false,
+            "region": "us-east-1",
+            "title": "Supply Chain Processing Efficiency",
+            "period": 3600,
+            "stat": "Average",
+            "annotations": {
+              "horizontal": [
+                {
+                  "label": "Target Processing Time - 1 hour",
+                  "value": 3600000
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "log",
+          "x": 0,
+          "y": 12,
+          "width": 24,
+          "height": 6,
+          "properties": {
+            "query": "SOURCE '/aws/lambda/school-management-supply' | fields @timestamp, @message, supplyId, action\n| filter action = \"ALLOCATION\" or action = \"RECEIPT\" or action = \"AUDIT\"\n| sort @timestamp desc\n| limit 25",
+            "region": "us-east-1",
+            "title": "Recent Supply Chain Activities",
+            "view": "table",
+            "stacked": false
+          }
+        }
+      ],
+      "educational_context": {
+        "stakeholder_type": "operational",
+        "focus_areas": ["inventory", "allocation", "efficiency", "compliance"],
+        "audit_integration": true,
+        "photo_documentation": true,
+        "mobile_workflows": true
+      }
+    },
+    "district_admin_oversight_dashboard": {
+      "name": "School-Management-District-Multi-School-Oversight-Dashboard",
+      "description": "District administrator comprehensive oversight dashboard providing multi-school comparative analysis, district-wide performance monitoring, cost optimization tracking, and educational policy compliance validation with tenant isolation and educational benchmarking",
+      "role_access": ["DISTRICT_ADMIN"],
+      "refresh_interval": 600,
+      "time_range": "P30D",
+      "widgets": [
+        {
+          "type": "metric",
+          "x": 0,
+          "y": 0,
+          "width": 12,
+          "height": 6,
+          "properties": {
+            "metrics": [
+              ["SchoolManagement/Educational", "DistrictTotalEnrollment"],
+              [".", "DistrictAverageAttendance"],
+              [".", "DistrictAcademicPerformance"]
+            ],
+            "view": "timeSeries",
+            "stacked": false,
+            "region": "us-east-1",
+            "title": "District-Wide Educational Performance",
+            "period": 86400,
+            "stat": "Average",
+            "annotations": {
+              "horizontal": [
+                {
+                  "label": "District Attendance Target",
+                  "value": 93
+                },
+                {
+                  "label": "Performance Target",
+                  "value": 85
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "metric",
+          "x": 12,
+          "y": 0,
+          "width": 12,
+          "height": 6,
+          "properties": {
+            "metrics": [
+              ["SchoolManagement/Cost", "DistrictTotalMonthlyCost"],
+              [".", "AverageCostPerStudent"],
+              [".", "CostOptimizationSavings"]
+            ],
+            "view": "timeSeries",
+            "stacked": false,
+            "region": "us-east-1",
+            "title": "District Cost Management Overview",
+            "period": 86400,
+            "stat": "Average",
+            "annotations": {
+              "horizontal": [
+                {
+                  "label": "Cost Target - $0.12/student",
+                  "value": 0.12
+                },
+                {
+                  "label": "Budget Warning - $0.18/student",
+                  "value": 0.18
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "metric",
+          "x": 0,
+          "y": 6,
+          "width": 8,
+          "height": 6,
+          "properties": {
+            "metrics": [
+              ["SchoolManagement/Educational", "SchoolPerformanceComparison", "SchoolId", "school-001"],
+              [".", ".", ".", "school-002"],
+              [".", ".", ".", "school-003"],
+              [".", ".", ".", "school-004"],
+              [".", ".", ".", "school-005"]
+            ],
+            "view": "timeSeries",
+            "stacked": false,
+            "region": "us-east-1",
+            "title": "Inter-School Performance Comparison",
+            "period": 86400,
+            "stat": "Average"
+          }
+        },
+        {
+          "type": "metric",
+          "x": 8,
+          "y": 6,
+          "width": 8,
+          "height": 6,
+          "properties": {
+            "metrics": [
+              ["SchoolManagement/PWA", "DistrictSystemAvailability"],
+              [".", "AverageDistrictResponseTime"],
+              [".", "DistrictSyncSuccessRate"]
+            ],
+            "view": "timeSeries",
+            "stacked": false,
+            "region": "us-east-1",
+            "title": "District Technology Performance",
+            "period": 3600,
+            "stat": "Average",
+            "annotations": {
+              "horizontal": [
+                {
+                  "label": "SLA Target - 99.5%",
+                  "value": 99.5
+                },
+                {
+                  "label": "Response Target - 2s",
+                  "value": 2000
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "metric",
+          "x": 16,
+          "y": 6,
+          "width": 8,
+          "height": 6,
+          "properties": {
+            "metrics": [
+              ["SchoolManagement/Compliance", "DistrictFERPACompliance"],
+              [".", "DistrictAccessibilityCompliance"],
+              [".", "DistrictAuditTrailCompleteness"]
+            ],
+            "view": "timeSeries",
+            "stacked": false,
+            "region": "us-east-1",
+            "title": "District Compliance Status",
+            "period": 86400,
+            "stat": "Average",
+            "yAxis": {
+              "left": {
+                "min": 0,
+                "max": 100
+              }
+            },
+            "annotations": {
+              "horizontal": [
+                {
+                  "label": "Compliance Requirement - 98%",
+                  "value": 98
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "log",
+          "x": 0,
+          "y": 12,
+          "width": 24,
+          "height": 6,
+          "properties": {
+            "query": "SOURCE '/aws/lambda/school-management-district' | fields @timestamp, @message, schoolId, severity\n| filter severity = \"HIGH\" or severity = \"CRITICAL\"\n| sort @timestamp desc\n| limit 30",
+            "region": "us-east-1",
+            "title": "District-Wide Critical Events and Alerts",
+            "view": "table",
+            "stacked": false
+          }
+        }
+      ],
+      "educational_context": {
+        "stakeholder_type": "executive",
+        "scope": "multi_tenant",
+        "focus_areas": ["comparative_analysis", "cost_optimization", "compliance", "policy"],
+        "benchmarking": true,
+        "trend_analysis": true
+      }
+    },
+    "it_administrator_technical_dashboard": {
+      "name": "School-Management-IT-Technical-Performance-Dashboard",
+      "description": "IT administrator technical dashboard providing comprehensive PWA performance monitoring, Core Web Vitals tracking, service worker optimization, infrastructure health monitoring, and security event visualization with technical deep-dive analytics and troubleshooting insights",
+      "role_access": ["IT_ADMINISTRATOR", "DISTRICT_ADMIN"],
+      "refresh_interval": 60,
+      "time_range": "PT24H",
+      "widgets": [
+        {
+          "type": "metric",
+          "x": 0,
+          "y": 0,
+          "width": 6,
+          "height": 6,
+          "properties": {
+            "metrics": [
+              ["SchoolManagement/PWA", "LargestContentfulPaint"],
+              [".", "FirstInputDelay"],
+              [".", "CumulativeLayoutShift"]
+            ],
+            "view": "timeSeries",
+            "stacked": false,
+            "region": "us-east-1",
+            "title": "Core Web Vitals Performance",
+            "period": 300,
+            "stat": "Average",
+            "annotations": {
+              "horizontal": [
+                {
+                  "label": "LCP Target - 2.5s",
+                  "value": 2500
+                },
+                {
+                  "label": "FID Target - 100ms",
+                  "value": 100
+                },
+                {
+                  "label": "CLS Target - 0.1",
+                  "value": 0.1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "metric",
+          "x": 6,
+          "y": 0,
+          "width": 6,
+          "height": 6,
+          "properties": {
+            "metrics": [
+              ["SchoolManagement/PWA", "ServiceWorkerHitRate"],
+              [".", "ServiceWorkerCacheSize"],
+              [".", "ServiceWorkerUpdateFrequency"]
+            ],
+            "view": "timeSeries",
+            "stacked": false,
+            "region": "us-east-1",
+            "title": "Service Worker Performance",
+            "period": 300,
+            "stat": "Average",
+            "annotations": {
+              "horizontal": [
+                {
+                  "label": "Cache Hit Target - 85%",
+                  "value": 85
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "metric",
+          "x": 12,
+          "y": 0,
+          "width": 6,
+          "height": 6,
+          "properties": {
+            "metrics": [
+              ["SchoolManagement/PWA", "PWAScore"],
+              ["SchoolManagement/Compliance", "AccessibilityScore"],
+              ["SchoolManagement/PWA", "PerformanceScore"]
+            ],
+            "view": "timeSeries",
+            "stacked": false,
+            "region": "us-east-1",
+            "title": "PWA Compliance and Quality Scores",
+            "period": 3600,
+            "stat": "Average",
+            "yAxis": {
+              "left": {
+                "min": 0,
+                "max": 100
+              }
+            },
+            "annotations": {
+              "horizontal": [
+                {
+                  "label": "PWA Target - 90",
+                  "value": 90
+                },
+                {
+                  "label": "Accessibility Target - 95",
+                  "value": 95
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "metric",
+          "x": 18,
+          "y": 0,
+          "width": 6,
+          "height": 6,
+          "properties": {
+            "metrics": [
+              ["SchoolManagement/PWA", "IndexedDBPerformance"],
+              [".", "BackgroundSyncLatency"],
+              [".", "OfflineDataQueueSize"]
+            ],
+            "view": "timeSeries",
+            "stacked": false,
+            "region": "us-east-1",
+            "title": "Offline Storage and Sync Performance",
+            "period": 300,
+            "stat": "Average",
+            "annotations": {
+              "horizontal": [
+                {
+                  "label": "Query Target - 500ms",
+                  "value": 500
+                },
+                {
+                  "label": "Sync Target - 30s",
+                  "value": 30000
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "metric",
+          "x": 0,
+          "y": 6,
+          "width": 12,
+          "height": 6,
+          "properties": {
+            "metrics": [
+              ["AWS/CloudFront", "Requests", "DistributionId", "${cloudfront_distribution_id}"],
+              [".", "BytesDownloaded", ".", "."],
+              [".", "CacheHitRate", ".", "."]
+            ],
+            "view": "timeSeries",
+            "stacked": false,
+            "region": "us-east-1",
+            "title": "CDN Performance and Cache Efficiency",
+            "period": 300,
+            "stat": "Sum",
+            "annotations": {
+              "horizontal": [
+                {
+                  "label": "Cache Hit Target - 80%",
+                  "value": 80
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "metric",
+          "x": 12,
+          "y": 6,
+          "width": 12,
+          "height": 6,
+          "properties": {
+            "metrics": [
+              ["SchoolManagement/PWA", "MemoryUsage"],
+              [".", "CPUUtilization"],
+              [".", "NetworkLatency"]
+            ],
+            "view": "timeSeries",
+            "stacked": false,
+            "region": "us-east-1",
+            "title": "System Resource Utilization",
+            "period": 300,
+            "stat": "Average",
+            "annotations": {
+              "horizontal": [
+                {
+                  "label": "Memory Limit - 512MB",
+                  "value": 536870912
+                },
+                {
+                  "label": "CPU Target - 70%",
+                  "value": 70
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "log",
+          "x": 0,
+          "y": 12,
+          "width": 24,
+          "height": 6,
+          "properties": {
+            "query": "SOURCE '/aws/lambda/school-management-pwa' | fields @timestamp, @message, level, error\n| filter level = \"ERROR\" or level = \"CRITICAL\"\n| sort @timestamp desc\n| limit 50",
+            "region": "us-east-1",
+            "title": "Technical Errors and System Issues",
+            "view": "table",
+            "stacked": false
+          }
+        }
+      ],
+      "educational_context": {
+        "stakeholder_type": "technical",
+        "focus_areas": ["performance", "reliability", "optimization", "troubleshooting"],
+        "technical_deep_dive": true,
+        "real_time_monitoring": true,
+        "diagnostic_tools": true
+      }
+    }
+  },
+  "widget_templates": {
+    "educational_kpi_widget": {
+      "type": "metric",
+      "properties": {
+        "view": "timeSeries",
+        "stacked": false,
+        "region": "us-east-1",
+        "period": 3600,
+        "stat": "Average",
+        "yAxis": {
+          "left": {
+            "min": 0,
+            "max": 100
+          }
+        }
+      },
+      "educational_context": {
+        "metric_type": "kpi",
+        "threshold_visualization": true,
+        "trend_analysis": true
+      }
+    },
+    "pwa_performance_widget": {
+      "type": "metric",
+      "properties": {
+        "view": "timeSeries",
+        "stacked": false,
+        "region": "us-east-1",
+        "period": 300,
+        "stat": "Average"
+      },
+      "educational_context": {
+        "metric_type": "performance",
+        "real_time_updates": true,
+        "optimization_insights": true
+      }
+    },
+    "compliance_status_widget": {
+      "type": "metric",
+      "properties": {
+        "view": "timeSeries",
+        "stacked": false,
+        "region": "us-east-1",
+        "period": 3600,
+        "stat": "Average",
+        "yAxis": {
+          "left": {
+            "min": 0,
+            "max": 100
+          }
+        }
+      },
+      "educational_context": {
+        "metric_type": "compliance",
+        "regulatory_focus": true,
+        "audit_integration": true
+      }
+    },
+    "cost_optimization_widget": {
+      "type": "metric",
+      "properties": {
+        "view": "timeSeries",
+        "stacked": false,
+        "region": "us-east-1",
+        "period": 86400,
+        "stat": "Average"
+      },
+      "educational_context": {
+        "metric_type": "financial",
+        "budget_tracking": true,
+        "optimization_recommendations": true
+      }
+    },
+    "activity_log_widget": {
+      "type": "log",
+      "properties": {
+        "region": "us-east-1",
+        "view": "table",
+        "stacked": false
+      },
+      "educational_context": {
+        "log_type": "activity",
+        "audit_compliance": true,
+        "privacy_filtering": true
+      }
+    }
+  },
+  "role_based_access_control": {
+    "PRINCIPAL": {
+      "dashboard_access": ["principal_executive_dashboard", "teacher_operational_dashboard", "supply_officer_inventory_dashboard"],
+      "widget_permissions": ["all"],
+      "data_filtering": "school_wide",
+      "export_capabilities": true,
+      "alert_management": true
+    },
+    "TEACHER": {
+      "dashboard_access": ["teacher_operational_dashboard"],
+      "widget_permissions": ["educational_kpi", "attendance", "class_performance"],
+      "data_filtering": "teacher_classes_only",
+      "export_capabilities": false,
+      "alert_management": false
+    },
+    "SUPPLY_OFFICER": {
+      "dashboard_access": ["supply_officer_inventory_dashboard"],
+      "widget_permissions": ["inventory", "allocation", "cost_tracking"],
+      "data_filtering": "supply_operations_only",
+      "export_capabilities": true,
+      "alert_management": false
+    },
+    "DISTRICT_ADMIN": {
+      "dashboard_access": ["district_admin_oversight_dashboard", "principal_executive_dashboard", "it_administrator_technical_dashboard"],
+      "widget_permissions": ["all"],
+      "data_filtering": "district_wide",
+      "export_capabilities": true,
+      "alert_management": true
+    },
+    "IT_ADMINISTRATOR": {
+      "dashboard_access": ["it_administrator_technical_dashboard"],
+      "widget_permissions": ["technical", "performance", "security"],
+      "data_filtering": "technical_metrics_only",
+      "export_capabilities": true,
+      "alert_management": true
+    }
+  },
+  "multi_tenant_configuration": {
+    "tenant_isolation": {
+      "enabled": true,
+      "isolation_level": "school",
+      "data_filtering": "tenant_specific",
+      "comparative_analysis": true
+    },
+    "cost_allocation": {
+      "enabled": true,
+      "allocation_method": "resource_usage",
+      "billing_granularity": "monthly",
+      "cost_optimization_tracking": true
+    },
+    "performance_benchmarking": {
+      "enabled": true,
+      "benchmark_categories": ["educational_performance", "system_performance", "cost_efficiency"],
+      "comparative_visualization": true,
+      "trend_analysis": true
+    },
+    "compliance_monitoring": {
+      "tenant_specific_compliance": true,
+      "regulatory_isolation": true,
+      "audit_trail_separation": true,
+      "privacy_protection": true
+    }
+  },
+  "alert_integration": {
+    "dashboard_alert_widgets": {
+      "enabled": true,
+      "alert_status_visualization": true,
+      "real_time_updates": true,
+      "severity_color_coding": true
+    },
+    "notification_integration": {
+      "in_dashboard_notifications": true,
+      "alert_history_tracking": true,
+      "acknowledgment_tracking": true,
+      "escalation_visualization": true
+    },
+    "educational_context_alerts": {
+      "role_based_filtering": true,
+      "educational_priority_routing": true,
+      "stakeholder_specific_alerts": true,
+      "compliance_alert_integration": true
+    }
+  },
+  "performance_optimization": {
+    "dashboard_caching": {
+      "enabled": true,
+      "cache_duration": 300,
+      "intelligent_refresh": true,
+      "background_updates": true
+    },
+    "widget_lazy_loading": {
+      "enabled": true,
+      "priority_based_loading": true,
+      "educational_context_priority": true,
+      "viewport_based_rendering": true
+    },
+    "data_compression": {
+      "enabled": true,
+      "compression_algorithm": "gzip",
+      "educational_metric_optimization": true,
+      "bandwidth_optimization": true
+    },
+    "mobile_optimization": {
+      "responsive_widgets": true,
+      "touch_friendly_controls": true,
+      "educational_mobile_workflows": true,
+      "offline_dashboard_caching": true
+    }
+  },
+  "lighthouse_integration_config": {
+    "pwa_performance_monitoring": {
+      "core_web_vitals": {
+        "largest_contentful_paint": {
+          "threshold_good": 2500,
+          "threshold_needs_improvement": 4000,
+          "measurement_frequency": 300,
+          "educational_context": "Critical for student engagement on mobile devices"
+        },
+        "first_input_delay": {
+          "threshold_good": 100,
+          "threshold_needs_improvement": 300,
+          "measurement_frequency": 300,
+          "educational_context": "Essential for teacher workflow efficiency"
+        },
+        "cumulative_layout_shift": {
+          "threshold_good": 0.1,
+          "threshold_needs_improvement": 0.25,
+          "measurement_frequency": 300,
+          "educational_context": "Prevents disruption during data entry tasks"
+        }
+      },
+      "pwa_audit_configuration": {
+        "service_worker_validation": {
+          "enabled": true,
+          "offline_capability_test": true,
+          "background_sync_validation": true,
+          "educational_workflow_testing": true
+        },
+        "manifest_validation": {
+          "enabled": true,
+          "installability_check": true,
+          "educational_branding_validation": true,
+          "school_specific_customization": true
+        },
+        "offline_functionality_test": {
+          "enabled": true,
+          "offline_duration_target": 2592000,
+          "critical_features_test": ["attendance", "enrollment", "supply_tracking"],
+          "educational_scenario_testing": true
+        }
+      }
+    },
+    "accessibility_compliance_monitoring": {
+      "wcag_21_aa_compliance": {
+        "enabled": true,
+        "audit_frequency": 3600,
+        "color_contrast_validation": true,
+        "keyboard_navigation_test": true,
+        "screen_reader_compatibility": true,
+        "educational_accessibility_requirements": true
+      },
+      "educational_specific_accessibility": {
+        "font_size_scalability": {
+          "minimum_scale": 200,
+          "maximum_scale": 500,
+          "educational_content_preservation": true
+        },
+        "touch_target_validation": {
+          "minimum_size": 44,
+          "educational_workflow_optimization": true,
+          "mobile_teaching_compatibility": true
+        },
+        "cognitive_accessibility": {
+          "clear_navigation": true,
+          "consistent_interface": true,
+          "educational_simplicity_focus": true
+        }
+      }
+    },
+    "performance_budget_monitoring": {
+      "bundle_size_tracking": {
+        "total_bundle_limit": 2048000,
+        "javascript_budget": 1024000,
+        "css_budget": 204800,
+        "image_budget": 512000,
+        "educational_optimization_focus": true
+      },
+      "network_performance": {
+        "slow_3g_performance": {
+          "target_load_time": 5000,
+          "educational_context": "Rural area connectivity optimization"
+        },
+        "offline_transition_speed": {
+          "target_transition_time": 500,
+          "educational_context": "Seamless classroom workflow continuation"
+        }
+      }
+    },
+    "educational_context_monitoring": {
+      "user_workflow_performance": {
+        "student_enrollment_flow": {
+          "target_completion_time": 300000,
+          "error_rate_threshold": 0.02,
+          "educational_efficiency_focus": true
+        },
+        "attendance_tracking_flow": {
+          "target_completion_time": 60000,
+          "accuracy_requirement": 0.99,
+          "teacher_productivity_focus": true
+        },
+        "supply_allocation_flow": {
+          "target_completion_time": 120000,
+          "audit_trail_completeness": 1.0,
+          "resource_management_focus": true
+        }
+      },
+      "educational_compliance_validation": {
+        "ferpa_compliance_check": {
+          "data_encryption_validation": true,
+          "access_logging_verification": true,
+          "consent_tracking_validation": true
+        },
+        "student_privacy_protection": {
+          "pii_anonymization_check": true,
+          "role_based_access_validation": true,
+          "audit_trail_completeness": true
+        }
+      }
+    }
+  },
+  "compliance_and_privacy": {
+    "ferpa_compliance": {
+      "data_anonymization": true,
+      "access_logging": true,
+      "consent_tracking": true,
+      "audit_trail_maintenance": true
+    },
+    "accessibility_compliance": {
+      "wcag_21_aa_compliance": true,
+      "screen_reader_support": true,
+      "keyboard_navigation": true,
+      "high_contrast_support": true
+    },
+    "data_retention": {
+      "dashboard_data_retention": 90,
+      "metrics_retention": 365,
+      "log_retention": 2555,
+      "compliance_documentation": true
+    },
+    "privacy_protection": {
+      "role_based_data_filtering": true,
+      "educational_context_privacy": true,
+      "anonymized_visualization": true,
+      "consent_based_tracking": true
+    }
+  }
+}

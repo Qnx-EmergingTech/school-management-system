@@ -1,0 +1,1317 @@
+{
+  "WAF_RULES_VERSION": "2.0.0",
+  "EDUCATIONAL_COMPLIANCE_FRAMEWORKS": ["FERPA", "COPPA", "GDPR", "Section_508"],
+  "DEFAULT_RATE_LIMIT": {
+    "requests": 1000,
+    "window": 300,
+    "burst": 100
+  },
+  "EDUCATIONAL_RATE_LIMITS": {
+    "student_queries": 100,
+    "attendance_submissions": 500,
+    "file_uploads": 50
+  },
+  "GEO_BLOCKING_ENABLED": false,
+  "PWA_PROTECTION_ENABLED": true,
+  "SQL_INJECTION_PROTECTION_LEVEL": "strict",
+  "XSS_PROTECTION_LEVEL": "strict",
+  "FILE_UPLOAD_MAX_SIZE": 52428800,
+  "IP_REPUTATION_THRESHOLD": "high",
+  "BOT_PROTECTION_LEVEL": "strict",
+  "API_ENDPOINT_PROTECTION": "enabled",
+
+  "embeddedSecurityPolicies": {
+    "educationalDataProtectionPolicies": {
+      "ferpaDataProtection": {
+        "description": "FERPA-compliant educational data protection policies ensuring privacy and security of student educational records with comprehensive access controls and audit requirements",
+        "dataClassifications": {
+          "educational_records": {
+            "sensitivity": "HIGH",
+            "encryptionRequired": true,
+            "accessLoggingRequired": true,
+            "legitimateInterestRequired": true,
+            "ferpaProtection": true,
+            "auditTrailMandatory": true
+          },
+          "directory_information": {
+            "sensitivity": "MEDIUM",
+            "encryptionRequired": false,
+            "accessLoggingRequired": true,
+            "parentalOptOutAllowed": true,
+            "publicDisclosureRestricted": true
+          },
+          "non_educational_personal": {
+            "sensitivity": "LOW",
+            "encryptionRequired": false,
+            "accessLoggingRequired": false,
+            "generalAccessAllowed": true,
+            "complianceTracking": false
+          }
+        },
+        "complianceRequirements": {
+          "consentTracking": true,
+          "parentalRights": true,
+          "dataMinimization": true,
+          "auditTrails": true,
+          "breachNotification": true,
+          "educationalJustification": "legitimate_educational_interest_required"
+        }
+      },
+      "coppaDataProtection": {
+        "description": "COPPA-compliant privacy protection for children under 13 with enhanced parental consent and data minimization requirements for educational institutions",
+        "ageVerification": {
+          "required": true,
+          "method": "birthdate_verification",
+          "parentalConsentThreshold": 13,
+          "enhancedProtectionUnder13": true
+        },
+        "parentalConsent": {
+          "required": true,
+          "verificationMethods": [
+            "email_plus_verification",
+            "digital_signature",
+            "postal_mail_with_signature"
+          ],
+          "trackingRequired": true,
+          "renewalPeriod": "annually",
+          "withdrawalRights": true
+        },
+        "dataCollection": {
+          "minimumDataOnly": true,
+          "prohibitedData": [
+            "behavioral_tracking",
+            "third_party_sharing_without_consent",
+            "marketing_data",
+            "location_tracking_detailed"
+          ],
+          "deletionRights": true,
+          "accessRights": true,
+          "dataRetentionLimits": "educational_necessity_only"
+        }
+      },
+      "encryptionStandards": {
+        "dataAtRest": {
+          "algorithm": "AES-256-GCM",
+          "keyRotation": "automatic_90_days",
+          "keyManagement": "aws_kms_customer_managed",
+          "backupEncryption": true
+        },
+        "dataInTransit": {
+          "protocol": "TLS_1_3",
+          "certificateValidation": true,
+          "perfectForwardSecrecy": true,
+          "cipherSuiteRestrictions": "high_security_only"
+        },
+        "clientSideEncryption": {
+          "sensitiveFields": true,
+          "webCryptoAPI": true,
+          "keyDerivation": "user_credential_based",
+          "offlineEncryption": true
+        }
+      }
+    },
+    "pwaSecurityPolicies": {
+      "serviceWorkerSecurity": {
+        "description": "Security policies for Progressive Web Application service worker operations ensuring integrity and secure communication",
+        "integrityValidation": {
+          "contentSecurityPolicy": "strict",
+          "subresourceIntegrity": true,
+          "originValidation": "same_origin_only",
+          "signatureVerification": false
+        },
+        "communicationSecurity": {
+          "messageValidation": true,
+          "originChecking": "strict",
+          "eventValidation": true,
+          "channelEncryption": false
+        },
+        "cacheOperations": {
+          "validateCacheRequests": true,
+          "preventCachePoisoning": true,
+          "enforceOriginPolicy": true,
+          "auditCacheOperations": true,
+          "educationalContentValidation": true
+        }
+      },
+      "offlineDataSecurity": {
+        "description": "Security requirements for offline data operations including IndexedDB access and local storage management in educational contexts",
+        "dataValidation": {
+          "encryptionRequirements": "AES-256-GCM",
+          "integrityChecking": true,
+          "accessControlValidation": true,
+          "auditTrailMaintenance": true
+        },
+        "educationalDataHandling": {
+          "studentRecordProtection": "FERPA_compliant",
+          "parentalDataSecurity": "enhanced",
+          "staffInformationProtection": "confidential",
+          "institutionalDataSecurity": "standard"
+        },
+        "syncValidation": {
+          "conflictDetection": true,
+          "dataIntegrityValidation": true,
+          "educationalBusinessRules": true,
+          "complianceVerification": true
+        }
+      },
+      "manifestIntegrity": {
+        "description": "PWA manifest security validation ensuring educational branding integrity and secure deployment",
+        "manifestValidation": {
+          "integrityChecking": true,
+          "contentValidation": true,
+          "iconValidation": true,
+          "permissionValidation": true
+        },
+        "educationalBrandingValidation": {
+          "schoolLogoVerification": true,
+          "institutionalColorScheme": true,
+          "educationalNamingConventions": true,
+          "districtBrandingCompliance": true
+        },
+        "installationSecurity": {
+          "originValidation": true,
+          "httpsRequirement": true,
+          "permissionAuditing": true,
+          "updateIntegrityChecking": true
+        }
+      }
+    },
+    "cloudInfrastructureSecurityPolicies": {
+      "awsSecurityBaseline": {
+        "description": "AWS security baseline for educational cloud infrastructure with enhanced monitoring and compliance requirements",
+        "networkSecurity": {
+          "vpcIsolation": true,
+          "privateSubnets": true,
+          "natGateways": true,
+          "securityGroups": "least_privilege",
+          "nacls": "defense_in_depth"
+        },
+        "dataProtection": {
+          "encryptionAtRest": true,
+          "encryptionInTransit": true,
+          "keyManagement": "aws_kms_customer_managed",
+          "backupEncryption": true,
+          "crossRegionReplication": true
+        },
+        "accessManagement": {
+          "iamRoles": "service_specific",
+          "assumeRoleConditions": true,
+          "resourceBasedPolicies": true,
+          "crossAccountAccess": "disabled",
+          "privilegedAccessWorkstation": "required_for_admin"
+        }
+      },
+      "monitoringAndAlerting": {
+        "description": "Comprehensive monitoring for educational security events with real-time alerting and compliance tracking",
+        "cloudTrail": {
+          "enabled": true,
+          "logFileIntegrity": true,
+          "multiRegion": true,
+          "managementEvents": true,
+          "dataEvents": "s3_dynamodb_educational_buckets_tables"
+        },
+        "cloudWatch": {
+          "logAggregation": true,
+          "metricFilters": "security_events",
+          "alarms": "anomaly_detection",
+          "dashboards": "educational_security_metrics"
+        },
+        "securityHub": {
+          "enabled": true,
+          "complianceStandards": [
+            "AWS_Foundational",
+            "CIS_AWS",
+            "Educational_Security_Framework"
+          ],
+          "customFindings": "educational_compliance_checks"
+        }
+      },
+      "incidentResponse": {
+        "description": "Educational incident response procedures with FERPA breach notification requirements and stakeholder communication",
+        "automatedResponse": {
+          "suspiciousActivity": "automatic_investigation",
+          "dataExfiltration": "immediate_containment",
+          "unauthorizedAccess": "account_suspension",
+          "complianceViolations": "stakeholder_notification"
+        },
+        "escalationProcedures": {
+          "level1": "security_team_investigation",
+          "level2": "principal_district_notification",
+          "level3": "legal_compliance_team",
+          "level4": "regulatory_authority_notification"
+        },
+        "breachNotification": {
+          "ferpaRequirements": "affected_individuals_notification",
+          "timeframes": "without_unreasonable_delay",
+          "documentation": "incident_response_records",
+          "remediation": "corrective_action_plans"
+        }
+      }
+    }
+  },
+
+  "coreSecurityRules": {
+    "sqlInjectionProtection": {
+      "ruleId": "EDU-SQL-001",
+      "name": "Educational SQL Injection Protection",
+      "description": "Comprehensive SQL injection protection specifically tuned for educational database queries and student information systems",
+      "priority": 1,
+      "action": "BLOCK",
+      "enabled": true,
+      "conditions": {
+        "sqlKeywords": [
+          "UNION", "SELECT", "INSERT", "UPDATE", "DELETE", "DROP",
+          "CREATE", "ALTER", "EXEC", "EXECUTE", "GRANT", "REVOKE"
+        ],
+        "patterns": [
+          "(?i)(union.*select)",
+          "(?i)(select.*from)",
+          "(?i)(insert.*into)",
+          "(?i)(update.*set)",
+          "(?i)(delete.*from)",
+          "(?i)(drop.*table)",
+          "(?i)(exec.*xp_)",
+          "(?i)(;.*--)",
+          "(?i)('.*or.*'.*=.*')",
+          "(?i)(\\\".*or.*\\\".*=.*\\\")",
+          "(?i)(sleep\\([0-9]+\\))",
+          "(?i)(benchmark\\([0-9]+)",
+          "(?i)(information_schema)"
+        ],
+        "excludedPaths": ["/health", "/status", "/metrics"],
+        "educationalExclusions": [
+          "/api/search/students",
+          "/api/search/classes",
+          "/api/reports/academic"
+        ]
+      },
+      "educationalContext": {
+        "studentDataProtection": true,
+        "ferpaCompliance": true,
+        "auditLogging": true,
+        "complianceReporting": true
+      }
+    },
+    "xssProtection": {
+      "ruleId": "EDU-XSS-001",
+      "name": "Educational Cross-Site Scripting Protection",
+      "description": "XSS protection tailored for educational forms and student data entry with enhanced validation for PWA contexts",
+      "priority": 2,
+      "action": "BLOCK",
+      "enabled": true,
+      "conditions": {
+        "scriptTags": [
+          "<script", "</script>", "javascript:", "vbscript:",
+          "onload=", "onerror=", "onclick=", "onmouseover=",
+          "onsubmit=", "onfocus=", "onblur="
+        ],
+        "encodedPatterns": [
+          "%3Cscript", "%3C%2Fscript%3E", "&#60;script",
+          "&#x3C;script", "&lt;script", "&quot;javascript:",
+          "&#39;javascript:", "%22javascript:", "%27javascript:"
+        ],
+        "educationalFormProtection": {
+          "studentNameFields": true,
+          "guardianInfoFields": true,
+          "addressFields": true,
+          "notesFields": true,
+          "commentFields": true,
+          "academicRecordFields": true
+        }
+      },
+      "educationalContext": {
+        "formValidation": true,
+        "userInputSanitization": true,
+        "parentalDataProtection": true,
+        "teacherContentProtection": true
+      }
+    },
+    "sizeRestrictions": {
+      "ruleId": "EDU-SIZE-001",
+      "name": "Educational Request Size Protection",
+      "description": "Request size limitations optimized for educational file uploads and form submissions",
+      "priority": 3,
+      "action": "BLOCK",
+      "enabled": true,
+      "conditions": {
+        "maxRequestSize": 52428800,
+        "maxQueryStringLength": 8192,
+        "maxPostBodySize": 52428800,
+        "educationalExceptions": {
+          "/api/files/upload": 52428800,
+          "/api/documents/submit": 52428800,
+          "/api/reports/generate": 10485760
+        }
+      },
+      "educationalContext": {
+        "documentUploadSupport": true,
+        "studentWorkSubmissions": true,
+        "reportGeneration": true
+      }
+    },
+    "ipReputationBlocking": {
+      "ruleId": "EDU-IP-001",
+      "name": "Educational IP Reputation Protection",
+      "description": "IP reputation-based blocking with educational institution access patterns",
+      "priority": 4,
+      "action": "BLOCK",
+      "enabled": true,
+      "conditions": {
+        "reputationThreshold": "high",
+        "maliciousIpSources": [
+          "anonymous_proxies", "botnets", "malware_sources",
+          "phishing_sources", "spam_sources", "tor_exit_nodes"
+        ],
+        "educationalExceptions": {
+          "schoolDistrictRanges": [],
+          "approvedVpnProviders": [],
+          "internationalSchoolAccess": true
+        }
+      },
+      "educationalContext": {
+        "schoolNetworkOptimization": true,
+        "remoteAccessSupport": true,
+        "internationalStudentAccess": true
+      }
+    },
+    "botProtection": {
+      "ruleId": "EDU-BOT-001",
+      "name": "Educational Bot Protection",
+      "description": "Bot detection and protection with allowances for educational automation tools",
+      "priority": 5,
+      "action": "CHALLENGE",
+      "enabled": true,
+      "conditions": {
+        "protectionLevel": "strict",
+        "challengeTypes": ["captcha", "javascript_challenge"],
+        "allowedBots": [
+          "search_engines", "educational_crawlers",
+          "accessibility_tools", "monitoring_tools"
+        ],
+        "rateLimitBypass": false
+      },
+      "educationalContext": {
+        "accessibilityCompliance": true,
+        "searchEngineOptimization": true,
+        "monitoringTools": true
+      }
+    }
+  },
+
+  "educationalComplianceRules": {
+    "ferpaDataProtection": {
+      "ruleId": "EDU-FERPA-001",
+      "name": "FERPA Educational Data Protection",
+      "description": "Comprehensive FERPA compliance enforcement for educational record access and privacy protection",
+      "priority": 10,
+      "action": "AUDIT_LOG",
+      "enabled": true,
+      "conditions": {
+        "protectedEndpoints": [
+          "/api/students", "/api/academic-records", "/api/transcripts",
+          "/api/disciplinary", "/api/special-needs", "/api/assessments"
+        ],
+        "accessLoggingRequired": true,
+        "consentValidation": true,
+        "dataMinimization": true
+      },
+      "educationalContext": {
+        "studentPrivacyProtection": true,
+        "parentalRightsEnforcement": true,
+        "educationalRecordSecurity": true,
+        "auditTrailMaintenance": true
+      }
+    },
+    "coppaChildProtection": {
+      "ruleId": "EDU-COPPA-001",
+      "name": "COPPA Child Privacy Protection",
+      "description": "COPPA compliance for children under 13 with enhanced parental consent validation",
+      "priority": 11,
+      "action": "ENFORCE_CONSENT",
+      "enabled": true,
+      "conditions": {
+        "ageThreshold": 13,
+        "parentalConsentRequired": true,
+        "consentVerificationMethods": [
+          "email_plus_verification", "digital_signature"
+        ],
+        "dataCollectionLimits": true
+      },
+      "educationalContext": {
+        "childPrivacyProtection": true,
+        "parentalControlsEnforcement": true,
+        "dataMinimizationCompliance": true
+      }
+    },
+    "studentRecordAccess": {
+      "ruleId": "EDU-ACCESS-001",
+      "name": "Student Record Access Control",
+      "description": "Fine-grained access control for student educational records based on role and legitimate educational interest",
+      "priority": 12,
+      "action": "AUTHORIZE",
+      "enabled": true,
+      "conditions": {
+        "roleBasedAccess": true,
+        "legitimateEducationalInterest": true,
+        "parentalAccessRights": true,
+        "studentAccessRights": true,
+        "accessLogging": true
+      },
+      "educationalContext": {
+        "teacherAccess": "class_related_only",
+        "principalAccess": "school_wide",
+        "parentAccess": "own_children_only",
+        "studentAccess": "own_records_age_appropriate"
+      }
+    },
+    "parentalConsentValidation": {
+      "ruleId": "EDU-CONSENT-001",
+      "name": "Parental Consent Validation",
+      "description": "Comprehensive parental consent validation for educational data collection and processing",
+      "priority": 13,
+      "action": "VALIDATE_CONSENT",
+      "enabled": true,
+      "conditions": {
+        "consentRequired": true,
+        "consentMethods": [
+          "digital_signature", "email_verification",
+          "phone_verification", "postal_confirmation"
+        ],
+        "consentRenewal": "annually",
+        "consentWithdrawal": true
+      },
+      "educationalContext": {
+        "coppaCompliance": true,
+        "ferpaCompliance": true,
+        "parentalRights": true
+      }
+    },
+    "educationalAuditLogging": {
+      "ruleId": "EDU-AUDIT-001",
+      "name": "Educational Audit Logging",
+      "description": "Comprehensive audit logging for educational data access and system operations",
+      "priority": 14,
+      "action": "LOG",
+      "enabled": true,
+      "conditions": {
+        "logAllDataAccess": true,
+        "logModifications": true,
+        "logAuthentication": true,
+        "logAuthorization": true,
+        "logExports": true
+      },
+      "educationalContext": {
+        "complianceReporting": true,
+        "securityMonitoring": true,
+        "incidentResponse": true,
+        "forensicAnalysis": true
+      }
+    }
+  },
+
+  "pwaProtectionRules": {
+    "serviceWorkerProtection": {
+      "ruleId": "PWA-SW-001",
+      "name": "Service Worker Security Protection",
+      "description": "Security validation for PWA service worker operations and communications",
+      "priority": 20,
+      "action": "VALIDATE",
+      "enabled": true,
+      "conditions": {
+        "serviceWorkerPaths": ["/sw.js", "/service-worker.js", "/workbox-sw.js"],
+        "integrityValidation": true,
+        "originValidation": "strict",
+        "contentSecurityPolicy": true
+      },
+      "educationalContext": {
+        "offlineEducationalContent": true,
+        "studentDataSynchronization": true,
+        "educationalResourceCaching": true
+      }
+    },
+    "offlineDataSecurity": {
+      "ruleId": "PWA-OFFLINE-001",
+      "name": "Offline Data Security Validation",
+      "description": "Security validation for offline data operations including IndexedDB and local storage",
+      "priority": 21,
+      "action": "VALIDATE",
+      "enabled": true,
+      "conditions": {
+        "dataEncryptionRequired": true,
+        "integrityChecking": true,
+        "accessControlValidation": true,
+        "auditTrailMaintenance": true
+      },
+      "educationalContext": {
+        "studentRecordProtection": true,
+        "offlineAssessments": true,
+        "educationalContentSecurity": true
+      }
+    },
+    "backgroundSyncProtection": {
+      "ruleId": "PWA-SYNC-001",
+      "name": "Background Sync Protection",
+      "description": "Security protection for PWA background synchronization operations",
+      "priority": 22,
+      "action": "MONITOR",
+      "enabled": true,
+      "conditions": {
+        "syncRateLimit": true,
+        "dataValidation": true,
+        "conflictResolution": true,
+        "educationalBusinessRules": true
+      },
+      "educationalContext": {
+        "attendanceSynchronization": true,
+        "gradingSynchronization": true,
+        "assessmentSubmissions": true
+      }
+    },
+    "cacheValidation": {
+      "ruleId": "PWA-CACHE-001",
+      "name": "PWA Cache Validation",
+      "description": "Security validation for PWA caching operations and cache integrity",
+      "priority": 23,
+      "action": "VALIDATE",
+      "enabled": true,
+      "conditions": {
+        "cacheIntegrityChecking": true,
+        "cachePoisoningPrevention": true,
+        "educationalContentValidation": true,
+        "versionConsistency": true
+      },
+      "educationalContext": {
+        "educationalResourceCaching": true,
+        "studentDataCaching": true,
+        "offlineContentSecurity": true
+      }
+    },
+    "manifestIntegrity": {
+      "ruleId": "PWA-MANIFEST-001",
+      "name": "PWA Manifest Integrity Validation",
+      "description": "Security validation for PWA manifest integrity and educational branding",
+      "priority": 24,
+      "action": "VALIDATE",
+      "enabled": true,
+      "conditions": {
+        "manifestIntegrityChecking": true,
+        "educationalBrandingValidation": true,
+        "permissionValidation": true,
+        "installationSecurity": true
+      },
+      "educationalContext": {
+        "schoolBrandingProtection": true,
+        "institutionalIdentity": true,
+        "secureInstallation": true
+      }
+    }
+  },
+
+  "apiEndpointRules": {
+    "studentApiProtection": {
+      "ruleId": "API-STUDENT-001",
+      "name": "Student API Endpoint Protection",
+      "description": "Comprehensive protection for student data API endpoints with FERPA compliance",
+      "priority": 30,
+      "action": "PROTECT",
+      "enabled": true,
+      "conditions": {
+        "protectedEndpoints": [
+          "/api/students/*", "/api/student-records/*",
+          "/api/academic-records/*", "/api/transcripts/*"
+        ],
+        "authenticationRequired": true,
+        "authorizationValidation": true,
+        "ferpaCompliance": true,
+        "auditLogging": true
+      },
+      "educationalContext": {
+        "studentPrivacy": true,
+        "educationalRecords": true,
+        "parentalAccess": true
+      }
+    },
+    "attendanceApiSecurity": {
+      "ruleId": "API-ATTENDANCE-001",
+      "name": "Attendance API Security Protection",
+      "description": "Security protection for attendance tracking API endpoints with bulk operation support",
+      "priority": 31,
+      "action": "PROTECT",
+      "enabled": true,
+      "conditions": {
+        "protectedEndpoints": [
+          "/api/attendance/*", "/api/attendance/bulk/*",
+          "/api/attendance/reports/*"
+        ],
+        "bulkOperationLimits": {
+          "maxStudentsPerBatch": 200,
+          "maxDatesPerBatch": 30
+        },
+        "validationRequired": true
+      },
+      "educationalContext": {
+        "attendanceTracking": true,
+        "bulkSubmissions": true,
+        "reportGeneration": true
+      }
+    },
+    "supplyChainApiRules": {
+      "ruleId": "API-SUPPLY-001",
+      "name": "Supply Chain API Protection",
+      "description": "Security rules for supply chain management API endpoints with inventory validation",
+      "priority": 32,
+      "action": "PROTECT",
+      "enabled": true,
+      "conditions": {
+        "protectedEndpoints": [
+          "/api/supplies/*", "/api/inventory/*",
+          "/api/allocations/*", "/api/procurement/*"
+        ],
+        "inventoryValidation": true,
+        "allocationApproval": true,
+        "costValidation": true
+      },
+      "educationalContext": {
+        "schoolSupplies": true,
+        "budgetCompliance": true,
+        "approvalWorkflow": true
+      }
+    },
+    "infrastructureApiProtection": {
+      "ruleId": "API-INFRA-001",
+      "name": "Infrastructure API Protection",
+      "description": "Security protection for infrastructure management API endpoints",
+      "priority": 33,
+      "action": "PROTECT",
+      "enabled": true,
+      "conditions": {
+        "protectedEndpoints": [
+          "/api/facilities/*", "/api/maintenance/*",
+          "/api/infrastructure/*"
+        ],
+        "adminRoleRequired": true,
+        "facilityValidation": true,
+        "safetyCompliance": true
+      },
+      "educationalContext": {
+        "facilityManagement": true,
+        "maintenanceTracking": true,
+        "safetyCompliance": true
+      }
+    },
+    "authenticationApiSecurity": {
+      "ruleId": "API-AUTH-001",
+      "name": "Authentication API Security Protection",
+      "description": "Enhanced security protection for authentication and authorization API endpoints",
+      "priority": 34,
+      "action": "PROTECT",
+      "enabled": true,
+      "conditions": {
+        "protectedEndpoints": [
+          "/api/auth/*", "/api/login", "/api/logout",
+          "/api/password/*", "/api/mfa/*"
+        ],
+        "mfaEnforcement": true,
+        "passwordComplexity": true,
+        "sessionManagement": true,
+        "bruteForceProtection": true
+      },
+      "educationalContext": {
+        "userAuthentication": true,
+        "sessionSecurity": true,
+        "accessControl": true
+      }
+    },
+    "fileUploadApiRules": {
+      "ruleId": "API-FILE-001",
+      "name": "File Upload API Protection",
+      "description": "Security rules for educational file upload endpoints with virus scanning and validation",
+      "priority": 35,
+      "action": "SCAN_AND_VALIDATE",
+      "enabled": true,
+      "conditions": {
+        "protectedEndpoints": [
+          "/api/files/upload", "/api/documents/submit",
+          "/api/media/upload"
+        ],
+        "maxFileSize": 52428800,
+        "supportedFormats": [
+          "pdf", "doc", "docx", "txt", "jpg", "jpeg", "png"
+        ],
+        "virusScanning": true,
+        "contentValidation": true
+      },
+      "educationalContext": {
+        "studentSubmissions": true,
+        "educationalDocuments": true,
+        "mediaContent": true
+      }
+    }
+  },
+
+  "rateLimitingRules": {
+    "globalRateLimit": {
+      "ruleId": "RATE-GLOBAL-001",
+      "name": "Global Rate Limiting Protection",
+      "description": "Global rate limiting for all requests with educational workflow accommodations",
+      "priority": 40,
+      "action": "LIMIT",
+      "enabled": true,
+      "conditions": {
+        "requestsPerWindow": 1000,
+        "windowSize": 300,
+        "burstLimit": 100,
+        "slidingWindow": true
+      },
+      "educationalContext": {
+        "peakUsageSupport": true,
+        "classroomSimultaneousAccess": true,
+        "examSubmissionSpikes": true
+      }
+    },
+    "educationalWorkflowLimits": {
+      "ruleId": "RATE-EDU-001",
+      "name": "Educational Workflow Rate Limits",
+      "description": "Specialized rate limiting for educational workflows and operations",
+      "priority": 41,
+      "action": "LIMIT",
+      "enabled": true,
+      "conditions": {
+        "studentQueries": 100,
+        "attendanceSubmissions": 500,
+        "gradeEntries": 200,
+        "reportGeneration": 10
+      },
+      "educationalContext": {
+        "teacherWorkflow": true,
+        "studentActivities": true,
+        "administrativeOperations": true
+      }
+    },
+    "authenticationRateLimit": {
+      "ruleId": "RATE-AUTH-001",
+      "name": "Authentication Rate Limiting",
+      "description": "Rate limiting for authentication operations with brute force protection",
+      "priority": 42,
+      "action": "LIMIT",
+      "enabled": true,
+      "conditions": {
+        "loginAttempts": 5,
+        "lockoutDuration": 900,
+        "mfaAttempts": 3,
+        "passwordResetRequests": 3
+      },
+      "educationalContext": {
+        "userSafety": true,
+        "accountSecurity": true,
+        "bruteForceProtection": true
+      }
+    },
+    "fileUploadRateLimit": {
+      "ruleId": "RATE-FILE-001",
+      "name": "File Upload Rate Limiting",
+      "description": "Rate limiting for file upload operations with educational submission patterns",
+      "priority": 43,
+      "action": "LIMIT",
+      "enabled": true,
+      "conditions": {
+        "uploadsPerMinute": 10,
+        "totalSizePerHour": 524288000,
+        "concurrentUploads": 3
+      },
+      "educationalContext": {
+        "assignmentSubmissions": true,
+        "documentUploads": true,
+        "resourceSharing": true
+      }
+    },
+    "apiQueryLimits": {
+      "ruleId": "RATE-API-001",
+      "name": "API Query Rate Limits",
+      "description": "Rate limiting for API query operations with educational data access patterns",
+      "priority": 44,
+      "action": "LIMIT",
+      "enabled": true,
+      "conditions": {
+        "queriesPerMinute": 60,
+        "complexQueriesPerMinute": 10,
+        "reportQueriesPerHour": 20
+      },
+      "educationalContext": {
+        "dataAnalytics": true,
+        "reportGeneration": true,
+        "dashboardAccess": true
+      }
+    },
+    "syncOperationLimits": {
+      "ruleId": "RATE-SYNC-001",
+      "name": "Synchronization Operation Limits",
+      "description": "Rate limiting for offline-first synchronization operations",
+      "priority": 45,
+      "action": "LIMIT",
+      "enabled": true,
+      "conditions": {
+        "syncOperationsPerMinute": 20,
+        "batchSizeLimit": 100,
+        "conflictResolutionLimit": 10
+      },
+      "educationalContext": {
+        "offlineFirst": true,
+        "backgroundSync": true,
+        "dataConsistency": true
+      }
+    }
+  },
+
+  "multiTenantSecurityRules": {
+    "tenantIsolationEnforcement": {
+      "ruleId": "TENANT-ISO-001",
+      "name": "Tenant Isolation Enforcement",
+      "description": "Comprehensive tenant isolation for multi-school district deployments",
+      "priority": 50,
+      "action": "ISOLATE",
+      "enabled": true,
+      "conditions": {
+        "tenantValidation": true,
+        "crossTenantAccessPrevention": true,
+        "resourceIsolation": true,
+        "dataSegmentation": true
+      },
+      "educationalContext": {
+        "schoolDistrictSeparation": true,
+        "institutionalPrivacy": true,
+        "dataGovernance": true
+      }
+    },
+    "crossTenantAccessPrevention": {
+      "ruleId": "TENANT-ACCESS-001",
+      "name": "Cross-Tenant Access Prevention",
+      "description": "Prevention of unauthorized cross-tenant data access and operations",
+      "priority": 51,
+      "action": "BLOCK",
+      "enabled": true,
+      "conditions": {
+        "tenantContextValidation": true,
+        "resourceOwnershipValidation": true,
+        "apiEndpointFiltering": true
+      },
+      "educationalContext": {
+        "institutionalBoundaries": true,
+        "dataPrivacyCompliance": true,
+        "accessControlEnforcement": true
+      }
+    },
+    "schoolDistrictBoundaries": {
+      "ruleId": "TENANT-DISTRICT-001",
+      "name": "School District Boundary Enforcement",
+      "description": "Enforcement of school district boundaries and governance policies",
+      "priority": 52,
+      "action": "ENFORCE",
+      "enabled": true,
+      "conditions": {
+        "districtPolicyEnforcement": true,
+        "jurisdictionalCompliance": true,
+        "governanceValidation": true
+      },
+      "educationalContext": {
+        "districtGovernance": true,
+        "policyCompliance": true,
+        "jurisdictionalRequirements": true
+      }
+    },
+    "educationalContextValidation": {
+      "ruleId": "TENANT-CONTEXT-001",
+      "name": "Educational Context Validation",
+      "description": "Validation of educational context and institutional appropriateness",
+      "priority": 53,
+      "action": "VALIDATE",
+      "enabled": true,
+      "conditions": {
+        "institutionalValidation": true,
+        "educationalAppropriatenessCheck": true,
+        "contextualAccessControl": true
+      },
+      "educationalContext": {
+        "institutionalIdentity": true,
+        "educationalStandards": true,
+        "contextAwareSecurity": true
+      }
+    }
+  },
+
+  "geographicAndAccessRules": {
+    "geoBlockingRules": {
+      "ruleId": "GEO-BLOCK-001",
+      "name": "Geographic Blocking Rules",
+      "description": "Configurable geographic blocking for international school access control",
+      "priority": 60,
+      "action": "GEO_FILTER",
+      "enabled": false,
+      "conditions": {
+        "allowedCountries": ["US", "CA"],
+        "blockedCountries": [],
+        "internationalSchoolSupport": true,
+        "vpnDetection": true
+      },
+      "educationalContext": {
+        "internationalSchools": true,
+        "studyAbroadPrograms": true,
+        "globalEducationCompliance": true
+      }
+    },
+    "timeBasedAccessControl": {
+      "ruleId": "ACCESS-TIME-001",
+      "name": "Time-Based Access Control",
+      "description": "Time-based access controls aligned with educational schedules",
+      "priority": 61,
+      "action": "TIME_FILTER",
+      "enabled": true,
+      "conditions": {
+        "schoolHours": true,
+        "afterHoursAccess": "limited",
+        "weekendAccess": "restricted",
+        "holidayAccess": "emergency_only"
+      },
+      "educationalContext": {
+        "schoolSchedule": true,
+        "academicCalendar": true,
+        "emergencyAccess": true
+      }
+    },
+    "deviceClassification": {
+      "ruleId": "ACCESS-DEVICE-001",
+      "name": "Device Classification and Control",
+      "description": "Device classification and access control for educational technology",
+      "priority": 62,
+      "action": "CLASSIFY",
+      "enabled": true,
+      "conditions": {
+        "schoolDeviceRecognition": true,
+        "personalDeviceClassification": true,
+        "trustedDeviceManagement": true,
+        "deviceComplianceValidation": true
+      },
+      "educationalContext": {
+        "schoolTechnology": true,
+        "byodPrograms": true,
+        "deviceSecurity": true
+      }
+    },
+    "networkPatternAnalysis": {
+      "ruleId": "ACCESS-NETWORK-001",
+      "name": "Network Pattern Analysis",
+      "description": "Analysis of network access patterns for security monitoring",
+      "priority": 63,
+      "action": "ANALYZE",
+      "enabled": true,
+      "conditions": {
+        "anomalyDetection": true,
+        "behaviorAnalysis": true,
+        "threatIntelligence": true,
+        "networkForensics": true
+      },
+      "educationalContext": {
+        "securityMonitoring": true,
+        "threatDetection": true,
+        "incidentResponse": true
+      }
+    }
+  },
+
+  "educationalWorkflowRules": {
+    "studentEnrollmentProtection": {
+      "ruleId": "WORKFLOW-ENROLL-001",
+      "name": "Student Enrollment Protection",
+      "description": "Security protection for student enrollment processes and data validation",
+      "priority": 70,
+      "action": "PROTECT",
+      "enabled": true,
+      "conditions": {
+        "enrollmentValidation": true,
+        "parentalConsent": true,
+        "documentVerification": true,
+        "duplicateDetection": true
+      },
+      "educationalContext": {
+        "enrollmentProcess": true,
+        "studentRegistration": true,
+        "dataIntegrity": true
+      }
+    },
+    "attendanceTrackingValidation": {
+      "ruleId": "WORKFLOW-ATTEND-001",
+      "name": "Attendance Tracking Validation",
+      "description": "Validation rules for attendance tracking workflows and data integrity",
+      "priority": 71,
+      "action": "VALIDATE",
+      "enabled": true,
+      "conditions": {
+        "attendanceValidation": true,
+        "timeConstraints": true,
+        "bulkEntryValidation": true,
+        "absenceNotification": true
+      },
+      "educationalContext": {
+        "attendanceManagement": true,
+        "parentalNotification": true,
+        "complianceReporting": true
+      }
+    },
+    "gradingWorkflowSecurity": {
+      "ruleId": "WORKFLOW-GRADE-001",
+      "name": "Grading Workflow Security",
+      "description": "Security protection for grading workflows with data integrity validation",
+      "priority": 72,
+      "action": "SECURE",
+      "enabled": true,
+      "conditions": {
+        "gradeValidation": true,
+        "gradingPeriodEnforcement": true,
+        "transcriptSecurity": true,
+        "gradingAuthority": true
+      },
+      "educationalContext": {
+        "gradingProcess": true,
+        "transcriptManagement": true,
+        "academicIntegrity": true
+      }
+    },
+    "supplyAllocationRules": {
+      "ruleId": "WORKFLOW-SUPPLY-001",
+      "name": "Supply Allocation Security Rules",
+      "description": "Security rules for supply allocation and inventory management workflows",
+      "priority": 73,
+      "action": "GOVERN",
+      "enabled": true,
+      "conditions": {
+        "allocationApproval": true,
+        "inventoryValidation": true,
+        "budgetCompliance": true,
+        "auditTrail": true
+      },
+      "educationalContext": {
+        "supplyManagement": true,
+        "budgetGovernance": true,
+        "resourceAllocation": true
+      }
+    },
+    "facilityManagementProtection": {
+      "ruleId": "WORKFLOW-FACILITY-001",
+      "name": "Facility Management Protection",
+      "description": "Security protection for facility management and maintenance workflows",
+      "priority": 74,
+      "action": "PROTECT",
+      "enabled": true,
+      "conditions": {
+        "facilityValidation": true,
+        "maintenanceScheduling": true,
+        "safetyCompliance": true,
+        "workOrderSecurity": true
+      },
+      "educationalContext": {
+        "facilityManagement": true,
+        "maintenanceOperations": true,
+        "safetySystems": true
+      }
+    },
+    "parentalAccessValidation": {
+      "ruleId": "WORKFLOW-PARENT-001",
+      "name": "Parental Access Validation",
+      "description": "Validation rules for parental access to student information and educational records",
+      "priority": 75,
+      "action": "VALIDATE",
+      "enabled": true,
+      "conditions": {
+        "parentalVerification": true,
+        "custodyValidation": true,
+        "ferpaCompliance": true,
+        "accessLogging": true
+      },
+      "educationalContext": {
+        "parentalRights": true,
+        "familyPrivacy": true,
+        "legalCompliance": true
+      }
+    }
+  },
+
+  "emergencyAndIncidentRules": {
+    "emergencyAccessOverride": {
+      "ruleId": "EMERGENCY-ACCESS-001",
+      "name": "Emergency Access Override",
+      "description": "Emergency access procedures for critical educational operations",
+      "priority": 80,
+      "action": "OVERRIDE",
+      "enabled": true,
+      "conditions": {
+        "emergencyTriggers": [
+          "natural_disaster", "security_incident", "medical_emergency",
+          "technology_failure", "facility_closure"
+        ],
+        "approvalRequired": true,
+        "auditLogging": true,
+        "timeBasedAccess": true
+      },
+      "educationalContext": {
+        "emergencyResponse": true,
+        "businessContinuity": true,
+        "studentSafety": true
+      }
+    },
+    "incidentResponseAutomation": {
+      "ruleId": "EMERGENCY-INCIDENT-001",
+      "name": "Incident Response Automation",
+      "description": "Automated incident response for educational security events",
+      "priority": 81,
+      "action": "RESPOND",
+      "enabled": true,
+      "conditions": {
+        "automaticContainment": true,
+        "stakeholderNotification": true,
+        "evidencePreservation": true,
+        "escalationProcedures": true
+      },
+      "educationalContext": {
+        "incidentManagement": true,
+        "securityResponse": true,
+        "complianceReporting": true
+      }
+    },
+    "ddosProtectionEscalation": {
+      "ruleId": "EMERGENCY-DDOS-001",
+      "name": "DDoS Protection Escalation",
+      "description": "DDoS protection with escalation procedures for educational services",
+      "priority": 82,
+      "action": "MITIGATE",
+      "enabled": true,
+      "conditions": {
+        "thresholdMonitoring": true,
+        "automaticMitigation": true,
+        "trafficAnalysis": true,
+        "serviceProtection": true
+      },
+      "educationalContext": {
+        "serviceAvailability": true,
+        "educationalContinuity": true,
+        "infrastructureProtection": true
+      }
+    },
+    "securityIncidentLogging": {
+      "ruleId": "EMERGENCY-LOG-001",
+      "name": "Security Incident Logging",
+      "description": "Comprehensive logging for security incidents and forensic analysis",
+      "priority": 83,
+      "action": "LOG",
+      "enabled": true,
+      "conditions": {
+        "comprehensiveLogging": true,
+        "forensicPreservation": true,
+        "chainOfCustody": true,
+        "complianceReporting": true
+      },
+      "educationalContext": {
+        "forensicAnalysis": true,
+        "legalPreservation": true,
+        "complianceDocumentation": true
+      }
+    },
+    "threatIntelligenceIntegration": {
+      "ruleId": "EMERGENCY-THREAT-001",
+      "name": "Threat Intelligence Integration",
+      "description": "Integration with threat intelligence feeds for proactive protection",
+      "priority": 84,
+      "action": "INTELLIGENCE",
+      "enabled": true,
+      "conditions": {
+        "threatFeedIntegration": true,
+        "proactiveBlocking": true,
+        "riskAssessment": true,
+        "adaptiveResponse": true
+      },
+      "educationalContext": {
+        "proactiveDefense": true,
+        "threatAwareness": true,
+        "adaptiveSecurity": true
+      }
+    }
+  },
+
+  "performanceAndOptimizationRules": {
+    "lowBandwidthOptimization": {
+      "ruleId": "PERF-BANDWIDTH-001",
+      "name": "Low Bandwidth Optimization",
+      "description": "Optimization rules for educational environments with limited bandwidth",
+      "priority": 90,
+      "action": "OPTIMIZE",
+      "enabled": true,
+      "conditions": {
+        "contentCompression": true,
+        "imageOptimization": true,
+        "caching": true,
+        "priorityRouting": true
+      },
+      "educationalContext": {
+        "ruralSchools": true,
+        "limitedBandwidth": true,
+        "equitableAccess": true
+      }
+    },
+    "compressionValidation": {
+      "ruleId": "PERF-COMPRESSION-001",
+      "name": "Compression Validation",
+      "description": "Validation of content compression for security and performance",
+      "priority": 91,
+      "action": "VALIDATE",
+      "enabled": true,
+      "conditions": {
+        "compressionAlgorithms": ["gzip", "brotli", "deflate"],
+        "integrityValidation": true,
+        "securityScanning": true,
+        "performanceMonitoring": true
+      },
+      "educationalContext": {
+        "contentDelivery": true,
+        "performanceOptimization": true,
+        "resourceEfficiency": true
+      }
+    },
+    "cachingStrategyEnforcement": {
+      "ruleId": "PERF-CACHE-001",
+      "name": "Caching Strategy Enforcement",
+      "description": "Enforcement of secure caching strategies for educational content",
+      "priority": 92,
+      "action": "CACHE",
+      "enabled": true,
+      "conditions": {
+        "contentClassification": true,
+        "cacheHeaders": true,
+        "invalidationStrategies": true,
+        "securityValidation": true
+      },
+      "educationalContext": {
+        "contentCaching": true,
+        "performanceImprovement": true,
+        "offlineCapability": true
+      }
+    },
+    "connectionOptimization": {
+      "ruleId": "PERF-CONN-001",
+      "name": "Connection Optimization",
+      "description": "Connection optimization for reliable educational service delivery",
+      "priority": 93,
+      "action": "OPTIMIZE",
+      "enabled": true,
+      "conditions": {
+        "connectionPooling": true,
+        "keepAliveOptimization": true,
+        "failoverSupport": true,
+        "loadBalancing": true
+      },
+      "educationalContext": {
+        "serviceReliability": true,
+        "connectionStability": true,
+        "performanceConsistency": true
+      }
+    }
+  }
+}

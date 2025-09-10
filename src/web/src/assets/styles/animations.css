@@ -1,0 +1,429 @@
+/*
+ * School Management System PWA - Animation Library
+ * 
+ * This CSS file provides a comprehensive animation system designed specifically
+ * for educational Progressive Web Applications with offline-first capabilities.
+ * All animations are WCAG 2.1 AA compliant and optimized for performance
+ * across diverse devices common in educational environments.
+ * 
+ * Key Features:
+ * - Accessibility-compliant with reduced motion support
+ * - Educational micro-interactions for student engagement
+ * - Offline-first UI feedback animations
+ * - Performance-optimized for low-end devices
+ * - GPU-accelerated transforms for smooth performance
+ */
+
+/* ===================================================================
+   CSS CUSTOM PROPERTIES (ANIMATION SYSTEM FOUNDATION)
+   =================================================================== */
+
+:root {
+  /* Animation Duration Variables */
+  --animation-duration-fast: 0.2s;
+  --animation-duration-normal: 0.3s;
+  --animation-duration-slow: 0.5s;
+  
+  /* Easing Functions for Natural Motion */
+  --animation-easing-default: cubic-bezier(0.4, 0.0, 0.2, 1); /* Material Design standard easing */
+  --animation-easing-enter: cubic-bezier(0.0, 0.0, 0.2, 1);   /* Accelerating entrance */
+  --animation-easing-exit: cubic-bezier(0.4, 0.0, 1, 1);      /* Decelerating exit */
+  --animation-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55); /* Playful bounce for achievements */
+  
+  /* Color references for animation states (assuming these exist in main stylesheet) */
+  --color-primary: #1976d2;
+  --color-success: #4caf50;
+  --color-warning: #ff9800;
+  --color-error: #f44336;
+}
+
+/* ===================================================================
+   CORE ANIMATION CLASSES
+   =================================================================== */
+
+/* Smooth fade-in animation for content appearance with accessibility support */
+.fade-in {
+  opacity: 0;
+  animation: fadeIn var(--animation-duration-normal) var(--animation-easing-enter) forwards;
+  /* GPU acceleration for better performance */
+  will-change: opacity;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Smooth fade-out animation for content disappearance */
+.fade-out {
+  animation: fadeOut var(--animation-duration-normal) var(--animation-easing-exit) forwards;
+  will-change: opacity;
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Educational notification slide-in animation from right for alerts and confirmations */
+.slide-in-right {
+  transform: translateX(100%);
+  animation: slideInRight var(--animation-duration-normal) var(--animation-easing-enter) forwards;
+  /* GPU acceleration for smooth transforms */
+  will-change: transform;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Attention-grabbing pulse animation for important educational alerts and notifications */
+.pulse {
+  animation: pulse 2s var(--animation-easing-default) infinite;
+  will-change: transform;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Loading spinner animation for sync operations and data processing */
+.spin {
+  animation: spin 1s linear infinite;
+  will-change: transform;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Success confirmation animation for educational achievements and completed tasks */
+.bounce {
+  animation: bounce var(--animation-duration-slow) var(--animation-bounce) once;
+  will-change: transform;
+}
+
+@keyframes bounce {
+  0%, 20%, 53%, 80%, 100% {
+    /* Use translate3d for GPU acceleration */
+    transform: translate3d(0, 0, 0);
+  }
+  40%, 43% {
+    transform: translate3d(0, -15px, 0);
+  }
+  70% {
+    transform: translate3d(0, -7px, 0);
+  }
+  90% {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+/* Error indication animation for form validation and attention-required states */
+.shake {
+  animation: shake 0.4s var(--animation-easing-default) once;
+  will-change: transform;
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-3px);
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(3px);
+  }
+}
+
+/* Progress bar animation for sync operations and task completion in educational workflows */
+.progress-fill {
+  animation: progressFill var(--animation-duration-slow) var(--animation-easing-default) forwards;
+  will-change: width;
+}
+
+@keyframes progressFill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* Modal and overlay appearance animation with scale effect */
+.scale-in {
+  transform: scale(0.9);
+  opacity: 0;
+  animation: scaleIn var(--animation-duration-normal) var(--animation-easing-enter) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes scaleIn {
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Offline status indicator animation for PWA connectivity feedback */
+.offline-indicator {
+  animation: offlineGlow 2s var(--animation-easing-default) infinite alternate;
+  will-change: box-shadow;
+}
+
+@keyframes offlineGlow {
+  from {
+    box-shadow: 0 0 5px rgba(255, 152, 0, 0.5);
+  }
+  to {
+    box-shadow: 0 0 15px rgba(255, 152, 0, 0.8);
+  }
+}
+
+/* Successful sync animation for educational data synchronization feedback */
+.sync-success {
+  animation: syncSuccess var(--animation-duration-normal) var(--animation-easing-enter) once;
+  will-change: transform, background-color;
+}
+
+@keyframes syncSuccess {
+  0% {
+    transform: scale(1);
+    background-color: var(--color-primary);
+  }
+  50% {
+    transform: scale(1.1);
+    background-color: var(--color-success);
+  }
+  100% {
+    transform: scale(1);
+    background-color: var(--color-success);
+  }
+}
+
+/* ===================================================================
+   ACCESSIBILITY AND PERFORMANCE OPTIMIZATIONS
+   =================================================================== */
+
+/* 
+ * WCAG 2.1 AA Compliance: Reduced Motion Support
+ * Respects user preference for reduced motion to prevent vestibular disorders
+ * This overrides all animations for users with motion sensitivity
+ */
+@media (prefers-reduced-motion: reduce) {
+  .reduced-motion,
+  .fade-in,
+  .fade-out,
+  .slide-in-right,
+  .pulse,
+  .spin,
+  .bounce,
+  .shake,
+  .progress-fill,
+  .scale-in,
+  .offline-indicator,
+  .sync-success {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  /* 
+   * For reduced motion, provide instant visual feedback instead of animations
+   * This maintains functionality while respecting accessibility needs
+   */
+  .fade-in,
+  .scale-in {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  
+  .slide-in-right {
+    transform: translateX(0) !important;
+  }
+}
+
+/* ===================================================================
+   EDUCATIONAL CONTEXT ENHANCEMENTS
+   =================================================================== */
+
+/* 
+ * Micro-interactions for educational feedback
+ * These animations provide positive reinforcement and clear system state communication
+ */
+
+/* Success state for completed assignments or achievements */
+.educational-success {
+  animation: 
+    bounce var(--animation-duration-slow) var(--animation-bounce) once,
+    fadeIn var(--animation-duration-normal) var(--animation-easing-enter) once;
+  will-change: transform, opacity;
+}
+
+/* Gentle attention animation for important notices without being disruptive */
+.educational-notice {
+  animation: pulse 3s var(--animation-easing-default) 3;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+/* Loading state specifically for educational content like student records */
+.educational-loading {
+  animation: spin 1.5s linear infinite;
+  will-change: transform;
+  /* Slower spin for less aggressive loading indication */
+}
+
+/* ===================================================================
+   PWA-SPECIFIC ANIMATIONS
+   =================================================================== */
+
+/* 
+ * Network state transition animations
+ * Provide clear feedback about connectivity status in offline-first PWA
+ */
+
+/* Online state indicator with smooth green glow */
+.online-indicator {
+  animation: onlineGlow 2s var(--animation-easing-default) infinite alternate;
+  will-change: box-shadow;
+}
+
+@keyframes onlineGlow {
+  from {
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+  }
+  to {
+    box-shadow: 0 0 15px rgba(76, 175, 80, 0.8);
+  }
+}
+
+/* Syncing state with rotating indicator */
+.syncing-indicator {
+  animation: syncRotate 2s linear infinite;
+  will-change: transform;
+}
+
+@keyframes syncRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Error state with subtle shake for sync failures */
+.sync-error {
+  animation: syncErrorShake 0.5s var(--animation-easing-default) 2;
+  will-change: transform;
+}
+
+@keyframes syncErrorShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-2px);
+  }
+  75% {
+    transform: translateX(2px);
+  }
+}
+
+/* ===================================================================
+   PERFORMANCE OPTIMIZATIONS
+   =================================================================== */
+
+/* 
+ * GPU-accelerated animation base class
+ * Use this for elements that will be frequently animated
+ */
+.gpu-accelerated {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* 
+ * Paused animation state for performance optimization
+ * Useful for pausing non-critical animations during heavy operations
+ */
+.animation-paused {
+  animation-play-state: paused !important;
+}
+
+/* 
+ * High contrast mode support for accessibility
+ * Ensures animations remain visible in high contrast mode
+ */
+@media (prefers-contrast: high) {
+  .offline-indicator,
+  .online-indicator,
+  .sync-success {
+    /* Increase shadow opacity for better visibility */
+    filter: contrast(1.5);
+  }
+}
+
+/* ===================================================================
+   UTILITY CLASSES
+   =================================================================== */
+
+/* Animation delay utilities for staggered animations */
+.animation-delay-1 { animation-delay: 0.1s; }
+.animation-delay-2 { animation-delay: 0.2s; }
+.animation-delay-3 { animation-delay: 0.3s; }
+.animation-delay-4 { animation-delay: 0.4s; }
+.animation-delay-5 { animation-delay: 0.5s; }
+
+/* Animation duration override utilities */
+.animation-fast { animation-duration: var(--animation-duration-fast) !important; }
+.animation-normal { animation-duration: var(--animation-duration-normal) !important; }
+.animation-slow { animation-duration: var(--animation-duration-slow) !important; }
+
+/* 
+ * Animation end event handlers
+ * These classes can be used with JavaScript to trigger actions after animations complete
+ */
+.animation-fill-forwards { animation-fill-mode: forwards; }
+.animation-fill-backwards { animation-fill-mode: backwards; }
+.animation-fill-both { animation-fill-mode: both; }
+
+/*
+ * END OF ANIMATION LIBRARY
+ * 
+ * This animation system provides a comprehensive set of animations optimized for:
+ * 1. Educational contexts with positive reinforcement
+ * 2. PWA offline-first operations with clear status feedback  
+ * 3. Accessibility compliance with WCAG 2.1 AA standards
+ * 4. Performance optimization for diverse educational devices
+ * 5. Cross-platform consistency across browsers and devices
+ * 
+ * Usage: Apply animation classes directly to HTML elements or combine with
+ * JavaScript for dynamic animation control based on application state.
+ */

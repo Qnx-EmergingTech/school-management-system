@@ -1,0 +1,2171 @@
+/**
+ * School Management System PWA - Comprehensive Component Library
+ * 
+ * This CSS file provides a complete component system for educational Progressive Web Applications
+ * with offline-first capabilities, role-based theming, and WCAG 2.1 AA accessibility compliance.
+ * 
+ * Key Features:
+ * - Educational component design system with role-based visual hierarchy
+ * - PWA-specific offline indicators, sync status, and installation prompts
+ * - WCAG 2.1 AA compliant styling with screen reader and keyboard navigation support
+ * - Mobile-first responsive design optimized for educational device ecosystem
+ * - Card-based information architecture for student, staff, and supply management
+ * - Offline-first visual patterns with network connectivity awareness
+ * 
+ * Educational Context: Designed for Principal, Teacher, Supply Officer, and District Administrator
+ * interfaces supporting comprehensive school management workflows with uninterrupted offline operation.
+ */
+
+/* ===================================================================
+   IMPORTS AND DESIGN SYSTEM FOUNDATION
+   =================================================================== */
+
+/* Import comprehensive design system tokens from light theme */
+@import './themes/light.css';
+
+/* Import educational-safe animations and micro-interactions */
+@import './animations.css';
+
+/* ===================================================================
+   BASE COMPONENT FOUNDATION CLASSES
+   =================================================================== */
+
+/* Universal component base with educational design system compliance */
+.component-base {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font-family-sans);
+  line-height: 1.5;
+  color: var(--text-primary);
+  transition: var(--transition-normal);
+  border-radius: var(--card-border-radius);
+  
+  /* GPU acceleration for educational device optimization */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Interactive component base with touch-friendly accessibility */
+.component-interactive {
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  
+  /* WCAG 2.1 AA minimum touch target compliance */
+  min-height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+  
+  /* Educational context hover and focus states */
+  transition: all var(--transition-fast);
+}
+
+.component-interactive:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.component-interactive:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* Educational context styling with role-based theming support */
+.component-educational {
+  position: relative;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-border-radius);
+  overflow: hidden;
+}
+
+/* Offline-aware component with network connectivity indicators */
+.component-offline-aware {
+  position: relative;
+}
+
+.component-offline-aware[data-offline='true'] {
+  opacity: 0.8;
+  border-left: 4px solid var(--color-warning);
+}
+
+.component-offline-aware[data-syncing='true']::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 8px;
+  height: 8px;
+  background: var(--color-info);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+/* ===================================================================
+   CARD COMPONENT SYSTEM - EDUCATIONAL INFORMATION ARCHITECTURE
+   =================================================================== */
+
+/* Base card component with educational design system compliance */
+.card {
+  @extend .component-base;
+  @extend .component-educational;
+  
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--card-shadow);
+  transition: var(--transition-normal);
+  padding: 0;
+  margin-bottom: var(--grid-gap);
+}
+
+.card:hover {
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-1px);
+}
+
+.card:focus-within {
+  box-shadow: var(--card-shadow-focus);
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* Student-specific card styling with enrollment status indicators */
+.card--student {
+  border-left: 4px solid var(--color-primary);
+  background: linear-gradient(to right, var(--color-primary-light), var(--card-bg));
+}
+
+.card--student .card__status {
+  background: var(--student-active-bg);
+  color: var(--student-active);
+  border: 1px solid var(--student-active);
+}
+
+/* Staff card styling with role badges and professional hierarchy */
+.card--staff {
+  border-left: 4px solid var(--color-secondary);
+  background: linear-gradient(to right, var(--color-secondary-light), var(--card-bg));
+}
+
+.card--staff .card__status {
+  background: var(--color-secondary-bg);
+  color: var(--color-secondary);
+  border: 1px solid var(--color-secondary);
+}
+
+/* Supply inventory card with condition indicators and quantity displays */
+.card--supply {
+  border-left: 4px solid var(--color-warning);
+  background: linear-gradient(to right, var(--color-warning-bg), var(--card-bg));
+}
+
+.card--supply .card__status {
+  background: var(--supply-available-bg);
+  color: var(--supply-available);
+  border: 1px solid var(--supply-available);
+}
+
+/* Infrastructure card with condition assessment colors */
+.card--infrastructure {
+  border-left: 4px solid var(--color-info);
+  background: linear-gradient(to right, var(--color-info-bg), var(--card-bg));
+}
+
+.card--infrastructure .card__status {
+  background: var(--condition-excellent-bg);
+  color: var(--condition-excellent);
+  border: 1px solid var(--condition-excellent);
+}
+
+/* Interactive card with enhanced touch optimization */
+.card--interactive {
+  @extend .component-interactive;
+  cursor: pointer;
+}
+
+.card--interactive:active {
+  transform: translateY(1px);
+  box-shadow: var(--card-shadow);
+}
+
+/* Card structural components */
+.card__header {
+  padding: var(--mobile-padding);
+  border-bottom: 1px solid var(--border-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-secondary);
+}
+
+.card__body {
+  padding: var(--mobile-padding);
+  flex: 1;
+  overflow: hidden;
+  line-height: 1.6;
+}
+
+.card__footer {
+  padding: var(--mobile-padding);
+  border-top: 1px solid var(--border-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  background: var(--bg-tertiary);
+}
+
+/* Educational photo container with 64x64px optimization */
+.card__photo {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--border-primary);
+  background: var(--bg-secondary);
+  flex-shrink: 0;
+}
+
+/* Status indicator with educational context colors */
+.card__status {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* Action button container with RBAC permission integration */
+.card__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card__actions .btn {
+  margin: 0;
+}
+
+/* ===================================================================
+   FORM COMPONENT SYSTEM - EDUCATIONAL DATA ENTRY
+   =================================================================== */
+
+/* Base form container with educational layout and accessibility landmarks */
+.form {
+  @extend .component-base;
+  
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: var(--mobile-padding);
+  background: var(--card-bg);
+  border-radius: var(--card-border-radius);
+  box-shadow: var(--card-shadow);
+}
+
+/* Form field group with logical clustering and accessibility associations */
+.form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  position: relative;
+}
+
+/* Form label with educational typography and screen reader optimization */
+.form__label {
+  font-weight: 500;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+  cursor: pointer;
+}
+
+.form__label--required::after {
+  content: ' *';
+  color: var(--color-error);
+  font-weight: bold;
+}
+
+/* Base input styling with educational design system compliance */
+.form__input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--card-border-radius);
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  line-height: 1.5;
+  transition: var(--transition-fast);
+  min-height: var(--touch-target-min);
+}
+
+.form__input:focus {
+  outline: none;
+  border-color: var(--input-border-focus);
+  box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+}
+
+.form__input:invalid {
+  border-color: var(--input-border-error);
+}
+
+.form__input:valid:not(:placeholder-shown) {
+  border-color: var(--input-border-success);
+}
+
+.form__input::placeholder {
+  color: var(--input-placeholder);
+  opacity: 0.7;
+}
+
+/* Specialized input types for educational data patterns */
+.form__input--text {
+  /* Standard text input - base styles applied */
+}
+
+.form__input--email {
+  /* Email validation styling */
+}
+
+.form__input--phone {
+  font-family: monospace;
+  letter-spacing: 1px;
+}
+
+.form__input--student-id {
+  font-family: monospace;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: var(--bg-secondary);
+}
+
+/* Textarea component for educational notes and extended information */
+.form__textarea {
+  @extend .form__input;
+  
+  min-height: 100px;
+  resize: vertical;
+  font-family: var(--font-family-sans);
+}
+
+/* Select dropdown with educational options and accessibility support */
+.form__select {
+  @extend .form__input;
+  
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+  background-size: 16px;
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+/* Checkbox and radio inputs with educational styling */
+.form__checkbox,
+.form__radio {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--input-border);
+  margin-right: 8px;
+  background: var(--input-bg);
+  transition: var(--transition-fast);
+  cursor: pointer;
+}
+
+.form__checkbox {
+  border-radius: 4px;
+}
+
+.form__radio {
+  border-radius: 50%;
+}
+
+.form__checkbox:checked {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='m13.854 3.646-8.5 8.5-.854-.854 8.5-8.5z'/%3e%3c/svg%3e");
+}
+
+.form__radio:checked {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  box-shadow: inset 0 0 0 3px var(--input-bg);
+}
+
+/* File upload component for educational documents */
+.form__file {
+  @extend .form__input;
+  
+  padding: 8px 12px;
+  cursor: pointer;
+  background: var(--bg-secondary);
+}
+
+.form__file::-webkit-file-upload-button {
+  background: var(--color-primary);
+  color: var(--text-inverse);
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  margin-right: 8px;
+  cursor: pointer;
+}
+
+/* Validation message container with educational context */
+.form__validation {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  min-height: 1.5rem;
+}
+
+.form__validation--error {
+  color: var(--validation-error);
+}
+
+.form__validation--success {
+  color: var(--validation-success);
+}
+
+.form__validation--warning {
+  color: var(--validation-warning);
+}
+
+/* Helper text with educational guidance */
+.form__helper {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+  line-height: 1.4;
+}
+
+/* ===================================================================
+   BUTTON COMPONENT SYSTEM - EDUCATIONAL ACTIONS
+   =================================================================== */
+
+/* Base button component with educational design system and accessibility */
+.btn {
+  @extend .component-base;
+  @extend .component-interactive;
+  
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 12px 24px;
+  border: none;
+  border-radius: var(--card-border-radius);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  transition: var(--transition-fast);
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none;
+}
+
+/* Primary action button with educational brand colors */
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--text-inverse);
+  box-shadow: 0 2px 4px rgba(25, 118, 210, 0.2);
+}
+
+.btn--primary:hover {
+  background: var(--color-primary-hover);
+  box-shadow: 0 4px 8px rgba(25, 118, 210, 0.3);
+}
+
+.btn--primary:active {
+  background: var(--color-primary-dark);
+}
+
+/* Secondary action button with neutral educational colors */
+.btn--secondary {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-primary);
+}
+
+.btn--secondary:hover {
+  background: var(--bg-tertiary);
+  border-color: var(--border-focus);
+}
+
+/* Warning button for caution actions */
+.btn--warning {
+  background: var(--color-warning);
+  color: var(--text-inverse);
+}
+
+.btn--warning:hover {
+  background: var(--color-warning-hover);
+}
+
+/* Error or destructive action button */
+.btn--error {
+  background: var(--color-error);
+  color: var(--text-inverse);
+}
+
+.btn--error:hover {
+  background: var(--color-error-hover);
+}
+
+/* Success button with achievement colors */
+.btn--success {
+  background: var(--color-success);
+  color: var(--text-inverse);
+}
+
+.btn--success:hover {
+  background: var(--color-success-hover);
+}
+
+/* Minimal button for subtle actions */
+.btn--ghost {
+  background: transparent;
+  color: var(--color-primary);
+  border: 1px solid transparent;
+}
+
+.btn--ghost:hover {
+  background: var(--color-primary-light);
+  border-color: var(--color-primary);
+}
+
+/* Link-styled button for navigation */
+.btn--link {
+  background: transparent;
+  color: var(--color-primary);
+  padding: 4px 8px;
+  text-decoration: underline;
+  min-height: auto;
+}
+
+.btn--link:hover {
+  color: var(--color-primary-dark);
+  background: transparent;
+}
+
+/* Button size variants */
+.btn--sm {
+  padding: 8px 16px;
+  font-size: 0.875rem;
+  min-height: 36px;
+}
+
+.btn--md {
+  padding: 12px 24px;
+  font-size: 1rem;
+  min-height: var(--touch-target-min);
+}
+
+.btn--lg {
+  padding: 16px 32px;
+  font-size: 1.125rem;
+  min-height: 52px;
+}
+
+.btn--xl {
+  padding: 20px 40px;
+  font-size: 1.25rem;
+  min-height: 60px;
+}
+
+/* Loading state button with accessibility */
+.btn--loading {
+  position: relative;
+  color: transparent;
+  pointer-events: none;
+}
+
+.btn--loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Full width button for mobile forms */
+.btn--full-width {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Button icon styling */
+.btn__icon {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+}
+
+/* ===================================================================
+   NAVIGATION COMPONENT SYSTEM - EDUCATIONAL MENU STRUCTURES
+   =================================================================== */
+
+/* Base navigation with educational design system */
+.nav {
+  @extend .component-base;
+  
+  display: flex;
+  align-items: center;
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--nav-border);
+  padding: 0 var(--mobile-padding);
+  min-height: 56px;
+}
+
+/* Primary navigation with role-based theming */
+.nav--primary {
+  background: var(--header-bg);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Secondary navigation for sub-sections */
+.nav--secondary {
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-secondary);
+}
+
+/* Mobile-optimized navigation */
+.nav--mobile {
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+}
+
+.nav--mobile .nav__item {
+  border-bottom: 1px solid var(--nav-border);
+}
+
+/* Navigation item styling */
+.nav__item {
+  display: flex;
+  align-items: center;
+}
+
+/* Navigation link with educational theming and accessibility */
+.nav__link {
+  @extend .component-interactive;
+  
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 12px 16px;
+  color: var(--nav-link-color);
+  text-decoration: none;
+  border-radius: 4px;
+  transition: var(--transition-fast);
+  font-weight: 500;
+}
+
+.nav__link:hover {
+  color: var(--nav-link-hover);
+  background: var(--nav-link-active-bg);
+}
+
+.nav__link--active {
+  color: var(--nav-link-active);
+  background: var(--nav-link-active-bg);
+  font-weight: 600;
+}
+
+/* Navigation icon styling */
+.nav__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+/* Navigation badge for notifications */
+.nav__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.25rem;
+  background: var(--color-error);
+  color: var(--text-inverse);
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-left: auto;
+}
+
+/* Dropdown navigation */
+.nav__dropdown {
+  position: relative;
+}
+
+.nav__dropdown-content {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-border-radius);
+  box-shadow: var(--card-shadow-hover);
+  min-width: 200px;
+  z-index: 200;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: var(--transition-fast);
+}
+
+.nav__dropdown:hover .nav__dropdown-content,
+.nav__dropdown:focus-within .nav__dropdown-content {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Breadcrumb navigation */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 0;
+  font-size: 0.875rem;
+}
+
+.breadcrumb__item {
+  display: flex;
+  align-items: center;
+  color: var(--text-secondary);
+}
+
+.breadcrumb__item:last-child {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.breadcrumb__separator {
+  color: var(--breadcrumb-separator);
+  margin: 0 0.5rem;
+}
+
+/* Sidebar navigation */
+.sidebar {
+  width: 280px;
+  height: 100vh;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--sidebar-border);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar__header {
+  padding: var(--mobile-padding);
+  border-bottom: 1px solid var(--sidebar-border);
+  background: var(--bg-tertiary);
+}
+
+.sidebar__menu {
+  padding: 0.5rem;
+  flex: 1;
+}
+
+.sidebar__footer {
+  padding: var(--mobile-padding);
+  border-top: 1px solid var(--sidebar-border);
+  background: var(--bg-tertiary);
+}
+
+/* ===================================================================
+   TABLE COMPONENT SYSTEM - EDUCATIONAL DATA DISPLAY
+   =================================================================== */
+
+/* Base table with educational design system */
+.table {
+  @extend .component-base;
+  
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card-bg);
+  border-radius: var(--card-border-radius);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  margin-bottom: var(--grid-gap);
+}
+
+/* Responsive table with horizontal scroll */
+.table--responsive {
+  display: block;
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Striped rows for enhanced readability */
+.table--striped .table__row:nth-child(even) {
+  background: var(--bg-tertiary);
+}
+
+/* Hoverable rows for interaction feedback */
+.table--hoverable .table__row:hover {
+  background: var(--table-row-hover);
+}
+
+/* Table header styling */
+.table__header {
+  background: var(--table-header-bg);
+  border-bottom: 2px solid var(--table-border);
+}
+
+.table__header .table__cell {
+  font-weight: 600;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.875rem;
+}
+
+/* Table row styling */
+.table__row {
+  border-bottom: 1px solid var(--table-border);
+  transition: var(--transition-fast);
+}
+
+.table__row--selected {
+  background: var(--color-primary-light);
+  border-color: var(--color-primary);
+}
+
+/* Table cell styling */
+.table__cell {
+  padding: 16px;
+  text-align: left;
+  vertical-align: middle;
+  line-height: 1.4;
+}
+
+/* Specialized cell types */
+.table__cell--numeric {
+  text-align: right;
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.table__cell--status {
+  text-align: center;
+}
+
+.table__cell--actions {
+  text-align: right;
+  white-space: nowrap;
+  width: 1%;
+}
+
+/* Table sorting indicators */
+.table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.table__sort::after {
+  content: '↕';
+  opacity: 0.5;
+  font-size: 0.75rem;
+}
+
+.table__sort--asc::after {
+  content: '↑';
+  opacity: 1;
+}
+
+.table__sort--desc::after {
+  content: '↓';
+  opacity: 1;
+}
+
+/* Table filter and search */
+.table__filter {
+  padding: var(--mobile-padding);
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--table-border);
+}
+
+/* Table pagination */
+.table__pagination {
+  display: flex;
+  align-items: center;
+  justify-content: between;
+  padding: var(--mobile-padding);
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--table-border);
+}
+
+/* Empty table state */
+.table__empty {
+  text-align: center;
+  padding: 3rem var(--mobile-padding);
+  color: var(--text-secondary);
+}
+
+/* Mobile table adaptations */
+@media (max-width: 768px) {
+  .table__cell {
+    padding: 12px 8px;
+    font-size: 0.875rem;
+  }
+  
+  .table__cell--hide-mobile {
+    display: none;
+  }
+}
+
+/* ===================================================================
+   MODAL COMPONENT SYSTEM - EDUCATIONAL DIALOGS
+   =================================================================== */
+
+/* Modal backdrop with educational dimming */
+.modal__backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--mobile-padding);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.modal__backdrop--visible {
+  opacity: 1;
+}
+
+/* Base modal container */
+.modal {
+  @extend .component-base;
+  @extend .component-educational;
+  
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow-hover);
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transform: scale(0.9);
+  transition: transform var(--transition-normal);
+}
+
+.modal--visible {
+  transform: scale(1);
+}
+
+/* Modal size variants */
+.modal--sm {
+  width: 400px;
+  max-width: 90vw;
+}
+
+.modal--md {
+  width: 600px;
+  max-width: 90vw;
+}
+
+.modal--lg {
+  width: 800px;
+  max-width: 90vw;
+}
+
+.modal--xl {
+  width: 1000px;
+  max-width: 90vw;
+}
+
+/* Modal structural components */
+.modal__header {
+  padding: var(--mobile-padding);
+  border-bottom: 1px solid var(--border-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-secondary);
+}
+
+.modal__body {
+  padding: var(--mobile-padding);
+  flex: 1;
+  overflow-y: auto;
+}
+
+.modal__footer {
+  padding: var(--mobile-padding);
+  border-top: 1px solid var(--border-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  background: var(--bg-tertiary);
+}
+
+.modal__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* Modal close button */
+.modal__close {
+  @extend .component-interactive;
+  
+  background: transparent;
+  border: none;
+  padding: 0.5rem;
+  border-radius: 50%;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.modal__close:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+/* ===================================================================
+   ALERT COMPONENT SYSTEM - EDUCATIONAL NOTIFICATIONS
+   =================================================================== */
+
+/* Base alert component with educational design system */
+.alert {
+  @extend .component-base;
+  
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem var(--mobile-padding);
+  border-radius: var(--card-border-radius);
+  border-left: 4px solid;
+  margin-bottom: var(--grid-gap);
+  position: relative;
+}
+
+/* Alert variants with educational color palette */
+.alert--info {
+  background: var(--color-info-bg);
+  border-left-color: var(--color-info);
+  color: var(--text-primary);
+}
+
+.alert--success {
+  background: var(--color-success-bg);
+  border-left-color: var(--color-success);
+  color: var(--text-primary);
+}
+
+.alert--warning {
+  background: var(--color-warning-bg);
+  border-left-color: var(--color-warning);
+  color: var(--text-primary);
+}
+
+.alert--error {
+  background: var(--color-error-bg);
+  border-left-color: var(--color-error);
+  color: var(--text-primary);
+}
+
+/* Dismissible alert */
+.alert--dismissible {
+  padding-right: 3rem;
+}
+
+.alert--dismissible .alert__close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: transparent;
+  border: none;
+  padding: 0.25rem;
+  border-radius: 50%;
+  cursor: pointer;
+  color: currentColor;
+  opacity: 0.7;
+}
+
+.alert--dismissible .alert__close:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* Alert structural components */
+.alert__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.alert__content {
+  flex: 1;
+  line-height: 1.5;
+}
+
+.alert__title {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.alert__message {
+  margin: 0;
+}
+
+.alert__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+/* Toast notifications */
+.toast {
+  @extend .alert;
+  
+  position: fixed;
+  z-index: 1100;
+  min-width: 300px;
+  max-width: 500px;
+  box-shadow: var(--card-shadow-hover);
+  animation: slideInRight var(--animation-duration-normal) var(--animation-easing-enter);
+}
+
+.toast--top {
+  top: 1rem;
+  right: 1rem;
+}
+
+.toast--bottom {
+  bottom: 1rem;
+  right: 1rem;
+}
+
+/* Notification components */
+.notification {
+  @extend .alert;
+  
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.notification:hover {
+  transform: translateX(-2px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.notification__badge {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.5rem;
+  background: var(--color-error);
+  color: var(--text-inverse);
+  border-radius: 50%;
+  width: 1.5rem;
+  height: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 2px solid var(--card-bg);
+}
+
+/* ===================================================================
+   LOADING COMPONENT SYSTEM - ASYNC OPERATION FEEDBACK
+   =================================================================== */
+
+/* Base loading component */
+.loading {
+  @extend .component-base;
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  color: var(--text-secondary);
+}
+
+/* Loading spinner with educational colors */
+.loading--spinner .spinner {
+  @extend .spin;
+}
+
+/* Loading dots animation */
+.loading--dots {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.loading--dots::before,
+.loading--dots::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+
+.loading--dots::after {
+  animation-delay: 0.5s;
+}
+
+/* Progress bar loading */
+.loading--progress .progress {
+  width: 100%;
+  max-width: 300px;
+}
+
+/* Skeleton loading placeholders */
+.loading--skeleton .skeleton {
+  background: linear-gradient(90deg, var(--bg-tertiary) 25%, var(--bg-secondary) 50%, var(--bg-tertiary) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Loading overlay */
+.loading--overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.8);
+  z-index: 10;
+}
+
+/* Spinner component variants */
+.spinner {
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--bg-tertiary);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+}
+
+.spinner--sm {
+  width: 1rem;
+  height: 1rem;
+  border-width: 1px;
+}
+
+.spinner--md {
+  width: 2rem;
+  height: 2rem;
+  border-width: 2px;
+}
+
+.spinner--lg {
+  width: 3rem;
+  height: 3rem;
+  border-width: 3px;
+}
+
+/* Progress component */
+.progress {
+  width: 100%;
+  height: 8px;
+  background: var(--bg-secondary);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress__bar {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: inherit;
+  transition: width var(--transition-normal);
+  position: relative;
+}
+
+.progress__bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(45deg, rgba(255,255,255,0.2) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0.2) 75%, transparent 75%, transparent);
+  background-size: 1rem 1rem;
+  animation: progress-stripes 1s linear infinite;
+}
+
+@keyframes progress-stripes {
+  0% {
+    background-position: 1rem 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+/* Progress text indicator */
+.progress__text {
+  text-align: center;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+/* ===================================================================
+   PWA COMPONENT SYSTEM - PROGRESSIVE WEB APP FEATURES
+   =================================================================== */
+
+/* PWA installation prompt */
+.pwa-install {
+  @extend .component-educational;
+  
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: var(--mobile-padding);
+  background: var(--bg-secondary);
+  border: 2px dashed var(--color-primary);
+  border-radius: var(--card-border-radius);
+  text-align: center;
+  margin-bottom: var(--grid-gap);
+}
+
+.pwa-install__icon {
+  width: 48px;
+  height: 48px;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.pwa-install__prompt {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: left;
+}
+
+.pwa-install__title {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.pwa-install__message {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+/* Offline indicators */
+.offline-indicator {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1030;
+  padding: 8px 16px;
+  border-radius: 0 0 var(--card-border-radius) var(--card-border-radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: var(--transition-normal);
+  white-space: nowrap;
+}
+
+.offline-indicator--online {
+  background: var(--online-indicator-bg);
+  color: var(--online-indicator-text);
+}
+
+.offline-indicator--offline {
+  background: var(--offline-indicator-bg);
+  color: var(--offline-indicator-text);
+}
+
+.offline-indicator--syncing {
+  background: var(--sync-indicator-bg);
+  color: var(--sync-indicator-text);
+}
+
+/* Sync status components */
+.sync-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: var(--bg-tertiary);
+  border-radius: var(--card-border-radius);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.sync-status__icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.sync-status__text {
+  flex: 1;
+}
+
+.sync-status__queue {
+  background: var(--bg-secondary);
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.sync-status__progress {
+  width: 100px;
+  height: 4px;
+  background: var(--bg-secondary);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.sync-status__progress-bar {
+  height: 100%;
+  background: var(--color-primary);
+  transition: width var(--transition-normal);
+}
+
+/* Network status indicator */
+.network-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.network-status--online {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.network-status--offline {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.network-status--poor {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+/* PWA app header for standalone mode */
+.app-header {
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--header-border);
+  padding: var(--mobile-padding);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.app-header--standalone {
+  height: var(--pwa-standalone-header-height);
+  padding-top: var(--pwa-safe-area-top);
+}
+
+/* Safe area support for PWA */
+.safe-area {
+  padding-top: var(--pwa-safe-area-top);
+  padding-right: var(--pwa-safe-area-right);
+  padding-bottom: var(--pwa-safe-area-bottom);
+  padding-left: var(--pwa-safe-area-left);
+}
+
+/* ===================================================================
+   EDUCATIONAL ROLE COMPONENT SYSTEM - ROLE-BASED THEMING
+   =================================================================== */
+
+/* Principal role theming */
+.role-principal {
+  border-left: 4px solid var(--color-principal);
+  background: linear-gradient(to right, var(--color-principal-bg), transparent);
+}
+
+.role-principal .card__header {
+  background: var(--color-principal-bg);
+}
+
+/* Teacher role theming */
+.role-teacher {
+  border-left: 4px solid var(--color-teacher);
+  background: linear-gradient(to right, var(--color-teacher-bg), transparent);
+}
+
+.role-teacher .card__header {
+  background: var(--color-teacher-bg);
+}
+
+/* Supply Officer role theming */
+.role-supply-officer {
+  border-left: 4px solid var(--color-supply-officer);
+  background: linear-gradient(to right, var(--color-supply-officer-bg), transparent);
+}
+
+.role-supply-officer .card__header {
+  background: var(--color-supply-officer-bg);
+}
+
+/* District Administrator role theming */
+.role-district-admin {
+  border-left: 4px solid var(--color-district-admin);
+  background: linear-gradient(to right, var(--color-district-admin-bg), transparent);
+}
+
+.role-district-admin .card__header {
+  background: var(--color-district-admin-bg);
+}
+
+/* Dashboard layouts by role */
+.dashboard--principal {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--grid-gap);
+  padding: var(--desktop-padding);
+}
+
+.dashboard--teacher {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--grid-gap);
+  padding: var(--tablet-padding);
+}
+
+.dashboard--supply {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--grid-gap);
+  padding: var(--mobile-padding);
+}
+
+.dashboard--district {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--grid-gap-large);
+  padding: var(--desktop-padding);
+}
+
+/* Adaptive widget styling */
+.widget--role-adaptive {
+  @extend .component-educational;
+  
+  padding: var(--mobile-padding);
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+.widget--role-adaptive .widget__header {
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-secondary);
+}
+
+.widget--role-adaptive .widget__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* Permission indicators */
+.permission-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.permission-indicator--full-access {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.permission-indicator--limited-access {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.permission-indicator--no-access {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+/* Role identification badges */
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 16px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.role-badge--principal {
+  background: var(--color-principal-bg);
+  color: var(--color-principal);
+  border: 1px solid var(--color-principal);
+}
+
+.role-badge--teacher {
+  background: var(--color-teacher-bg);
+  color: var(--color-teacher);
+  border: 1px solid var(--color-teacher);
+}
+
+.role-badge--supply-officer {
+  background: var(--color-supply-officer-bg);
+  color: var(--color-supply-officer);
+  border: 1px solid var(--color-supply-officer);
+}
+
+.role-badge--district-admin {
+  background: var(--color-district-admin-bg);
+  color: var(--color-district-admin);
+  border: 1px solid var(--color-district-admin);
+}
+
+/* ===================================================================
+   ACCESSIBILITY COMPONENT SYSTEM - WCAG 2.1 AA COMPLIANCE
+   =================================================================== */
+
+/* Screen reader only content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Screen reader content that becomes visible when focused */
+.sr-only-focusable {
+  @extend .sr-only;
+}
+
+.sr-only-focusable:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0.5rem;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  background: var(--color-primary);
+  color: var(--text-inverse);
+  border-radius: var(--card-border-radius);
+  z-index: 1000;
+}
+
+/* Enhanced focus visibility for keyboard navigation */
+.focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.focus-visible:focus-visible {
+  outline-color: var(--border-focus);
+  box-shadow: var(--focus-shadow);
+}
+
+/* Container focus styling for form groups */
+.focus-within:focus-within {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+  border-radius: var(--card-border-radius);
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .high-contrast {
+    border: 2px solid var(--contrast-border);
+    color: var(--contrast-text);
+    background: var(--contrast-bg);
+  }
+  
+  .high-contrast .btn {
+    border: 2px solid currentColor;
+  }
+  
+  .high-contrast .form__input {
+    border: 2px solid var(--contrast-border);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .reduced-motion,
+  .reduced-motion *,
+  .reduced-motion *::before,
+  .reduced-motion *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Skip navigation link */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: var(--color-primary);
+  color: var(--text-inverse);
+  padding: 8px 16px;
+  text-decoration: none;
+  border-radius: var(--card-border-radius);
+  transition: top var(--transition-fast);
+  z-index: 1070;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 6px;
+}
+
+/* Accessibility landmarks */
+.landmark {
+  position: relative;
+}
+
+.landmark::before {
+  content: attr(aria-label);
+  position: absolute;
+  top: -1.5rem;
+  left: 0;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Live region for dynamic content announcements */
+.aria-live {
+  position: relative;
+}
+
+.aria-live--polite {
+  /* Screen readers will announce when convenient */
+}
+
+.aria-live--assertive {
+  /* Screen readers will interrupt current speech */
+}
+
+/* Touch target minimum size compliance */
+.touch-target {
+  min-height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+  touch-action: manipulation;
+  position: relative;
+}
+
+/* Touch feedback for better mobile interaction */
+.touch-target::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.1);
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s;
+  pointer-events: none;
+}
+
+.touch-target:active::after {
+  width: 200px;
+  height: 200px;
+}
+
+/* Text scaling support */
+.text-scale {
+  /* Support text scaling up to 200% zoom */
+  max-width: none;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  hyphens: auto;
+}
+
+/* ===================================================================
+   EDUCATIONAL STATUS INDICATOR SYSTEM
+   =================================================================== */
+
+/* Student status indicators */
+.status--enrolled {
+  background: var(--student-active-bg);
+  color: var(--student-active);
+  border: 1px solid var(--student-active);
+}
+
+.status--inactive {
+  background: var(--student-inactive-bg);
+  color: var(--student-inactive);
+  border: 1px solid var(--student-inactive);
+}
+
+.status--transferred {
+  background: var(--student-transferred-bg);
+  color: var(--student-transferred);
+  border: 1px solid var(--student-transferred);
+}
+
+.status--graduated {
+  background: var(--student-graduated-bg);
+  color: var(--student-graduated);
+  border: 1px solid var(--student-graduated);
+}
+
+/* Attendance indicators */
+.attendance--present {
+  background: var(--attendance-present-bg);
+  color: var(--attendance-present);
+  border: 1px solid var(--attendance-present);
+}
+
+.attendance--absent {
+  background: var(--attendance-absent-bg);
+  color: var(--attendance-absent);
+  border: 1px solid var(--attendance-absent);
+}
+
+.attendance--late {
+  background: var(--attendance-late-bg);
+  color: var(--attendance-late);
+  border: 1px solid var(--attendance-late);
+}
+
+.attendance--excused {
+  background: var(--attendance-excused-bg);
+  color: var(--attendance-excused);
+  border: 1px solid var(--attendance-excused);
+}
+
+/* Supply condition indicators */
+.condition--excellent {
+  background: var(--condition-excellent-bg);
+  color: var(--condition-excellent);
+  border: 1px solid var(--condition-excellent);
+}
+
+.condition--good {
+  background: var(--condition-good-bg);
+  color: var(--condition-good);
+  border: 1px solid var(--condition-good);
+}
+
+.condition--fair {
+  background: var(--condition-fair-bg);
+  color: var(--condition-fair);
+  border: 1px solid var(--condition-fair);
+}
+
+.condition--poor {
+  background: var(--condition-poor-bg);
+  color: var(--condition-poor);
+  border: 1px solid var(--condition-poor);
+}
+
+/* ===================================================================
+   RESPONSIVE DESIGN SYSTEM - MOBILE-FIRST APPROACH
+   =================================================================== */
+
+/* Mobile-first base styles (already applied above) */
+
+/* Tablet optimizations */
+@media (min-width: 768px) {
+  .component-base {
+    padding: var(--tablet-padding);
+  }
+  
+  .form {
+    padding: var(--tablet-padding);
+  }
+  
+  .card {
+    margin-bottom: var(--grid-gap);
+  }
+  
+  .table__cell {
+    padding: 16px;
+  }
+}
+
+/* Desktop enhancements */
+@media (min-width: 1024px) {
+  .component-base {
+    padding: var(--desktop-padding);
+  }
+  
+  .form {
+    max-width: 600px;
+    padding: var(--desktop-padding);
+  }
+  
+  .card {
+    margin-bottom: var(--grid-gap-large);
+  }
+  
+  .sidebar {
+    width: 320px;
+  }
+  
+  .modal--sm { width: 500px; }
+  .modal--md { width: 700px; }
+  .modal--lg { width: 900px; }
+  .modal--xl { width: 1200px; }
+}
+
+/* Large desktop optimizations */
+@media (min-width: 1440px) {
+  .dashboard--principal,
+  .dashboard--district {
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  }
+}
+
+/* Print optimizations */
+@media print {
+  .component-base {
+    color: var(--print-text);
+    background: var(--print-bg);
+    box-shadow: none;
+  }
+  
+  .card {
+    border: 1px solid var(--print-border);
+    break-inside: avoid;
+    margin-bottom: 1rem;
+  }
+  
+  .btn,
+  .nav,
+  .modal,
+  .toast,
+  .pwa-install {
+    display: none;
+  }
+  
+  .table {
+    font-size: 0.875rem;
+  }
+  
+  .table__cell {
+    padding: 8px;
+  }
+}
+
+/* ===================================================================
+   UTILITY CLASSES AND COMPONENT MODIFIERS
+   =================================================================== */
+
+/* Spacing utilities */
+.m-0 { margin: 0; }
+.m-1 { margin: 0.25rem; }
+.m-2 { margin: 0.5rem; }
+.m-3 { margin: 0.75rem; }
+.m-4 { margin: 1rem; }
+
+.p-0 { padding: 0; }
+.p-1 { padding: 0.25rem; }
+.p-2 { padding: 0.5rem; }
+.p-3 { padding: 0.75rem; }
+.p-4 { padding: 1rem; }
+
+/* Display utilities */
+.d-none { display: none; }
+.d-flex { display: flex; }
+.d-grid { display: grid; }
+.d-block { display: block; }
+.d-inline { display: inline; }
+.d-inline-block { display: inline-block; }
+
+/* Flexbox utilities */
+.flex-row { flex-direction: row; }
+.flex-column { flex-direction: column; }
+.justify-start { justify-content: flex-start; }
+.justify-center { justify-content: center; }
+.justify-end { justify-content: flex-end; }
+.justify-between { justify-content: space-between; }
+.align-start { align-items: flex-start; }
+.align-center { align-items: center; }
+.align-end { align-items: flex-end; }
+
+/* Text utilities */
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-success { color: var(--color-success); }
+.text-warning { color: var(--color-warning); }
+.text-error { color: var(--color-error); }
+
+/* Background utilities */
+.bg-primary { background: var(--bg-primary); }
+.bg-secondary { background: var(--bg-secondary); }
+.bg-tertiary { background: var(--bg-tertiary); }
+
+/* Border utilities */
+.border { border: 1px solid var(--border-primary); }
+.border-top { border-top: 1px solid var(--border-primary); }
+.border-bottom { border-bottom: 1px solid var(--border-primary); }
+.border-left { border-left: 1px solid var(--border-primary); }
+.border-right { border-right: 1px solid var(--border-primary); }
+.border-none { border: none; }
+
+/* Rounded corners */
+.rounded { border-radius: var(--card-border-radius); }
+.rounded-sm { border-radius: 4px; }
+.rounded-lg { border-radius: 12px; }
+.rounded-full { border-radius: 50%; }
+
+/* Shadow utilities */
+.shadow { box-shadow: var(--card-shadow); }
+.shadow-hover { box-shadow: var(--card-shadow-hover); }
+.shadow-none { box-shadow: none; }
+
+/* Width utilities */
+.w-full { width: 100%; }
+.w-auto { width: auto; }
+.w-fit { width: fit-content; }
+
+/* Height utilities */
+.h-full { height: 100%; }
+.h-auto { height: auto; }
+.h-fit { height: fit-content; }
+
+/* Position utilities */
+.relative { position: relative; }
+.absolute { position: absolute; }
+.fixed { position: fixed; }
+.sticky { position: sticky; }
+
+/* Overflow utilities */
+.overflow-hidden { overflow: hidden; }
+.overflow-auto { overflow: auto; }
+.overflow-scroll { overflow: scroll; }
+
+/* Cursor utilities */
+.cursor-pointer { cursor: pointer; }
+.cursor-default { cursor: default; }
+.cursor-not-allowed { cursor: not-allowed; }
+
+/* User select utilities */
+.select-none { user-select: none; }
+.select-text { user-select: text; }
+.select-all { user-select: all; }
+
+/*
+ * END OF COMPREHENSIVE COMPONENT LIBRARY
+ * 
+ * This component system provides complete coverage for the School Management System PWA with:
+ * 
+ * 1. Educational Context Features:
+ *    - Card-based information architecture for students, staff, and supplies
+ *    - Role-based visual theming for Principal, Teacher, Supply Officer, District Admin
+ *    - Educational status indicators and attendance tracking components
+ * 
+ * 2. PWA-Specific Features:
+ *    - Offline-first visual patterns with sync status indicators
+ *    - Installation prompts and standalone mode optimization
+ *    - Network connectivity awareness and offline operation feedback
+ * 
+ * 3. Accessibility Compliance:
+ *    - WCAG 2.1 AA compliant with screen reader support
+ *    - Keyboard navigation and focus management
+ *    - High contrast mode and reduced motion support
+ *    - 44px minimum touch targets for inclusive access
+ * 
+ * 4. Mobile-First Responsive Design:
+ *    - Touch-friendly interactions optimized for educational devices
+ *    - Tablet and desktop enhancements for administrative workflows
+ *    - Print-friendly styling for educational reports and documentation
+ * 
+ * 5. Performance Optimizations:
+ *    - GPU-accelerated animations and transforms
+ *    - Efficient CSS selectors and minimal layout recalculations
+ *    - Educational device compatibility with low-resource optimization
+ * 
+ * Usage: Import this file into your main application CSS or use individual
+ * component classes as needed. All components are designed to work together
+ * as a cohesive design system while supporting standalone usage.
+ */

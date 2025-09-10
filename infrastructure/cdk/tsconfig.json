@@ -1,0 +1,102 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "commonjs",
+    "lib": ["es2022", "dom"],
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "outDir": "./dist",
+    "rootDir": "./",
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "strictFunctionTypes": true,
+    "strictBindCallApply": true,
+    "strictPropertyInitialization": true,
+    "noImplicitThis": true,
+    "alwaysStrict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": false,
+    "allowUnusedLabels": false,
+    "allowUnreachableCode": false,
+    "moduleResolution": "node",
+    "baseUrl": "./",
+    "paths": {
+      "@aws-cdk/*": ["../node_modules/aws-cdk-lib/*"],
+      "@lib/*": ["./lib/*"],
+      "@bin/*": ["./bin/*"],
+      "@test/*": ["./test/*"],
+      "@types/*": ["./types/*"],
+      "@config/*": ["../../src/web/src/constants/*"],
+      "@educational/*": ["./lib/constructs/educational/*"],
+      "@security/*": ["./lib/constructs/security/*"],
+      "@monitoring/*": ["./lib/constructs/monitoring/*"],
+      "@compliance/*": ["./lib/constructs/compliance/*"]
+    },
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "preserveSymlinks": true,
+    "allowJs": false,
+    "checkJs": false,
+    "maxNodeModuleJsDepth": 2,
+    "importHelpers": true,
+    "importsNotUsedAsValues": "error",
+    "downlevelIteration": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "removeComments": false,
+    "preserveConstEnums": true,
+    "incremental": true,
+    "composite": false,
+    "tsBuildInfoFile": "./.tsbuildinfo",
+    "typeRoots": [
+      "../node_modules/@types",
+      "./types",
+      "./node_modules/@types"
+    ],
+    "types": [
+      "node",
+      "jest"
+    ]
+  },
+  "include": [
+    "bin/**/*.ts",
+    "lib/**/*.ts",
+    "test/**/*.ts",
+    "types/**/*.d.ts"
+  ],
+  "exclude": [
+    "../node_modules",
+    "cdk.out",
+    "dist",
+    "coverage",
+    "**/*.d.ts",
+    "**/*.js",
+    "**/*.js.map"
+  ],
+  "ts-node": {
+    "preferTsExts": true,
+    "logError": true,
+    "transpileOnly": false,
+    "typeCheck": true,
+    "compilerOptions": {
+      "module": "commonjs",
+      "target": "es2022",
+      "moduleResolution": "node",
+      "allowSyntheticDefaultImports": true,
+      "esModuleInterop": true
+    }
+  }
+}

@@ -1,0 +1,547 @@
+# School Management System - Web Crawler Directives
+# Educational Data Privacy Protection with FERPA/COPPA Compliance
+# Progressive Web Application SEO Optimization and Security Control
+# Generated for educational institutions requiring comprehensive privacy protection
+
+# ============================================================================
+# UNIVERSAL CRAWLER RESTRICTIONS - FERPA/COPPA COMPLIANCE
+# ============================================================================
+
+# Block all crawlers from sensitive educational data areas
+User-agent: *
+Crawl-delay: 10
+
+# FERPA Protected Areas - Student Information Systems
+Disallow: /api/students/*
+Disallow: /api/enrollment/*
+Disallow: /api/academic-records/*
+Disallow: /api/grades/*
+Disallow: /api/attendance/*
+Disallow: /api/student-photos/*
+Disallow: /api/student-documents/*
+Disallow: /dashboard/students/*
+Disallow: /reports/student-data/*
+Disallow: /reports/academic-performance/*
+Disallow: /students/profiles/*
+Disallow: /students/records/*
+Disallow: /attendance/*
+Disallow: /grades/*
+Disallow: /enrollment/*
+
+# FERPA Protected Areas - Staff Information Systems
+Disallow: /api/staff/*
+Disallow: /api/staff-performance/*
+Disallow: /api/payroll/*
+Disallow: /api/hr/*
+Disallow: /dashboard/staff/*
+Disallow: /reports/staff-performance/*
+Disallow: /reports/payroll/*
+Disallow: /staff/profiles/*
+Disallow: /staff/personnel/*
+Disallow: /hr/*
+
+# FERPA Protected Areas - Administrative Functions
+Disallow: /api/auth/*
+Disallow: /api/authentication/*
+Disallow: /api/authorization/*
+Disallow: /admin/*
+Disallow: /administration/*
+Disallow: /settings/*
+Disallow: /configuration/*
+Disallow: /api/sync/*
+Disallow: /api/synchronization/*
+Disallow: /api/audit/*
+Disallow: /api/logs/*
+Disallow: /dashboard/admin/*
+Disallow: /dashboard/principal/*
+Disallow: /dashboard/superintendent/*
+
+# COPPA Protected Areas - Children's Privacy Under 13
+Disallow: /api/students/under-13/*
+Disallow: /api/minors/*
+Disallow: /api/children/*
+Disallow: /photos/students/*
+Disallow: /images/students/*
+Disallow: /documents/student-files/*
+Disallow: /files/student-documents/*
+Disallow: /api/parental-consent/*
+Disallow: /api/parent-permissions/*
+Disallow: /parental-controls/*
+Disallow: /student-photos/*
+Disallow: /student-images/*
+
+# COPPA Protected Areas - Communication Systems
+Disallow: /api/notifications/*
+Disallow: /api/messages/*
+Disallow: /api/communications/*
+Disallow: /api/parent-messages/*
+Disallow: /api/student-communications/*
+Disallow: /messaging/*
+Disallow: /communications/*
+Disallow: /reports/family-data/*
+Disallow: /reports/parent-information/*
+Disallow: /family-portal/*
+
+# Internal API Endpoints - Complete Protection
+Disallow: /api/*
+Disallow: /rest/*
+Disallow: /graphql/*
+Disallow: /ws/*
+Disallow: /websocket/*
+Disallow: /socket/*
+Disallow: /internal/*
+Disallow: /private/*
+
+# Dashboard and Application Interfaces
+Disallow: /dashboard/*
+Disallow: /app/*
+Disallow: /application/*
+Disallow: /interface/*
+Disallow: /portal/*
+
+# Authentication and Session Management
+Disallow: /login/*
+Disallow: /logout/*
+Disallow: /signin/*
+Disallow: /signout/*
+Disallow: /auth/*
+Disallow: /authentication/*
+Disallow: /session/*
+Disallow: /oauth/*
+Disallow: /sso/*
+
+# Data Export and Import Functions
+Disallow: /export/*
+Disallow: /import/*
+Disallow: /backup/*
+Disallow: /restore/*
+Disallow: /download/*
+Disallow: /uploads/*
+Disallow: /files/*
+
+# Reporting and Analytics
+Disallow: /reports/*
+Disallow: /analytics/*
+Disallow: /statistics/*
+Disallow: /metrics/*
+Disallow: /insights/*
+
+# Supply Management - Internal Operations
+Disallow: /supplies/internal/*
+Disallow: /inventory/management/*
+Disallow: /procurement/internal/*
+
+# Infrastructure Management
+Disallow: /infrastructure/management/*
+Disallow: /facilities/internal/*
+Disallow: /maintenance/records/*
+
+# Testing and Development Environments
+Disallow: /test/*
+Disallow: /dev/*
+Disallow: /development/*
+Disallow: /staging/*
+Disallow: /beta/*
+Disallow: /alpha/*
+Disallow: /preview/*
+
+# Service Worker and PWA Internal Files
+Disallow: /service-worker.js
+Disallow: /sw.js
+Disallow: /workbox-*
+Disallow: /precache-manifest.*
+Disallow: /asset-manifest.json
+
+# Temporary and Cache Directories
+Disallow: /tmp/*
+Disallow: /temp/*
+Disallow: /cache/*
+Disallow: /logs/*
+
+# Security and Vulnerability Paths
+Disallow: /.well-known/
+Disallow: /security.txt
+Disallow: /.env
+Disallow: /config/*
+Disallow: /.git/*
+Disallow: /node_modules/*
+
+# ============================================================================
+# ALLOWED PUBLIC CONTENT - INSTITUTIONAL VISIBILITY
+# ============================================================================
+
+# Main Application Entry Points - Public Access
+Allow: /
+Allow: /index.html
+Allow: /home
+Allow: /main
+
+# Institutional Information - Public Visibility
+Allow: /about
+Allow: /about-us
+Allow: /school-information
+Allow: /contact
+Allow: /contact-us
+Allow: /location
+Allow: /directions
+
+# Public Announcements - Community Engagement
+Allow: /public-announcements
+Allow: /announcements
+Allow: /news
+Allow: /updates
+Allow: /notices
+Allow: /events
+
+# Educational Resources - Public Access
+Allow: /docs/public/*
+Allow: /documentation/public/*
+Allow: /resources/public/*
+Allow: /materials/public/*
+
+# Help and Support Documentation
+Allow: /help/*
+Allow: /support/*
+Allow: /faq/*
+Allow: /documentation/help/*
+Allow: /user-guide/*
+
+# Accessibility Resources - Compliance Verification
+Allow: /accessibility/*
+Allow: /accessibility-statement
+Allow: /wcag-compliance
+Allow: /ada-compliance
+Allow: /accessibility-policy
+
+# PWA Manifest and Essential Assets
+Allow: /manifest.json
+Allow: /browserconfig.xml
+Allow: /favicon.ico
+Allow: /apple-touch-icon.png
+Allow: /logo192.png
+Allow: /logo512.png
+
+# PWA Icons and Branding Assets
+Allow: /icons/*
+Allow: /images/logo/*
+Allow: /images/branding/*
+Allow: /logos/*
+
+# Static Assets - Performance Optimization
+Allow: /static/css/*
+Allow: /static/js/*
+Allow: /static/media/*
+Allow: /assets/css/*
+Allow: /assets/js/*
+Allow: /css/*
+Allow: /js/*
+
+# Public Images and Media
+Allow: /images/public/*
+Allow: /media/public/*
+Allow: /assets/public/*
+
+# Legal and Compliance Documents
+Allow: /privacy-policy
+Allow: /terms-of-service
+Allow: /data-protection-policy
+Allow: /cookie-policy
+Allow: /legal/*
+
+# ============================================================================
+# SEARCH ENGINE SPECIFIC CONFIGURATIONS
+# ============================================================================
+
+# Google Search Bot - Enhanced Crawl Delay for Educational Server Protection
+User-agent: Googlebot
+Crawl-delay: 10
+Disallow: /api/*
+Disallow: /dashboard/*
+Disallow: /admin/*
+Disallow: /reports/*
+Disallow: /students/*
+Disallow: /staff/*
+Allow: /
+Allow: /about
+Allow: /contact
+Allow: /public-announcements
+Allow: /help/*
+Allow: /accessibility/*
+Allow: /manifest.json
+Allow: /icons/*
+
+# Bing Search Bot - Conservative Crawl Settings
+User-agent: Bingbot
+Crawl-delay: 15
+Disallow: /api/*
+Disallow: /dashboard/*
+Disallow: /admin/*
+Disallow: /reports/*
+Disallow: /students/*
+Disallow: /staff/*
+Allow: /
+Allow: /about
+Allow: /contact
+Allow: /public-announcements
+Allow: /accessibility/*
+
+# ============================================================================
+# SOCIAL MEDIA CRAWLER CONFIGURATIONS
+# ============================================================================
+
+# Facebook External Hit - Limited Public Content
+User-agent: facebookexternalhit
+Crawl-delay: 20
+Disallow: /api/*
+Disallow: /dashboard/*
+Disallow: /admin/*
+Disallow: /students/*
+Disallow: /staff/*
+Allow: /
+Allow: /public-announcements
+Allow: /about
+
+# LinkedIn Bot - Professional Network Integration
+User-agent: LinkedInBot
+Crawl-delay: 20
+Disallow: /api/*
+Disallow: /dashboard/*
+Disallow: /admin/*
+Disallow: /students/*
+Disallow: /staff/*
+Allow: /
+Allow: /about
+Allow: /contact
+
+# Twitter Bot - Social Media Integration
+User-agent: Twitterbot
+Crawl-delay: 20
+Disallow: /api/*
+Disallow: /dashboard/*
+Disallow: /admin/*
+Disallow: /students/*
+Disallow: /staff/*
+Allow: /
+Allow: /public-announcements
+
+# ============================================================================
+# SECURITY SCANNER BLOCKING - COMPREHENSIVE PROTECTION
+# ============================================================================
+
+# Block All Security Vulnerability Scanners
+User-agent: *scanner*
+Disallow: /
+
+User-agent: *Scanner*
+Disallow: /
+
+User-agent: *SCANNER*
+Disallow: /
+
+# Block Penetration Testing Tools
+User-agent: *pentest*
+Disallow: /
+
+User-agent: *Pentest*
+Disallow: /
+
+User-agent: *PENTEST*
+Disallow: /
+
+# Block Common Security Testing User Agents
+User-agent: Nmap
+Disallow: /
+
+User-agent: sqlmap
+Disallow: /
+
+User-agent: Nikto
+Disallow: /
+
+User-agent: OpenVAS
+Disallow: /
+
+User-agent: Nessus
+Disallow: /
+
+User-agent: Metasploit
+Disallow: /
+
+User-agent: Burp
+Disallow: /
+
+User-agent: OWASP
+Disallow: /
+
+User-agent: Qualys
+Disallow: /
+
+User-agent: Rapid7
+Disallow: /
+
+# Block Web Application Vulnerability Scanners
+User-agent: *vuln*
+Disallow: /
+
+User-agent: *security*
+Disallow: /
+
+User-agent: *audit*
+Disallow: /
+
+# ============================================================================
+# MALICIOUS BOT PROTECTION
+# ============================================================================
+
+# Block Data Scrapers and Harvesters
+User-agent: *scraper*
+Disallow: /
+
+User-agent: *harvester*
+Disallow: /
+
+User-agent: *crawler*
+Disallow: /
+
+User-agent: *spider*
+Disallow: /
+
+User-agent: *bot*
+Crawl-delay: 30
+Disallow: /api/*
+Disallow: /dashboard/*
+Disallow: /admin/*
+Disallow: /students/*
+Disallow: /staff/*
+
+# Block SEO and Marketing Bots
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: BLEXBot
+Disallow: /
+
+# Block Archive and Wayback Machine
+User-agent: ia_archiver
+Disallow: /
+
+User-agent: archive.org_bot
+Disallow: /
+
+User-agent: Wayback
+Disallow: /
+
+# ============================================================================
+# EDUCATIONAL CONTENT MANAGEMENT SYSTEM SPECIFIC RULES
+# ============================================================================
+
+# Block Educational Data Mining Attempts
+User-agent: *research*
+Disallow: /students/*
+Disallow: /staff/*
+Disallow: /reports/*
+Allow: /about
+Allow: /public-announcements
+
+User-agent: *academic*
+Disallow: /students/*
+Disallow: /staff/*
+Disallow: /reports/*
+Allow: /about
+Allow: /public-announcements
+
+# Block Learning Analytics Crawlers
+User-agent: *analytics*
+Disallow: /students/*
+Disallow: /reports/*
+Disallow: /dashboard/*
+
+# ============================================================================
+# PWA AND MOBILE APP INDEXING RULES
+# ============================================================================
+
+# Apple App Site Association - Limited Access
+User-agent: Applebot
+Crawl-delay: 15
+Disallow: /api/*
+Disallow: /dashboard/*
+Disallow: /students/*
+Disallow: /staff/*
+Allow: /
+Allow: /manifest.json
+Allow: /apple-app-site-association
+
+# Google Mobile App Verification
+User-agent: Google-Mobile-Apps
+Crawl-delay: 10
+Disallow: /api/*
+Disallow: /dashboard/*
+Disallow: /students/*
+Disallow: /staff/*
+Allow: /manifest.json
+Allow: /.well-known/assetlinks.json
+
+# ============================================================================
+# COMPLIANCE AND LEGAL PROTECTION
+# ============================================================================
+
+# FERPA Compliance Verification - Educational Record Protection
+# Any attempt to access student records, grades, attendance, or educational data
+# is strictly prohibited and will result in automatic blocking and legal action
+
+# COPPA Compliance Enforcement - Children's Privacy Protection
+# Access to any data related to children under 13 is strictly forbidden
+# Parental consent systems and child communication interfaces are protected
+
+# Educational Institution Security Notice
+# This system contains confidential educational records protected under FERPA
+# Unauthorized access, data mining, or scraping is prohibited by federal law
+# All access attempts are logged and monitored for compliance violations
+
+# ============================================================================
+# SITEMAP REFERENCES - APPROVED PUBLIC CONTENT DISCOVERY
+# ============================================================================
+
+# Primary Sitemap for Public Educational Content
+Sitemap: https://schoolmanagement.example.com/sitemap.xml
+
+# Public Resources Sitemap for Help Documentation
+Sitemap: https://schoolmanagement.example.com/public-sitemap.xml
+
+# Accessibility Compliance Sitemap for WCAG Verification
+Sitemap: https://schoolmanagement.example.com/accessibility-sitemap.xml
+
+# Educational Institution Information Sitemap
+Sitemap: https://schoolmanagement.example.com/institution-sitemap.xml
+
+# ============================================================================
+# ADDITIONAL SECURITY MEASURES
+# ============================================================================
+
+# Rate Limiting Notice for High-Volume Crawlers
+# Educational servers require protection from excessive crawling
+# Crawl delays are enforced to prevent service disruption
+# Violations may result in IP blocking and legal action
+
+# Privacy Protection Statement
+# This educational system prioritizes student privacy and data protection
+# All crawler activity is monitored for FERPA/COPPA compliance
+# Educational data access is strictly controlled and audited
+
+# Progressive Web Application Notice
+# This PWA operates with offline-first architecture
+# Service workers and cached content are protected from crawler access
+# Application functionality requires user authentication and authorization
+
+# ============================================================================
+# END OF ROBOTS.TXT - EDUCATIONAL DATA PROTECTION COMPLETE
+# ============================================================================

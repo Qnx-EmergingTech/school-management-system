@@ -1,0 +1,909 @@
+{
+  "auth": {
+    "schoolauth": {
+      "service": "Cognito",
+      "providerPlugin": "@aws-amplify/amplify-category-auth",
+      "dependsOn": [],
+      "customAuth": false,
+      "frontendAuthConfig": {
+        "socialProviders": [],
+        "usernameAttributes": ["email"],
+        "signupAttributes": ["email", "given_name", "family_name"],
+        "passwordProtectionSettings": {
+          "passwordPolicyMinLength": 12,
+          "passwordPolicyCharacters": [
+            "REQUIRES_LOWERCASE",
+            "REQUIRES_UPPERCASE",
+            "REQUIRES_NUMBERS",
+            "REQUIRES_SYMBOLS"
+          ]
+        },
+        "mfaConfiguration": "OPTIONAL",
+        "mfaTypes": ["SMS", "TOTP"],
+        "verificationMechanisms": ["email"]
+      },
+      "providerMetadata": {
+        "Type": "AWS::Cognito::UserPool",
+        "Properties": {
+          "UserPoolName": "schoolmanagementsystem_userpool",
+          "AutoVerifiedAttributes": ["email"],
+          "MfaConfiguration": "OPTIONAL",
+          "EnabledMfas": ["SMS_MFA", "SOFTWARE_TOKEN_MFA"],
+          "Schema": [
+            {
+              "Name": "email",
+              "AttributeDataType": "String",
+              "Mutable": true,
+              "Required": true
+            },
+            {
+              "Name": "given_name",
+              "AttributeDataType": "String",
+              "Mutable": true,
+              "Required": true
+            },
+            {
+              "Name": "family_name",
+              "AttributeDataType": "String",
+              "Mutable": true,
+              "Required": true
+            },
+            {
+              "Name": "custom:role",
+              "AttributeDataType": "String",
+              "Mutable": true,
+              "Required": false
+            },
+            {
+              "Name": "custom:school_id",
+              "AttributeDataType": "String",
+              "Mutable": true,
+              "Required": false
+            },
+            {
+              "Name": "custom:district_id",
+              "AttributeDataType": "String",
+              "Mutable": true,
+              "Required": false
+            }
+          ],
+          "Policies": {
+            "PasswordPolicy": {
+              "MinimumLength": 12,
+              "RequireUppercase": true,
+              "RequireLowercase": true,
+              "RequireNumbers": true,
+              "RequireSymbols": true,
+              "TemporaryPasswordValidityDays": 7
+            }
+          },
+          "DeviceConfiguration": {
+            "ChallengeRequiredOnNewDevice": true,
+            "DeviceOnlyRememberedOnUserPrompt": false
+          },
+          "EmailVerificationMessage": "Welcome to School Management System. Your verification code is {####}",
+          "EmailVerificationSubject": "School Management System - Verify your email",
+          "SmsVerificationMessage": "Your School Management System verification code is {####}",
+          "UserPoolTags": {
+            "Project": "SchoolManagementSystem",
+            "Environment": "{env}",
+            "Compliance": "FERPA-COPPA",
+            "Purpose": "Educational"
+          }
+        }
+      },
+      "userPoolGroups": {
+        "DistrictAdmins": {
+          "Description": "District and national level administrators with full system access",
+          "Precedence": 1,
+          "RoleArn": "arn:aws:iam::{account-id}:role/DistrictAdminRole"
+        },
+        "Principals": {
+          "Description": "School principals with school-wide management access",
+          "Precedence": 2,
+          "RoleArn": "arn:aws:iam::{account-id}:role/PrincipalRole"
+        },
+        "Teachers": {
+          "Description": "Teaching staff with class and student management access",
+          "Precedence": 3,
+          "RoleArn": "arn:aws:iam::{account-id}:role/TeacherRole"
+        },
+        "SupplyOfficers": {
+          "Description": "Supply chain and inventory management staff",
+          "Precedence": 4,
+          "RoleArn": "arn:aws:iam::{account-id}:role/SupplyOfficerRole"
+        }
+      },
+      "identityPoolConfig": {
+        "allowUnauthenticatedIdentities": false,
+        "cognitoIdentityProviders": [
+          {
+            "ClientId": "{cognito-user-pool-client-id}",
+            "ProviderName": "{cognito-user-pool-provider-name}"
+          }
+        ],
+        "identityPoolTags": {
+          "Project": "SchoolManagementSystem",
+          "Environment": "{env}",
+          "Compliance": "FERPA-COPPA"
+        }
+      },
+      "lambdaTriggers": {
+        "PreSignUp": "arn:aws:lambda:{region}:{account-id}:function:preSignUpTrigger",
+        "PostConfirmation": "arn:aws:lambda:{region}:{account-id}:function:postConfirmationTrigger",
+        "PreAuthentication": "arn:aws:lambda:{region}:{account-id}:function:preAuthTrigger"
+      }
+    }
+  },
+  "storage": {
+    "schoolstorage": {
+      "service": "S3",
+      "providerPlugin": "@aws-amplify/amplify-category-storage",
+      "dependsOn": [
+        {
+          "category": "auth",
+          "resourceName": "schoolauth",
+          "attributes": ["UserPoolId", "IdentityPoolId"]
+        }
+      ],
+      "bucketName": "schoolmanagementsystem-storage-{env}-{random}",
+      "region": "us-east-1",
+      "storageAccess": {
+        "auth": {
+          "permissions": {
+            "DistrictAdmins": ["CREATE", "READ", "UPDATE", "DELETE"],
+            "Principals": ["CREATE", "READ", "UPDATE", "DELETE"],
+            "Teachers": ["CREATE", "READ", "UPDATE"],
+            "SupplyOfficers": ["CREATE", "READ", "UPDATE"]
+          }
+        },
+        "guest": {
+          "permissions": []
+        }
+      },
+      "bucketConfiguration": {
+        "versioning": {
+          "Status": "Enabled"
+        },
+        "encryption": {
+          "SSEAlgorithm": "AES256",
+          "KMSMasterKeyID": "alias/aws/s3"
+        },
+        "publicAccessBlock": {
+          "BlockPublicAcls": true,
+          "IgnorePublicAcls": true,
+          "BlockPublicPolicy": true,
+          "RestrictPublicBuckets": true
+        },
+        "lifecycleConfiguration": {
+          "Rules": [
+            {
+              "ID": "DeleteOldVersions",
+              "Status": "Enabled",
+              "NoncurrentVersionExpirationInDays": 30
+            },
+            {
+              "ID": "ArchiveOldData",
+              "Status": "Enabled",
+              "Transitions": [
+                {
+                  "Days": 30,
+                  "StorageClass": "STANDARD_IA"
+                },
+                {
+                  "Days": 90,
+                  "StorageClass": "GLACIER"
+                },
+                {
+                  "Days": 2555,
+                  "StorageClass": "DEEP_ARCHIVE"
+                }
+              ]
+            }
+          ]
+        },
+        "corsConfiguration": {
+          "CorsRules": [
+            {
+              "AllowedOrigins": ["*"],
+              "AllowedMethods": ["GET", "POST", "PUT", "DELETE", "HEAD"],
+              "AllowedHeaders": ["*"],
+              "MaxAgeSeconds": 3000
+            }
+          ]
+        },
+        "tags": {
+          "Project": "SchoolManagementSystem",
+          "Environment": "{env}",
+          "Compliance": "FERPA-COPPA",
+          "DataClassification": "Educational"
+        }
+      },
+      "folders": {
+        "public": {
+          "path": "public/",
+          "access": "public",
+          "description": "Publicly accessible files like school logos and general documents"
+        },
+        "protected": {
+          "path": "protected/{identity_id}/",
+          "access": "protected",
+          "description": "User-specific protected files accessible only to the owner"
+        },
+        "private": {
+          "path": "private/{identity_id}/",
+          "access": "private",
+          "description": "Private user files with strict access control"
+        },
+        "student_photos": {
+          "path": "protected/students/photos/",
+          "access": "protected",
+          "description": "Student profile photographs with privacy protection"
+        },
+        "infrastructure_photos": {
+          "path": "protected/infrastructure/photos/",
+          "access": "protected",
+          "description": "Infrastructure condition assessment photographs"
+        },
+        "supply_photos": {
+          "path": "protected/supplies/photos/",
+          "access": "protected",
+          "description": "Supply and asset documentation photographs"
+        },
+        "reports": {
+          "path": "protected/reports/",
+          "access": "protected",
+          "description": "Generated reports and export files"
+        },
+        "backups": {
+          "path": "private/backups/",
+          "access": "private",
+          "description": "System backups and data exports"
+        }
+      }
+    }
+  },
+  "api": {
+    "schoolapi": {
+      "service": "AppSync",
+      "providerPlugin": "@aws-amplify/amplify-category-api",
+      "output": {
+        "authConfig": {
+          "defaultAuthentication": {
+            "authenticationType": "AMAZON_COGNITO_USER_POOLS",
+            "userPoolConfig": {
+              "userPoolId": "authschoolauth"
+            }
+          },
+          "additionalAuthenticationProviders": [
+            {
+              "authenticationType": "API_KEY",
+              "apiKeyConfig": {
+                "description": "API Key for development and testing",
+                "apiKeyExpirationDays": 365
+              }
+            }
+          ]
+        }
+      },
+      "dependsOn": [
+        {
+          "category": "auth",
+          "resourceName": "schoolauth",
+          "attributes": ["UserPoolId"]
+        }
+      ],
+      "graphqlSchema": "schema.graphql",
+      "resolvers": {
+        "Student": {
+          "listStudents": {
+            "type": "Query",
+            "field": "listStudents",
+            "dataSource": "StudentTable",
+            "authRoles": ["PRINCIPAL", "TEACHER", "DISTRICT_ADMIN"]
+          },
+          "getStudent": {
+            "type": "Query",
+            "field": "getStudent",
+            "dataSource": "StudentTable",
+            "authRoles": ["PRINCIPAL", "TEACHER", "DISTRICT_ADMIN"]
+          },
+          "createStudent": {
+            "type": "Mutation",
+            "field": "createStudent",
+            "dataSource": "StudentTable",
+            "authRoles": ["PRINCIPAL", "DISTRICT_ADMIN"]
+          },
+          "updateStudent": {
+            "type": "Mutation",
+            "field": "updateStudent",
+            "dataSource": "StudentTable",
+            "authRoles": ["PRINCIPAL", "TEACHER", "DISTRICT_ADMIN"]
+          },
+          "deleteStudent": {
+            "type": "Mutation",
+            "field": "deleteStudent",
+            "dataSource": "StudentTable",
+            "authRoles": ["PRINCIPAL", "DISTRICT_ADMIN"]
+          }
+        },
+        "Staff": {
+          "listStaff": {
+            "type": "Query",
+            "field": "listStaff",
+            "dataSource": "StaffTable",
+            "authRoles": ["PRINCIPAL", "DISTRICT_ADMIN"]
+          },
+          "createStaff": {
+            "type": "Mutation",
+            "field": "createStaff",
+            "dataSource": "StaffTable",
+            "authRoles": ["PRINCIPAL", "DISTRICT_ADMIN"]
+          }
+        },
+        "Supply": {
+          "listSupplies": {
+            "type": "Query",
+            "field": "listSupplies",
+            "dataSource": "SupplyTable",
+            "authRoles": ["SUPPLY_OFFICER", "PRINCIPAL", "DISTRICT_ADMIN"]
+          },
+          "allocateSupply": {
+            "type": "Mutation",
+            "field": "allocateSupply",
+            "dataSource": "SupplyTable",
+            "authRoles": ["SUPPLY_OFFICER", "PRINCIPAL", "DISTRICT_ADMIN"]
+          }
+        },
+        "Infrastructure": {
+          "listFacilities": {
+            "type": "Query",
+            "field": "listFacilities",
+            "dataSource": "InfrastructureTable",
+            "authRoles": ["PRINCIPAL", "SUPPLY_OFFICER", "DISTRICT_ADMIN"]
+          },
+          "updateFacilityCondition": {
+            "type": "Mutation",
+            "field": "updateFacilityCondition",
+            "dataSource": "InfrastructureTable",
+            "authRoles": ["PRINCIPAL", "SUPPLY_OFFICER", "DISTRICT_ADMIN"]
+          }
+        },
+        "Attendance": {
+          "recordAttendance": {
+            "type": "Mutation",
+            "field": "recordAttendance",
+            "dataSource": "AttendanceTable",
+            "authRoles": ["TEACHER", "PRINCIPAL", "DISTRICT_ADMIN"]
+          },
+          "getAttendanceReport": {
+            "type": "Query",
+            "field": "getAttendanceReport",
+            "dataSource": "AttendanceTable",
+            "authRoles": ["TEACHER", "PRINCIPAL", "DISTRICT_ADMIN"]
+          }
+        }
+      },
+      "dataSources": {
+        "StudentTable": {
+          "type": "AMAZON_DYNAMODB",
+          "config": {
+            "tableName": "Student-{api_id}-{env}",
+            "region": "us-east-1"
+          }
+        },
+        "StaffTable": {
+          "type": "AMAZON_DYNAMODB",
+          "config": {
+            "tableName": "Staff-{api_id}-{env}",
+            "region": "us-east-1"
+          }
+        },
+        "SupplyTable": {
+          "type": "AMAZON_DYNAMODB",
+          "config": {
+            "tableName": "Supply-{api_id}-{env}",
+            "region": "us-east-1"
+          }
+        },
+        "InfrastructureTable": {
+          "type": "AMAZON_DYNAMODB",
+          "config": {
+            "tableName": "Infrastructure-{api_id}-{env}",
+            "region": "us-east-1"
+          }
+        },
+        "AttendanceTable": {
+          "type": "AMAZON_DYNAMODB",
+          "config": {
+            "tableName": "Attendance-{api_id}-{env}",
+            "region": "us-east-1"
+          }
+        }
+      },
+      "customResources": [
+        {
+          "type": "AWS::DynamoDB::Table",
+          "properties": {
+            "TableName": "AuditLog-{api_id}-{env}",
+            "BillingMode": "PAY_PER_REQUEST",
+            "AttributeDefinitions": [
+              {
+                "AttributeName": "id",
+                "AttributeType": "S"
+              },
+              {
+                "AttributeName": "timestamp",
+                "AttributeType": "S"
+              }
+            ],
+            "KeySchema": [
+              {
+                "AttributeName": "id",
+                "KeyType": "HASH"
+              },
+              {
+                "AttributeName": "timestamp",
+                "KeyType": "RANGE"
+              }
+            ],
+            "StreamSpecification": {
+              "StreamViewType": "NEW_AND_OLD_IMAGES"
+            },
+            "PointInTimeRecoverySpecification": {
+              "PointInTimeRecoveryEnabled": true
+            },
+            "Tags": [
+              {
+                "Key": "Project",
+                "Value": "SchoolManagementSystem"
+              },
+              {
+                "Key": "Environment",
+                "Value": "{env}"
+              },
+              {
+                "Key": "Compliance",
+                "Value": "FERPA-COPPA"
+              }
+            ]
+          }
+        }
+      ],
+      "subscriptions": {
+        "onStudentEnrollment": {
+          "type": "Subscription",
+          "field": "onStudentEnrollment",
+          "authRoles": ["PRINCIPAL", "DISTRICT_ADMIN"]
+        },
+        "onAttendanceUpdate": {
+          "type": "Subscription",
+          "field": "onAttendanceUpdate",
+          "authRoles": ["TEACHER", "PRINCIPAL", "DISTRICT_ADMIN"]
+        },
+        "onSupplyAllocation": {
+          "type": "Subscription",
+          "field": "onSupplyAllocation",
+          "authRoles": ["SUPPLY_OFFICER", "PRINCIPAL", "DISTRICT_ADMIN"]
+        }
+      }
+    }
+  },
+  "function": {
+    "AdminQueries": {
+      "service": "Lambda",
+      "providerPlugin": "@aws-amplify/amplify-category-function",
+      "build": true,
+      "dependsOn": [
+        {
+          "category": "auth",
+          "resourceName": "schoolauth",
+          "attributes": ["UserPoolId"]
+        }
+      ],
+      "runtime": "nodejs18.x",
+      "timeout": 30,
+      "memorySize": 256,
+      "environment": {
+        "REGION": "us-east-1",
+        "API_SCHOOLAPI_GRAPHQLAPIIDOUTPUT": "{api-id}",
+        "API_SCHOOLAPI_GRAPHQLAPIENDPOINTOUTPUT": "{api-endpoint}",
+        "AUTH_SCHOOLAUTH_USERPOOLID": "{user-pool-id}",
+        "FERPA_COMPLIANCE_ENABLED": "true",
+        "COPPA_COMPLIANCE_ENABLED": "true"
+      },
+      "layers": [],
+      "eventInvokeConfig": {
+        "maximumEventAge": 21600,
+        "maximumRetryAttempts": 2
+      }
+    },
+    "DataSyncProcessor": {
+      "service": "Lambda",
+      "providerPlugin": "@aws-amplify/amplify-category-function",
+      "build": true,
+      "dependsOn": [
+        {
+          "category": "storage",
+          "resourceName": "schoolstorage",
+          "attributes": ["BucketName"]
+        },
+        {
+          "category": "api",
+          "resourceName": "schoolapi",
+          "attributes": ["GraphQLAPIIdOutput"]
+        }
+      ],
+      "runtime": "nodejs18.x",
+      "timeout": 300,
+      "memorySize": 512,
+      "environment": {
+        "REGION": "us-east-1",
+        "STORAGE_SCHOOLSTORAGE_BUCKETNAME": "{bucket-name}",
+        "API_SCHOOLAPI_GRAPHQLAPIIDOUTPUT": "{api-id}",
+        "SYNC_BATCH_SIZE": "100",
+        "MAX_RETRY_ATTEMPTS": "3",
+        "EDUCATIONAL_MODE": "true"
+      },
+      "eventSourceMappings": [
+        {
+          "eventSourceArn": "arn:aws:dynamodb:us-east-1:{account-id}:table/Student-{api_id}-{env}/stream/{stream-id}",
+          "startingPosition": "LATEST",
+          "batchSize": 10,
+          "maximumBatchingWindowInSeconds": 5
+        }
+      ]
+    },
+    "ConflictResolver": {
+      "service": "Lambda",
+      "providerPlugin": "@aws-amplify/amplify-category-function",
+      "build": true,
+      "dependsOn": [],
+      "runtime": "nodejs18.x",
+      "timeout": 60,
+      "memorySize": 256,
+      "environment": {
+        "REGION": "us-east-1",
+        "CONFLICT_RESOLUTION_STRATEGY": "educational_priority",
+        "AUDIT_LOGGING_ENABLED": "true",
+        "FERPA_COMPLIANCE_ENABLED": "true"
+      },
+      "layers": []
+    },
+    "ComplianceValidator": {
+      "service": "Lambda",
+      "providerPlugin": "@aws-amplify/amplify-category-function",
+      "build": true,
+      "dependsOn": [
+        {
+          "category": "auth",
+          "resourceName": "schoolauth",
+          "attributes": ["UserPoolId"]
+        }
+      ],
+      "runtime": "nodejs18.x",
+      "timeout": 120,
+      "memorySize": 512,
+      "environment": {
+        "REGION": "us-east-1",
+        "FERPA_VALIDATION_ENABLED": "true",
+        "COPPA_VALIDATION_ENABLED": "true",
+        "DATA_RETENTION_YEARS": "7",
+        "AUDIT_LOGGING_ENABLED": "true"
+      },
+      "schedule": "rate(24 hours)",
+      "layers": []
+    },
+    "NotificationProcessor": {
+      "service": "Lambda",
+      "providerPlugin": "@aws-amplify/amplify-category-function",
+      "build": true,
+      "dependsOn": [
+        {
+          "category": "analytics",
+          "resourceName": "schoolanalytics",
+          "attributes": ["Id"]
+        }
+      ],
+      "runtime": "nodejs18.x",
+      "timeout": 30,
+      "memorySize": 256,
+      "environment": {
+        "REGION": "us-east-1",
+        "ANALYTICS_SCHOOLANALYTICS_ID": "{pinpoint-app-id}",
+        "SMS_ENABLED": "true",
+        "EMAIL_ENABLED": "true",
+        "PUSH_ENABLED": "true"
+      }
+    }
+  },
+  "analytics": {
+    "schoolanalytics": {
+      "service": "Pinpoint",
+      "providerPlugin": "@aws-amplify/amplify-category-analytics",
+      "dependsOn": [
+        {
+          "category": "auth",
+          "resourceName": "schoolauth",
+          "attributes": ["IdentityPoolId", "UserPoolId"]
+        }
+      ],
+      "pinpointConfig": {
+        "appName": "schoolmanagementsystem_analytics",
+        "region": "us-east-1",
+        "channels": {
+          "email": {
+            "enabled": true,
+            "fromAddress": "noreply@schoolmgmt.edu",
+            "identity": "arn:aws:ses:us-east-1:{account-id}:identity/schoolmgmt.edu"
+          },
+          "sms": {
+            "enabled": true,
+            "senderId": "SchoolMgmt"
+          },
+          "push": {
+            "enabled": true
+          }
+        },
+        "campaignHook": {
+          "lambdaFunctionName": "NotificationProcessor",
+          "mode": "FILTER",
+          "webUrl": "https://api.schoolmgmt.edu/campaigns"
+        },
+        "limits": {
+          "daily": 10000,
+          "maximumDuration": 24,
+          "messagesPerSecond": 100,
+          "total": 100000
+        },
+        "quietTime": {
+          "start": "22:00",
+          "end": "06:00"
+        }
+      },
+      "eventStreamConfig": {
+        "enabled": true,
+        "kinesisStreamArn": "arn:aws:kinesis:us-east-1:{account-id}:stream/school-analytics-stream",
+        "roleArn": "arn:aws:iam::{account-id}:role/pinpoint-kinesis-role"
+      },
+      "applicationTags": {
+        "Project": "SchoolManagementSystem",
+        "Environment": "{env}",
+        "Compliance": "FERPA-COPPA",
+        "Purpose": "Educational-Analytics"
+      }
+    }
+  },
+  "hosting": {
+    "amplifyhosting": {
+      "service": "AmplifyHosting",
+      "providerPlugin": "@aws-amplify/amplify-category-hosting",
+      "type": "cicd",
+      "lastPushTimeStamp": "2024-12-01T00:00:00.000Z",
+      "appId": "{amplify-app-id}",
+      "envName": "{env}",
+      "branchName": "main",
+      "buildSettings": {
+        "version": "1.0",
+        "frontend": {
+          "phases": {
+            "preBuild": {
+              "commands": [
+                "npm ci",
+                "npm run validate:env",
+                "npm run validate:compliance"
+              ]
+            },
+            "build": {
+              "commands": [
+                "npm run build",
+                "npm run build:sw",
+                "npm run optimize:assets"
+              ]
+            },
+            "postBuild": {
+              "commands": [
+                "npm run audit:pwa",
+                "npm run audit:accessibility"
+              ]
+            }
+          },
+          "artifacts": {
+            "baseDirectory": "build",
+            "files": ["**/*"]
+          },
+          "cache": {
+            "paths": ["node_modules/**/*"]
+          }
+        }
+      },
+      "customHeaders": [
+        {
+          "pattern": "**/*",
+          "headers": {
+            "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "DENY",
+            "X-XSS-Protection": "1; mode=block",
+            "Referrer-Policy": "strict-origin-when-cross-origin"
+          }
+        },
+        {
+          "pattern": "/manifest.json",
+          "headers": {
+            "Content-Type": "application/manifest+json",
+            "Cache-Control": "public, max-age=86400"
+          }
+        },
+        {
+          "pattern": "/sw.js",
+          "headers": {
+            "Content-Type": "application/javascript",
+            "Cache-Control": "no-cache, no-store, must-revalidate"
+          }
+        }
+      ],
+      "redirects": [
+        {
+          "source": "/",
+          "target": "/index.html",
+          "status": "200",
+          "condition": null
+        },
+        {
+          "source": "/<*>",
+          "target": "/index.html",
+          "status": "200",
+          "condition": null
+        }
+      ],
+      "domainAssociations": [
+        {
+          "domainName": "schoolmgmt.edu",
+          "enableAutoSubDomain": true,
+          "subDomains": [
+            {
+              "prefix": "www",
+              "branchName": "main"
+            },
+            {
+              "prefix": "staging",
+              "branchName": "staging"
+            },
+            {
+              "prefix": "dev",
+              "branchName": "develop"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "notifications": {
+    "pinpoint": {
+      "Name": "schoolanalytics",
+      "FCM": {
+        "ApiKey": "{fcm-api-key}"
+      },
+      "APNS": {
+        "P12": "{apns-certificate}",
+        "Password": "{apns-password}"
+      }
+    }
+  },
+  "parameters": {
+    "AMPLIFY_function_AdminQueries_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "AdminQueries"
+        }
+      ]
+    },
+    "AMPLIFY_function_AdminQueries_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "AdminQueries"
+        }
+      ]
+    },
+    "AMPLIFY_function_DataSyncProcessor_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "DataSyncProcessor"
+        }
+      ]
+    },
+    "AMPLIFY_function_ConflictResolver_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "ConflictResolver"
+        }
+      ]
+    }
+  },
+  "educationalCompliance": {
+    "ferpa": {
+      "enabled": true,
+      "dataRetentionYears": 7,
+      "auditLogging": true,
+      "encryptionRequired": true,
+      "accessControls": "role_based",
+      "applicableResources": ["auth", "storage", "api", "function"]
+    },
+    "coppa": {
+      "enabled": true,
+      "ageThreshold": 13,
+      "parentalConsentRequired": true,
+      "dataMinimization": true,
+      "applicableResources": ["auth", "analytics"]
+    },
+    "dataClassification": {
+      "studentRecords": "highly_sensitive",
+      "attendanceData": "sensitive",
+      "supplyRecords": "internal",
+      "infrastructureData": "internal"
+    },
+    "auditRequirements": {
+      "accessLogging": "comprehensive",
+      "dataModificationTracking": "required",
+      "retentionPeriod": "7_years",
+      "complianceReporting": "automated"
+    }
+  },
+  "monitoring": {
+    "cloudWatch": {
+      "logGroups": [
+        "/aws/lambda/AdminQueries",
+        "/aws/lambda/DataSyncProcessor",
+        "/aws/lambda/ConflictResolver",
+        "/aws/lambda/ComplianceValidator",
+        "/aws/appsync/apis/{api-id}",
+        "/aws/cognito/userpools/{user-pool-id}"
+      ],
+      "dashboards": [
+        "ExecutiveDashboard",
+        "TechnicalDashboard",
+        "ComplianceDashboard"
+      ],
+      "alarms": [
+        {
+          "name": "HighErrorRate",
+          "metric": "ErrorRate",
+          "threshold": 1,
+          "comparisonOperator": "GreaterThanThreshold"
+        },
+        {
+          "name": "HighLatency",
+          "metric": "Duration",
+          "threshold": 3000,
+          "comparisonOperator": "GreaterThanThreshold"
+        }
+      ]
+    },
+    "xray": {
+      "enabled": true,
+      "samplingRate": 0.1
+    }
+  },
+  "costOptimization": {
+    "dynamodb": {
+      "billingMode": "ON_DEMAND",
+      "pointInTimeRecovery": true
+    },
+    "lambda": {
+      "reservedConcurrency": {
+        "AdminQueries": 5,
+        "DataSyncProcessor": 10,
+        "ConflictResolver": 3
+      }
+    },
+    "s3": {
+      "storageClass": "INTELLIGENT_TIERING",
+      "lifecycleRules": "enabled"
+    }
+  }
+}
